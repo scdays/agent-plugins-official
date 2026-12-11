@@ -14,7 +14,7 @@ python tools/build_plugins.py dev-workflow
 
 - `skills/`：15 个技能（路径已改写为 `${CLAUDE_PLUGIN_ROOT}/...`）
 - `rules/`：17 个规则文件，随插件自包含
-- `tools/`：6 个工具脚本，随插件自包含
+- `tools/`：2 个工具脚本，随插件自包含
 - `.claude-plugin/plugin.json` / `plugin.json`：Claude / Codex 双端清单
 
 ## 运行时变量
