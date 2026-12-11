@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 编辑器与系统
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# 临时构建物
+_stage/
+*.tmp
+*.bak
+
+# 本地敏感配置（含机器特定路径）
+settings.local.json
+.env

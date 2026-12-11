@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sinan-pm",
+  "version": "1.19.25",
+  "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。把模糊业务想法变成可测试、可验收、原创合规的产品需求文档。",
+  "author": {
+    "name": "司南专家包（由 WorkBuddy 导出移植）"
+  },
+  "license": "MIT",
+  "keywords": [
+    "product-manager",
+    "prd",
+    "requirements",
+    "司南",
+    "产品经理"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "司南 · 产品经理专家",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "用司南梳理这个需求并写一份完整的 PRD"
+        ]
+      }
+    }
+  }
+}

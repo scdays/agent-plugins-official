@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+"""Validate the marketplace repo: manifests, plugin sources, components, asset paths."""
+import os, sys, json, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ok, bad = [], []
+
+
+def chk(cond, msg):
+    (ok if cond else bad).append(msg)
+
+
+def load(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def validate_manifest(rel, tag):
+    try:
+        m = load(rel)
+    except Exception as e:
+        chk(False, f"{tag}: cannot parse {rel} ({e})")
+        return
+    chk(isinstance(m.get("name"), str) and bool(m["name"]), f"{tag}: name")
+    chk(isinstance(m.get("owner"), dict) and bool(m["owner"].get("name")), f"{tag}: owner.name")
+    ps = m.get("plugins")
+    chk(isinstance(ps, list) and len(ps) > 0, f"{tag}: plugins non-empty")
+    if not isinstance(ps, list):
+        return
+    for p in ps:
+        name = p.get("name", "?")
+        src = p.get("source", "")
+        chk(bool(name) and bool(src), f"{tag}: plugin {name} name/source")
+        if not src:
+            continue
+        src = src.lstrip("./")
+        base = os.path.join(ROOT, src)
+        chk(os.path.isdir(base), f"{tag}: source dir exists -> {src}")
+        if not os.path.isdir(base):
+            continue
+        claude_m = os.path.join(base, ".claude-plugin", "plugin.json")
+        codex_m = os.path.join(base, "plugin.json")
+        chk(os.path.isfile(claude_m), f"{tag}: {name} Claude manifest")
+        chk(os.path.isfile(codex_m), f"{tag}: {name} Codex manifest")
+        skills_dir = os.path.join(base, "skills")
+        has_skill = False
+        if os.path.isdir(skills_dir):
+            for sd in os.listdir(skills_dir):
+                if os.path.isfile(os.path.join(skills_dir, sd, "SKILL.md")):
+                    has_skill = True
+                    break
+        chk(has_skill, f"{tag}: {name} at least one SKILL.md")
+        # asset references must point to existing files
+        for d, _, fs in os.walk(os.path.join(base, "skills")):
+            for fn in fs:
+                if fn != "SKILL.md":
+                    continue
+                fp = os.path.join(d, fn)
+                with open(fp, encoding="utf-8") as f:
+                    text = f.read()
+                refs = re.findall(r"assets/[A-Za-z0-9_.-]+", text)
+                for r in refs:
+                    chk(os.path.exists(os.path.join(d, r)), f"{tag}: asset resolves -> {r}")
+
+
+validate_manifest(".claude-plugin/marketplace.json", "claude")
+validate_manifest(".agents/plugins/marketplace.json", "codex")
+
+# standalone skills: one level only, SKILL.md required
+sd = os.path.join(ROOT, "skills")
+if os.path.isdir(sd):
+    for d in sorted(os.listdir(sd)):
+        if d.startswith("_"):
+            continue
+        p = os.path.join(sd, d, "SKILL.md")
+        chk(os.path.isfile(p), f"standalone skill: {d}/SKILL.md")
+
+print(f"PASS: {len(ok)}")
+for m in ok:
+    print("  +", m)
+print(f"FAIL: {len(bad)}")
+for m in bad:
+    print("  -", m)
+sys.exit(1 if bad else 0)

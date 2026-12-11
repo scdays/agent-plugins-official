@@ -1,0 +1,13 @@
+{
+  "name": "scday-ai-marketplace",
+  "owner": {
+    "name": "scday"
+  },
+  "plugins": [
+    {
+      "name": "sinan-pm",
+      "source": "./plugins/sinan-pm",
+      "description": "司南产品经理专家：需求澄清、方案设计、PRD、评审与验收"
+    }
+  ]
+}

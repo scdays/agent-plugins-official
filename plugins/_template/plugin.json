@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/plugin/1.0.0",
+  "name": "my-plugin",
+  "version": "0.1.0",
+  "description": "一句话说明这个插件解决什么问题",
+  "extensions": {
+    "com.openai": {
+      "skills": [
+        "./skills"
+      ]
+    }
+  }
+}
