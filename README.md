@@ -52,29 +52,31 @@ codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 **Claude Code**
 
 ```text
-/plugin marketplace add <owner>/marketplace        # 注册市场，如 scdays163/marketplace
-/plugin install sinan-pm@scday-ai-marketplace      # 安装；@ 后是市场 name，不是仓库名
-/plugin list                                       # 确认 Status: enabled
+/plugin marketplace add git@github.com:scdays/marketplace.git   # SSH 地址注册市场
+/plugin install sinan-pm@scday-ai-marketplace                    # 安装；@ 后是市场 name
+/plugin list                                                     # 确认 Status: enabled
 ```
 
 会话内命令等价的终端写法（CI / 脚本用）：
 
 ```bash
-claude plugin marketplace add <owner>/marketplace
+claude plugin marketplace add git@github.com:scdays/marketplace.git
 claude plugin install sinan-pm@scday-ai-marketplace --scope user
 claude plugin list
 ```
+
+私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。`@` 后固定为市场名 `scday-ai-marketplace`，与仓库名无关。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
 
 市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/sinan-pm:product-pm`，避免缓存未刷新。
 
 **Codex**
 
 ```text
-/plugins                                    # 打开浏览器，添加市场 <owner>/marketplace
+/plugins                                    # 打开浏览器，添加市场 scdays/marketplace
 /plugins                                    # 空格切换 sinan-pm 启停
 ```
 
-终端：`codex plugin marketplace add <owner>/marketplace --ref main` → `codex plugin add sinan-pm@scday-ai-marketplace`。Codex 装完同样需新开会话。
+终端：`codex plugin marketplace add scdays/marketplace --ref main` → `codex plugin add sinan-pm@scday-ai-marketplace`。Codex 装完同样需新开会话。
 
 **私有仓库注意**：`/plugin marketplace add owner/repo` 拉取私有仓库依赖本机已登录的 GitHub 凭据（`gh auth login` 或 git credential）。未登录会报认证失败——先登录再添加。公开仓库无此步骤。
 
