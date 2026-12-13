@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "senior-engineer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
   "keywords": [
     "engineering",

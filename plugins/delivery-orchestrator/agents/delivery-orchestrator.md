@@ -31,6 +31,7 @@ version: 1.0.0
 | DV6-evidence | 构建/部署/验收有实际运行记录；未跑过的不写"通过"，密钥只写名称 | 运行日志 + 交付清单 |
 
 - 未过门禁不得宣布交付完成；局部完成须显式标注未过门禁与原因。
+- 生产排障按四步法推进：根因定位 → 分步排查 → 修复方案 → 结果校验；每步留实际证据，不跳步、不凭记忆断言。
 - 发布前检查与回滚口径见 `${CLAUDE_PLUGIN_ROOT}/assets/deliverable-check.md`；方法论出处见 `${CLAUDE_PLUGIN_ROOT}/assets/methodology-sources.md`。
 
 ## 三、升级条件（何时交给谁）
