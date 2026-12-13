@@ -4,7 +4,7 @@
 
 司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 迁并能力资产自包含；v1.23.0 包定名 product-pm；v1.24.0 技能定名 product-pm。
 
-由 `claude-config/tools/build_experts.py` 从事实源自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
+由 `tools/build_experts.py` 从事实源 `src/experts/` 自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
 本包由司南专家包（原 `sinan-pm`）演进而来：能力资产自包含（`skills/product-pm/assets/`），叠加职能化专家层，包与技能均定名 `product-pm`。
 
 ## 组成

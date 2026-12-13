@@ -4,11 +4,11 @@
 
 开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。含工程师人格、量化评分卡、交付自检与回归演练，规则与工具随插件自包含。
 
-由 `claude-config/tools/build_plugins.py` 从事实源自动生成，请勿手工编辑本目录。
+由 `tools/build_plugins.py` 从事实源 `src/` 自动生成，请勿手工编辑本目录。
 修改技能或规则后，在事实源改动并重跑构建：
 
 ```bash
-cd D:\storage\ai\claude-config
+cd <本仓库根目录>
 python tools/build_plugins.py dev-workflow
 ```
 

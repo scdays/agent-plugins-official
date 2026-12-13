@@ -1,0 +1,22 @@
+{
+  "_doc": "命名规范例外清单。列出的资产为已登记的例外项，校验时降级为 WARN；新建资产不在名单内，违规按 ERROR 处理。",
+  "rules": {
+    "_doc": "规则条目编号与元数据例外，当前为空。"
+  },
+  "skills": {
+    "_doc": "技能命名与元数据例外，当前为空。"
+  },
+  "rule_filenames": {
+    "_doc": "规则文件名例外，当前为空。"
+  },
+  "third_party": {
+    "_doc": "第三方技能前缀，命名规范不适用，完全跳过检查",
+    "prefixes": [
+      "remotion-",
+      "xyq-",
+      "byted-",
+      "gpt-image",
+      "reverse-engineer-"
+    ]
+  }
+}

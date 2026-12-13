@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — 单仓单源迁移：claude-config 事实源并入 src/（方案 B 落地）
+
+- 迁移：`claude-config` 的 skills(19)/rules(17)/assets(10)/experts(40 含 _shared 与编排器引擎)/drills(4)/projects(8)/维护工具(8)/CLAUDE.md 存档 → 本仓库 `src/`（共 107 文件）；`build_plugins.py` / `build_experts.py` 移入 `tools/` 并改为仓内相对路径（`REPO_ROOT` 推导 SRC/OUT），生成插件 README 中的构建说明同步更新。
+- 散装层收口：`~/.claude/rules` junction 重指向 `src/rules`（17 条穿透可达，CLAUDE.md 引用链不断）；`~/.claude/skills/` 下 19 个本仓库 junction 已删除（插件全覆盖，消除双份注入），6 个无关技能（`~/.agents/`）保留。
+- 旧仓库 `D:\storage\ai\claude-config` 归档只读（README 加归档横幅），历史与 `settings.json` 等本机配置不受影响。
+- 无损校验：全量重建后 plugins/ 除 9 个生成 README 的措辞更新外 byte 级一致；九插件 verify PASS 29/28/33/36/33/33/82/52/47 全 0 FAIL；validate FAIL 0。
+- 文档：README（目录结构/分工/维护）与 docs/维护指南.md 全面改写为单仓流程。
+
 ## 2026-12-13 — 文档体系重构：导航首页 + 安装/使用/场景三篇
 
 - 文档分工明确化：README 收敛为定位 + 9 插件资产总览 + 文档导航 + 快装快用（维护细节下沉 docs）；`docs/安装手册.md` 全面重写到当前命名与版本（原版停留在 sinan-pm 1.20.0 / 7 插件时代）。

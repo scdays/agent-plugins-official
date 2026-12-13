@@ -44,27 +44,30 @@ python plugins/orchestrator/tools/orchestrator.py dispatch . "任务"  # 编排�
 
 更完整的分步指引：安装与验证 → [安装手册](docs/安装手册.md)；怎么选岗、L0–L3 怎么跑 → [使用指南](docs/使用指南.md)；可复制的提示词 → [场景提示词示例](docs/场景提示词示例.md)。
 
-## 与 claude-config 的分工
+## 与 claude-config 的关系（已归档）
 
-| 仓库 | 职责 | 消费方式 |
+2026-12-13 迁移完成：原事实源仓库 `D:\storage\ai\claude-config` 的 skills / rules / assets / experts / drills / projects / 维护工具已全部并入本仓库 `src/`，构建脚本改为仓内相对路径。旧仓库**归档只读**，仅作历史参考；其 `settings.json` 等本机活动配置不受影响。
+
+| 层 | 位置 | 角色 |
 |---|---|---|
-| `D:\storage\ai\claude-config` | 日常配置资产事实源（rules / skills / tools / experts），生成插件的唯一源 | junction 单向同步到 `~/.claude/`；`build_plugins.py` / `build_experts.py` 生成插件 |
-| 本仓库 | 发布态插件与技能包；生成插件在此仅为构建产物 | `/plugin` 安装；`--plugin-dir` 本地加载 |
-
-边界：**手工插件（product-pm 的 `skills/product-pm/assets/`）在本仓库维护；其余插件在 claude-config 改源后重跑构建脚本同步到这里。** 不要在生成插件目录里直接改文件——下次构建会整体覆盖。
+| `src/` | 本仓库 | 唯一事实源，所有修改在这里 |
+| `plugins/` | 本仓库 | 构建产物，永远不手改（重建覆盖） |
+| `~/.claude/rules` | junction → `src/rules` | 散装规则链路，随仓库走 |
 
 ## 目录结构
 
 | 路径 | 内容 |
 |---|---|
+| `src/` | **事实源层（唯一维护入口）**：skills / rules / assets / experts（含 `_shared` 契约与编排器引擎）/ drills / projects / 维护工具 / CLAUDE.md 存档 |
 | `.claude-plugin/marketplace.json` | Claude Code 市场清单，列出全部 9 插件 |
 | `.agents/plugins/marketplace.json` | Codex 市场清单（与上表等价） |
-| `plugins/<名称>/` | 标准插件：双端 manifest + skills / agents / output-styles / contracts / drills |
+| `plugins/<名称>/` | **产物层（构建生成，不手改）**：标准插件，双端 manifest + skills / agents / output-styles / contracts / drills |
 | `plugins/_template/` | 新建插件模板（校验器跳过） |
 | `skills/` | 独立技能，`skills/<名称>/SKILL.md` 一层结构 |
-| `tools/validate.py` | 仓库校验：清单字段、source 路径、组件齐全、资产可解析 |
-| `tools/new_plugin.py` | 从模板创建插件并自动登记到两个市场清单 |
+| `tools/` | 仓库工具：build_plugins.py / build_experts.py（构建）、validate.py（校验）、new_plugin.py |
 | `docs/` | 安装手册 / 使用指南 / 场景提示词 / 维护指南 |
+
+**单仓单源**：2026-12-13 起事实源已并入本仓库 `src/`（原 `D:\storage\ai\claude-config` 归档只读）。改内容 → `src/` → 重建 → 校验 → 提交，全链路一个仓库完成。`~/.claude/rules` junction 已指向 `src/rules`，散装规则链路不受影响。
 
 ## 运行时外部目录（dev-workflow / wiki-studio）
 
@@ -79,13 +82,9 @@ python plugins/orchestrator/tools/orchestrator.py dispatch . "任务"  # 编排�
 ## 持续维护
 
 ```bash
-# 改事实源（生成插件 / 专家）：claude-config 仓库
-cd D:\storage\ai\claude-config
-python tools/build_plugins.py dev-workflow    # 或 wiki-studio / --all；改内容先升 version
+# 全部在本仓库完成：改 src/ 事实源 → 重建 → 校验 → 提交
+python tools/build_plugins.py dev-workflow    # 或 wiki-studio / --all；改内容先升脚本里的 version
 python tools/build_experts.py --all           # 专家层（含 orchestrator 引擎）
-
-# 回发布仓库校验、记录、提交
-cd D:\storage\ai\marketplace
 python tools/validate.py                      # 提交前必跑
 ```
 

@@ -4,7 +4,7 @@
 
 Java 后端工程师（业务实现者）：Java/Spring 企业级后端服务、接口/领域/数据访问实现，事务、并发与兼容性正确性。以四问人格守 J1–J6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。
 
-由 `claude-config/tools/build_experts.py` 从事实源自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
+由 `tools/build_experts.py` 从事实源 `src/experts/` 自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
 本包为**新建职能专家**：人格与契约自包含，技能通过 `skillRefs` 引用共享库，不复制实体。
 
 ## 组成

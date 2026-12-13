@@ -4,11 +4,11 @@
 
 个人知识库沉淀技能集：wiki 审计、PARA 分类、页面编译、知识蒸馏。含知识治理人格、优先级公式、可复用判定表与回归演练，运行时需配置 WIKI_ROOT 及规则前置文件。
 
-由 `claude-config/tools/build_plugins.py` 从事实源自动生成，请勿手工编辑本目录。
+由 `tools/build_plugins.py` 从事实源 `src/` 自动生成，请勿手工编辑本目录。
 修改技能或规则后，在事实源改动并重跑构建：
 
 ```bash
-cd D:\storage\ai\claude-config
+cd <本仓库根目录>
 python tools/build_plugins.py wiki-studio
 ```
 
