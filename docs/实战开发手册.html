@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实战开发手册 · 五岗专家插件体系</title>
+<style>
+:root{
+  --bg:#f6f8fa; --card:#ffffff; --ink:#1f2937; --ink2:#6b7280; --line:#e5e7eb;
+  --pri:#2563eb; --pri-bg:#eff6ff; --ok:#16a34a; --ok-bg:#f0fdf4;
+  --warn:#d97706; --warn-bg:#fffbeb; --danger:#dc2626; --danger-bg:#fef2f2;
+  --violet:#7c3aed; --violet-bg:#f5f3ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
+.wrap{max-width:1020px;margin:0 auto;padding:32px 24px 80px}
+header.hero{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;border-radius:14px;padding:36px 36px 30px;margin-bottom:28px}
+header.hero h1{font-size:26px;margin-bottom:8px}
+header.hero p{opacity:.92;font-size:14.5px}
+.badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 12px;font-size:12.5px}
+h2{font-size:21px;margin:42px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h2 .no{display:inline-block;background:var(--pri);color:#fff;border-radius:8px;font-size:14px;padding:1px 10px;margin-right:10px;vertical-align:2px}
+h3{font-size:16.5px;margin:22px 0 10px;color:#1e3a8a}
+p{margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.callout{border-left:4px solid var(--pri);background:var(--pri-bg);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;font-size:14px}
+.callout.warn{border-color:var(--warn);background:var(--warn-bg)}
+.callout.ok{border-color:var(--ok);background:var(--ok-bg)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#f1f5f9;font-weight:600;white-space:nowrap}
+td code, p code, li code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:Consolas,Menlo,monospace;font-size:12.8px;color:#be185d;white-space:nowrap}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 18px;overflow-x:auto;font-family:Consolas,Menlo,monospace;font-size:13px;line-height:1.6;margin:12px 0}
+pre .c{color:#7dd3fc}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig .cap{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.tag{display:inline-block;border-radius:6px;padding:1px 9px;font-size:12px;font-weight:600;margin-right:6px}
+.t-pri{background:var(--pri-bg);color:var(--pri)}
+.t-ok{background:var(--ok-bg);color:var(--ok)}
+.t-warn{background:var(--warn-bg);color:var(--warn)}
+.t-vio{background:var(--violet-bg);color:var(--violet)}
+.t-dan{background:var(--danger-bg);color:var(--danger)}
+.toc{columns:2;font-size:14px}
+.toc li{margin:4px 0;break-inside:avoid}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);justify-content:center;margin-top:4px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.l-start::before{background:#1e3a8a}.l-step::before{background:var(--pri)}.l-dec::before{background:var(--warn)}.l-ok::before{background:var(--ok)}.l-up::before{background:var(--danger)}.l-note::before{background:#94a3b8}
+footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>实战开发手册 · 日常需求开发场景全流程</h1>
+  <p>面向高频日常任务：Bug 修复、中小型前后端新功能、代码评审、发布上线。每个场景给出「何时用 → 开场提示词 → 流程图 → 交付物 → 升级出口」。</p>
+  <div class="badges">
+    <span class="badge">product-pm · 资深产品经理</span>
+    <span class="badge">senior-engineer · 资深技术专家</span>
+    <span class="badge">java-backend-engineer · Java 后端</span>
+    <span class="badge">frontend-engineer · 前端</span>
+    <span class="badge">fullstack-dev-engineer · 全栈快闭环</span>
+    <span class="badge">delivery-orchestrator · 交付</span>
+    <span class="badge">orchestrator · 编排（进阶）</span>
+  </div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0">目录</h3>
+  <ol class="toc">
+    <li>十秒上手：三种唤起方式</li>
+    <li>场景决策树：接到需求先走哪条路</li>
+    <li>场景 A：小需求快速闭环（全栈单岗）</li>
+    <li>场景 B：Bug 修复（开发中 / 疑难 / 生产）</li>
+    <li>场景 C：前后端新功能（五岗接力）</li>
+    <li>场景 D：代码评审与质量把关</li>
+    <li>场景 E：集成发布上线</li>
+    <li>场景 F：多任务自动派发（进阶）</li>
+    <li>附录一：命令速查表</li>
+    <li>附录二：门禁与升级出口速查</li>
+  </ol>
+</div>
+
+<!-- ============ 1. 十秒上手 ============ -->
+<h2><span class="no">1</span>十秒上手：三种唤起方式</h2>
+<div class="card">
+  <table>
+    <tr><th style="width:190px">方式</th><th>命令 / 做法</th><th>适用</th></tr>
+    <tr><td><b>① 描述自动命中</b></td><td>直接用自然语言描述任务，插件按 description 自动触发</td><td>最省事；需求描述清楚时首选</td></tr>
+    <tr><td><b>② 技能命令</b></td><td><code>/插件名:技能名</code>，如 <code>/fullstack-dev-engineer:fullstack-dev-engineer</code></td><td>明确要某岗干活；命令即岗位</td></tr>
+    <tr><td><b>③ 人格切换</b></td><td><code>/output-style 插件名:样式名</code>，如 <code>/output-style fullstack-dev-engineer:fullstack-developer</code></td><td>让整个会话全程按某岗位口径工作</td></tr>
+  </table>
+  <div class="callout">
+    <b>拿不准走哪条流程？</b>统一入口：<code>/dev-workflow:routing-dev-tasks</code>（或直接说「开始开发 / 有个 bug / 重构一下」）——它是任务分诊器，只判定路由并给出启动语，经你确认后才进入对应流程。
+  </div>
+  <div class="callout warn">
+    <b>两条铁律</b>（所有岗通用）：① 不伪造运行结果——没跑过的不说「通过」，验证必须有实际输出；② 花名已退役——所有人格以正式职称自称，命令里也不再有花名。
+  </div>
+</div>
+
+<!-- ============ 2. 决策树 ============ -->
+<h2><span class="no">2</span>场景决策树：接到需求先走哪条路</h2>
+<p>日常任务 90% 从这张图开始。先问自己三个问题：要不要澄清、是不是 Bug、工作量多大。</p>
+<div class="fig">
+<svg viewBox="0 0 880 620" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<style>
+.nd{fill:#eff6ff;stroke:#2563eb;stroke-width:1.6;rx:9}
+.ndt{font-size:14px;font-weight:600;fill:#1e3a8a}
+.dect{font-size:13.5px;font-weight:600;fill:#92400e}
+.dec{fill:#fffbeb;stroke:#d97706;stroke-width:1.6}
+.sc{fill:#f5f3ff;stroke:#7c3aed;stroke-width:1.8;rx:10}
+.sct{font-size:14px;font-weight:700;fill:#5b21b6}
+.scs{font-size:11.5px;fill:#6b7280}
+.side{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.5;rx:9}
+.sidet{font-size:12.5px;font-weight:600;fill:#166534}
+.ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#ar)}
+.lbl{font-size:11.5px;fill:#dc2626;font-weight:600}
+.lblg{font-size:11.5px;fill:#16a34a;font-weight:600}
+</style>
+<rect class="nd" x="40" y="270" width="170" height="64" rx="9"/>
+<text class="ndt" x="125" y="297" text-anchor="middle">接到一个</text>
+<text class="ndt" x="125" y="317" text-anchor="middle">开发需求</text>
+<line class="ln" x1="210" y1="302" x2="268" y2="302"/>
+
+<rect class="dec" x="270" y="270" width="200" height="64"/>
+<text class="dect" x="370" y="297" text-anchor="middle">需求模糊？要澄清、</text>
+<text class="dect" x="370" y="317" text-anchor="middle">写 PRD / 用户故事？</text>
+
+<line class="ln" x1="470" y1="286" x2="560" y2="286"/>
+<text class="lblg" x="480" y="278">是</text>
+<rect class="sc" x="565" y="252" width="270" height="68" rx="10"/>
+<text class="sct" x="700" y="280" text-anchor="middle">场景 ① → 场景 C 第一棒</text>
+<text class="scs" x="700" y="300" text-anchor="middle">product-pm：澄清清单 / PRD，产出口径后再开工</text>
+
+<line class="ln" x1="370" y1="334" x2="370" y2="380"/>
+<text class="lbl" x="378" y="362">否，需求明确</text>
+
+<rect class="dec" x="270" y="382" width="200" height="58"/>
+<text class="dect" x="370" y="406" text-anchor="middle">是 Bug / 报错 /</text>
+<text class="dect" x="370" y="424" text-anchor="middle">行为不符合预期？</text>
+
+<line class="ln" x1="470" y1="404" x2="560" y2="404"/>
+<text class="lblg" x="480" y="396">是</text>
+<rect class="sc" x="565" y="372" width="270" height="62" rx="10"/>
+<text class="sct" x="700" y="398" text-anchor="middle">场景 B · Bug 修复</text>
+<text class="scs" x="700" y="418" text-anchor="middle">小 Bug 走全栈岗；疑难根因升 senior-engineer</text>
+
+<line class="ln" x1="370" y1="440" x2="370" y2="486"/>
+<text class="lbl" x="378" y="468">否，是新功能</text>
+
+<rect class="dec" x="270" y="488" width="200" height="58"/>
+<text class="dect" x="370" y="512" text-anchor="middle">预估 ≤3 天、单人</text>
+<text class="dect" x="370" y="530" text-anchor="middle">可闭环的小需求？</text>
+
+<line class="ln" x1="470" y1="510" x2="560" y2="510"/>
+<text class="lblg" x="480" y="502">是</text>
+<rect class="sc" x="565" y="478" width="270" height="62" rx="10"/>
+<text class="sct" x="700" y="504" text-anchor="middle">场景 A · 全栈快闭环</text>
+<text class="scs" x="700" y="524" text-anchor="middle">fullstack-dev-engineer 单岗端到端</text>
+
+<line class="ln" x1="370" y1="546" x2="370" y2="580"/>
+<text class="lbl" x="378" y="568">否，中大型</text>
+<rect class="sc" x="270" y="582" width="200" height="30" rx="10"/>
+<text class="sct" x="370" y="602" text-anchor="middle">场景 C · 五岗接力 →</text>
+
+<text class="scs" x="60" y="130">随时可用（与主线并行）：</text>
+<rect class="side" x="40" y="140" width="240" height="46" rx="9"/>
+<text class="sidet" x="160" y="160" text-anchor="middle">代码要审查 → 场景 D</text>
+<text class="scs" x="160" y="178" text-anchor="middle">senior-engineer · S5 分级评审</text>
+<rect class="side" x="40" y="196" width="240" height="46" rx="9"/>
+<text class="sidet" x="160" y="216" text-anchor="middle">要发版上线 → 场景 E</text>
+<text class="scs" x="160" y="234" text-anchor="middle">delivery-orchestrator · DV1–DV6</text>
+<rect class="side" x="40" y="56" width="240" height="46" rx="9"/>
+<text class="sidet" x="160" y="76" text-anchor="middle">只是提问 / 快答</text>
+<text class="scs" x="160" y="94" text-anchor="middle">直接问即可，各岗内置第〇条快答闸门</text>
+</svg>
+<div class="cap">图 2-1 · 场景决策树：三个问题定位入口场景</div>
+<div class="legend"><span class="l-start">起点</span><span class="l-dec">判断</span><span class="l-up">场景入口</span><span class="l-ok">并行可用</span></div>
+</div>
+
+<!-- ============ 场景 A ============ -->
+<h2><span class="no">A</span>场景 A：小需求快速闭环（全栈单岗）</h2>
+<div class="card">
+  <p><span class="tag t-pri">岗位</span><code>fullstack-dev-engineer</code>（资深全栈开发工程师）　<span class="tag t-ok">适用</span>1–3 天、单人闭环、不碰生产数据的新功能 / 小改动（前后端 + 数据库脚本都可以）</p>
+  <h3>开场提示词（四要素是硬要求，缺一会被追问）</h3>
+<pre>/fullstack-dev-engineer:fullstack-dev-engineer 开发&lt;功能一句话&gt;。
+四要素——目标：&lt;要达成什么&gt;；使用人群：&lt;谁用&gt;；访问规模：&lt;并发/数据量级&gt;；部署环境：&lt;内网/公网/容器&gt;。
+先出可验证最小 spec（输入/输出/失败语义），我确认后再动手。</pre>
+  <h3>流程</h3>
+</div>
+<div class="fig">
+<svg viewBox="0 0 880 690" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<style>
+.st{fill:#1e3a8a}.stp{fill:#fff;font-size:13.5px;font-weight:600}
+.bx{fill:#eff6ff;stroke:#2563eb;stroke-width:1.6}
+.bxt{font-size:13.5px;font-weight:600;fill:#1e3a8a}
+.bxs{font-size:11.5px;fill:#475569}
+.dec{fill:#fffbeb;stroke:#d97706;stroke-width:1.6}.dect{font-size:13.5px;font-weight:600;fill:#92400e}
+.ok{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.7}.okt{font-size:13.5px;font-weight:700;fill:#166534}
+.up{fill:#fef2f2;stroke:#dc2626;stroke-width:1.6}.upt{font-size:13px;font-weight:600;fill:#991b1b}
+.ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#arA)}
+.lbl{font-size:11.5px;fill:#dc2626;font-weight:600}.lblg{font-size:11.5px;fill:#16a34a;font-weight:600}
+.g{font-size:11px;fill:#2563eb;font-weight:700}
+</style>
+<rect class="st" x="240" y="18" width="400" height="44" rx="9"/>
+<text class="stp" x="440" y="45" text-anchor="middle">开场：报四要素（目标 / 人群 / 访问规模 / 部署环境）</text>
+<line class="ln" x1="440" y1="62" x2="440" y2="94"/>
+
+<rect class="bx" x="230" y="96" width="420" height="58" rx="9"/>
+<text class="bxt" x="440" y="120" text-anchor="middle">R1 · 最小 spec：输入 / 输出 / 失败语义</text>
+<text class="bxs" x="440" y="140" text-anchor="middle">不臆测场景；你确认 spec 后才进入实现</text>
+<line class="ln" x1="440" y1="154" x2="440" y2="186"/>
+
+<rect class="bx" x="230" y="188" width="420" height="58" rx="9"/>
+<text class="bxt" x="440" y="212" text-anchor="middle">R2 · 先有可复现检查或失败测试</text>
+<text class="bxs" x="440" y="232" text-anchor="middle">删字段 / 改配置 / 升依赖 → 必须附回滚方法</text>
+<line class="ln" x1="440" y1="246" x2="440" y2="278"/>
+
+<rect class="bx" x="230" y="280" width="420" height="58" rx="9"/>
+<text class="bxt" x="440" y="304" text-anchor="middle">编码实现：Java / Python / Vue / React + 数据库脚本</text>
+<text class="bxs" x="440" y="324" text-anchor="middle">过程中维护 PROJECT.md 工程档案（跨会话续作先读档案）</text>
+<line class="ln" x1="440" y1="338" x2="440" y2="370"/>
+
+<rect class="bx" x="230" y="372" width="420" height="58" rx="9"/>
+<text class="bxt" x="440" y="396" text-anchor="middle">R3 · 实际运行验证</text>
+<text class="bxs" x="440" y="416" text-anchor="middle">构建 / 测试 / 验证贴真实输出；没跑过的不写「通过」</text>
+<line class="ln" x1="440" y1="430" x2="440" y2="462"/>
+
+<rect class="dec" x="290" y="464" width="300" height="56"/>
+<text class="dect" x="440" y="497" text-anchor="middle">产出要进正式仓库 / 生产环境？</text>
+<line class="ln" x1="590" y1="492" x2="668" y2="492"/>
+<text class="lbl" x="598" y="484">是（强制）</text>
+<rect class="up" x="672" y="464" width="190" height="56" rx="9"/>
+<text class="upt" x="767" y="487" text-anchor="middle">切 senior-engineer</text>
+<text class="upt" x="767" y="506" text-anchor="middle">过 S5 审查 → blocker 清零</text>
+<path class="ln" d="M767 520 L767 560 L470 560"/>
+<line class="ln" x1="290" y1="492" x2="212" y2="492"/>
+<text class="lblg" x="300" y="484">否（仅本地 / 工作区）</text>
+<path class="ln" d="M208 492 L208 560 L370 560"/>
+
+<rect class="ok" x="375" y="560" width="140" height="46" rx="9"/>
+<text class="okt" x="445" y="588" text-anchor="middle">交付完成 ✓</text>
+
+<rect class="up" x="640" y="120" width="220" height="62" rx="9"/>
+<text class="upt" x="750" y="145" text-anchor="middle">中途要拍板不可逆架构？</text>
+<text class="upt" x="750" y="164" text-anchor="middle">升级 senior-engineer 裁决</text>
+<path class="ln" d="M650 217 L750 217 L750 186" />
+<text class="lbl" x="700" y="209">升级</text>
+</svg>
+<div class="cap">图 A-1 · 场景 A 全流程：R1 四要素 → R2 检查先行 → 实现 → R3 证据 → S5 强制出口</div>
+<div class="legend"><span class="l-step">步骤</span><span class="l-dec">判断</span><span class="l-ok">完成</span><span class="l-up">升级出口</span></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">你会拿到什么</h3>
+  <p>① 可验证最小 spec；② 检查/复现记录；③ 代码 + 数据库脚本；④ 实际运行日志 + 自检；⑤ <code>PROJECT.md</code> 工程档案（四要素、决策、未完事项——下次会话续作无缝衔接）。</p>
+  <h3>升级出口</h3>
+  <table>
+    <tr><th>信号</th><th>去向</th><th>带什么</th></tr>
+    <tr><td>产出要进正式仓库 / 生产</td><td>senior-engineer（S5 审查，<b>唯一强制出口</b>）</td><td>代码 + 运行证据 + 自检</td></tr>
+    <tr><td>要做不可逆架构拍板</td><td>senior-engineer（S3 评分卡裁决）</td><td>备选方案 + 约束</td></tr>
+    <tr><td>需求越聊越大（&gt;3 天 / 多模块）</td><td>场景 C 五岗接力</td><td>已确认的 spec</td></tr>
+  </table>
+</div>
+
+<!-- ============ 场景 B ============ -->
+<h2><span class="no">B</span>场景 B：Bug 修复</h2>
+<div class="card">
+  <p><span class="tag t-pri">岗位</span>小 Bug：<code>fullstack-dev-engineer</code>（技能 <code>/dev-workflow:fixing-bugs</code>）；疑难根因：<code>senior-engineer</code>；生产事件复盘：<code>/dev-workflow:reviewing-incidents</code></p>
+  <h3>开场提示词</h3>
+<pre>/fullstack-dev-engineer:fullstack-dev-engineer 修复&lt;Bug 一句话&gt;。
+复现路径：&lt;步骤&gt;。预期：&lt;应该怎样&gt;；实际：&lt;现在怎样&gt;。
+先复现失败（红灯），再定位根因，最小修复 + 回归测试，不要顺手重构。</pre>
+</div>
+<div class="fig">
+<svg viewBox="0 0 880 700" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<style>
+.st{fill:#1e3a8a}.stp{fill:#fff;font-size:13.5px;font-weight:600}
+.bx{fill:#eff6ff;stroke:#2563eb;stroke-width:1.6}.bxt{font-size:13.5px;font-weight:600;fill:#1e3a8a}.bxs{font-size:11.5px;fill:#475569}
+.dec{fill:#fffbeb;stroke:#d97706;stroke-width:1.6}.dect{font-size:13.5px;font-weight:600;fill:#92400e}
+.ok{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.7}.okt{font-size:13.5px;font-weight:700;fill:#166534}
+.up{fill:#fef2f2;stroke:#dc2626;stroke-width:1.6}.upt{font-size:13px;font-weight:600;fill:#991b1b}
+.nt{fill:#f1f5f9;stroke:#94a3b8;stroke-width:1.4}.ntt{font-size:12.5px;fill:#475569;font-weight:600}
+.ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#arB)}
+.lbl{font-size:11.5px;fill:#dc2626;font-weight:600}.lblg{font-size:11.5px;fill:#16a34a;font-weight:600}.lbln{font-size:11.5px;fill:#64748b;font-weight:600}
+</style>
+<rect class="st" x="220" y="16" width="440" height="44" rx="9"/>
+<text class="stp" x="440" y="43" text-anchor="middle">报 Bug：现象 + 复现步骤 + 预期/实际</text>
+<line class="ln" x1="440" y1="60" x2="440" y2="90"/>
+
+<rect class="dec" x="300" y="92" width="280" height="52"/>
+<text class="dect" x="440" y="123" text-anchor="middle">能否稳定复现？</text>
+<line class="ln" x1="300" y1="118" x2="180" y2="118"/>
+<text class="lbln" x="308" y="110">否</text>
+<rect class="nt" x="40" y="92" width="140" height="52" rx="9"/>
+<text class="ntt" x="110" y="114" text-anchor="middle">needs_input</text>
+<text class="ntt" x="110" y="132" text-anchor="middle">补信息后重走</text>
+<path class="ln" d="M110 144 L110 190 L300 190"/>
+
+<rect class="bx" x="305" y="152" width="270" height="56" rx="9"/>
+<text class="bxt" x="440" y="175" text-anchor="middle">红灯：先写失败测试 / 复现脚本</text>
+<text class="bxs" x="440" y="195" text-anchor="middle">修复的完成标准 = 测试由红转绿</text>
+<line class="ln" x1="440" y1="208" x2="440" y2="238"/>
+
+<rect class="bx" x="305" y="240" width="270" height="52" rx="9"/>
+<text class="bxt" x="440" y="271" text-anchor="middle">定位根因（引用实际代码行）</text>
+<line class="ln" x1="440" y1="292" x2="440" y2="322"/>
+
+<rect class="dec" x="290" y="324" width="300" height="56"/>
+<text class="dect" x="440" y="347" text-anchor="middle">根因清晰、修复范围小、</text>
+<text class="dect" x="440" y="366" text-anchor="middle">不碰事务/并发/架构？</text>
+<line class="ln" x1="590" y1="352" x2="668" y2="352"/>
+<text class="lbl" x="598" y="344">否 · 疑难</text>
+<rect class="up" x="672" y="316" width="190" height="72" rx="9"/>
+<text class="upt" x="767" y="340" text-anchor="middle">升级 senior-engineer</text>
+<text class="upt" x="767" y="359" text-anchor="middle">疑难攻坚 + 方案裁决</text>
+<text class="upt" x="767" y="378" text-anchor="middle">裁决后带方案回主线</text>
+<path class="ln" d="M767 388 L767 470 L595 470"/>
+
+<line class="ln" x1="440" y1="380" x2="440" y2="410"/>
+<text class="lblg" x="448" y="400">是</text>
+<rect class="bx" x="305" y="412" width="270" height="52" rx="9"/>
+<text class="bxt" x="440" y="443" text-anchor="middle">最小修复（不顺手重构）</text>
+<line class="ln" x1="440" y1="464" x2="440" y2="494"/>
+
+<rect class="bx" x="305" y="496" width="270" height="52" rx="9"/>
+<text class="bxt" x="440" y="527" text-anchor="middle">回归验证：绿灯 + 相关用例</text>
+<line class="ln" x1="440" y1="548" x2="440" y2="578"/>
+
+<rect class="dec" x="290" y="580" width="300" height="52"/>
+<text class="dect" x="440" y="611" text-anchor="middle">生产环境出过同类事件？</text>
+<line class="ln" x1="290" y1="606" x2="180" y2="606"/>
+<text class="lbl" x="298" y="598">是</text>
+<rect class="nt" x="30" y="580" width="150" height="66" rx="9"/>
+<text class="ntt" x="105" y="604" text-anchor="middle">/dev-workflow:</text>
+<text class="ntt" x="105" y="622" text-anchor="middle">reviewing-incidents</text>
+<text class="ntt" x="105" y="640" text-anchor="middle">时间线/根因/行动项</text>
+
+<line class="ln" x1="440" y1="632" x2="440" y2="656"/>
+<text class="lblg" x="448" y="648">否</text>
+<rect class="ok" x="370" y="658" width="140" height="36" rx="9"/>
+<text class="okt" x="440" y="681" text-anchor="middle">修复完成 ✓</text>
+</svg>
+<div class="cap">图 B-1 · 场景 B：先红灯后修复，疑难升级 senior，生产事件走复盘</div>
+<div class="legend"><span class="l-step">步骤</span><span class="l-dec">判断</span><span class="l-ok">完成</span><span class="l-up">升级出口</span><span class="l-note">旁路</span></div>
+</div>
+<div class="card">
+  <div class="callout warn" style="margin-top:0"><b>防盲修</b>：<code>/dev-workflow:fixing-bugs</code> 强制「先最小 spec（复现步骤 + 预期/实际 + 根因假设）再动手」，配回归测试；<b>生产事件不要用 fixing-bugs</b>，用 <code>/reviewing-incidents</code> 出复盘报告（行动项逐条带去向，新增约束回填规则库）。</div>
+</div>
+
+<!-- ============ 场景 C ============ -->
+<h2><span class="no">C</span>场景 C：前后端新功能（五岗接力）</h2>
+<div class="card">
+  <p><span class="tag t-pri">岗位链</span><code>product-pm</code> → <code>senior-engineer</code> → <code>java-backend-engineer</code> ∥ <code>frontend-engineer</code>（可并行）→ <code>delivery-orchestrator</code></p>
+  <p><b>怎么接力</b>：每一棒结束时，让当前岗产出 <b>handoff 信封</b>（JSON）；你把信封粘贴给下一棒作为开场输入。信封只有 4 种状态：<code>pending</code>（待接收）、<code>done</code>（门禁全过）、<code>blocked</code>（未过，附 reason）、<code>needs_input</code>（要你补充信息）。</p>
+  <h3>第一棒开场提示词</h3>
+<pre>/product-pm:product-pm 梳理这个需求：&lt;一句话描述&gt;。
+先出精简版澄清清单（一次最多问 5 个问题），不要直接写 PRD。
+澄清后按 15 段结构出 PRD，最后产出给 senior-engineer 的 handoff 信封（gate 用 P 系列门禁）。</pre>
+</div>
+<div class="fig">
+<svg viewBox="0 0 880 790" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<style>
+.lane{fill:#f8fafc;stroke:#e2e8f0;stroke-width:1.2}
+.lt{font-size:13px;font-weight:700;fill:#334155}
+.bx{fill:#eff6ff;stroke:#2563eb;stroke-width:1.5}.bxt{font-size:12.5px;font-weight:600;fill:#1e3a8a}.bxs{font-size:10.5px;fill:#475569}
+.vi{fill:#f5f3ff;stroke:#7c3aed;stroke-width:1.5}.vit{font-size:12.5px;font-weight:600;fill:#5b21b6}
+.ok{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.6}.okt{font-size:13px;font-weight:700;fill:#166534}
+.env{fill:#fff7ed;stroke:#ea580c;stroke-width:1.4}.envt{font-size:10.5px;fill:#9a3412;font-weight:600}
+.ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#arC)}
+.lnD{stroke:#dc2626;stroke-width:1.6;stroke-dasharray:5 4;fill:none;marker-end:url(#arC)}
+.g{font-size:10.5px;font-weight:700;fill:#2563eb}
+</style>
+<!-- lanes -->
+<rect class="lane" x="20" y="24" width="200" height="700" rx="10"/>
+<rect class="lane" x="232" y="24" width="200" height="700" rx="10"/>
+<rect class="lane" x="444" y="24" width="200" height="700" rx="10"/>
+<rect class="lane" x="656" y="24" width="204" height="700" rx="10"/>
+<text class="lt" x="120" y="46" text-anchor="middle">① product-pm</text>
+<text class="lt" x="332" y="46" text-anchor="middle">② senior-engineer</text>
+<text class="lt" x="544" y="46" text-anchor="middle">③ 后端 ∥ 前端</text>
+<text class="lt" x="758" y="46" text-anchor="middle">④ delivery-orchestrator</text>
+
+<rect class="bx" x="36" y="66" width="168" height="64" rx="8"/>
+<text class="bxt" x="120" y="90" text-anchor="middle">P1–P4 · 四问澄清</text>
+<text class="bxs" x="120" y="108" text-anchor="middle">问题真伪 / 验收口径 / 方案对比 / 风险</text>
+<line class="ln" x1="120" y1="130" x2="120" y2="150"/>
+<rect class="bx" x="36" y="152" width="168" height="56" rx="8"/>
+<text class="bxt" x="120" y="175" text-anchor="middle">P5 · 15 段结构 PRD</text>
+<text class="bxs" x="120" y="193" text-anchor="middle">P6 合规自检（资金/数据）</text>
+<line class="ln" x1="120" y1="208" x2="120" y2="228"/>
+<rect class="env" x="30" y="230" width="180" height="44" rx="8"/>
+<text class="envt" x="120" y="248" text-anchor="middle">信封：from=product-owner</text>
+<text class="envt" x="120" y="264" text-anchor="middle">gate=P5-prd · status=pending</text>
+<line class="ln" x1="210" y1="252" x2="248" y2="252"/>
+
+<rect class="bx" x="250" y="66" width="164" height="56" rx="8"/>
+<text class="bxt" x="332" y="89" text-anchor="middle">S1 · 最小 spec</text>
+<text class="bxs" x="332" y="107" text-anchor="middle">把 PRD 收敛为可验证方案</text>
+<line class="ln" x1="332" y1="122" x2="332" y2="142"/>
+<rect class="bx" x="250" y="144" width="164" height="56" rx="8"/>
+<text class="bxt" x="332" y="167" text-anchor="middle">S2 · 接口契约</text>
+<text class="bxs" x="332" y="185" text-anchor="middle">前后端共同遵守的唯一契约</text>
+<line class="ln" x1="332" y1="200" x2="332" y2="220"/>
+<rect class="bx" x="250" y="222" width="164" height="56" rx="8"/>
+<text class="bxt" x="332" y="245" text-anchor="middle">S3 · 方案评分卡</text>
+<text class="bxs" x="332" y="263" text-anchor="middle">技术选型 / 不可逆决策裁决</text>
+<line class="ln" x1="332" y1="278" x2="332" y2="298"/>
+<rect class="env" x="244" y="300" width="176" height="44" rx="8"/>
+<text class="envt" x="332" y="318" text-anchor="middle">信封：from=senior-engineer</text>
+<text class="envt" x="332" y="334" text-anchor="middle">gate=S3-scorecard · 派发两岗</text>
+<path class="ln" d="M420 322 L460 322 L460 356"/>
+
+<!-- parallel lane -->
+<rect class="bx" x="452" y="358" width="184" height="120" rx="8"/>
+<text class="bxt" x="544" y="380" text-anchor="middle">java-backend-engineer</text>
+<text class="g" x="544" y="396" text-anchor="middle">J1-spec · J2-schema · J3-tx</text>
+<text class="g" x="544" y="411" text-anchor="middle">J4 红绿 · J5 兼容 · J6 证据</text>
+<text class="bxs" x="544" y="430" text-anchor="middle">事务 / 并发 / schema / 兼容</text>
+<text class="bxs" x="544" y="448" text-anchor="middle">企业级 Java 实现</text>
+<text class="bxs" x="544" y="466" text-anchor="middle">（J4/J6：先测试后实现，跑真实结果）</text>
+<rect class="bx" x="452" y="490" width="184" height="120" rx="8"/>
+<text class="bxt" x="544" y="512" text-anchor="middle">frontend-engineer</text>
+<text class="g" x="544" y="528" text-anchor="middle">F1-contract · F2-structure</text>
+<text class="g" x="544" y="543" text-anchor="middle">F3 状态/异常态 · F4 红绿</text>
+<text class="bxs" x="544" y="562" text-anchor="middle">契约不偏 / 状态不乱 / 异常态不缺</text>
+<text class="bxs" x="544" y="580" text-anchor="middle">Vue / React 页面与组件</text>
+<text class="bxs" x="544" y="598" text-anchor="middle">可与后端并行（同一契约）</text>
+<line x1="544" y1="478" x2="544" y2="490" stroke="#475569" stroke-width="1.4" marker-end="url(#arC)"/>
+<path class="ln" d="M636 418 L790 418 L790 610"/>
+<path class="ln" d="M636 550 L720 550 L720 610"/>
+
+<rect class="bx" x="666" y="612" width="186" height="56" rx="8"/>
+<text class="bxt" x="759" y="635" text-anchor="middle">DV3 · 集成联调门禁</text>
+<text class="bxs" x="759" y="653" text-anchor="middle">前后端合流，接口对齐</text>
+
+<rect class="bx" x="666" y="680" width="88" height="40" rx="8"/>
+<text class="bxt" x="710" y="704" text-anchor="middle">DV4 发布</text>
+<rect class="bx" x="762" y="680" width="88" height="40" rx="8"/>
+<text class="bxt" x="806" y="704" text-anchor="middle">DV5 验收</text>
+<line x1="754" y1="700" x2="762" y2="700" stroke="#475569" stroke-width="1.4" marker-end="url(#arC)"/>
+<line class="ln" x1="806" y1="720" x2="806" y2="734"/>
+<rect class="ok" x="666" y="736" width="186" height="40" rx="8"/>
+<text class="okt" x="759" y="761" text-anchor="middle">DV6 证据归档 · 完成 ✓</text>
+
+<!-- upgrade dashed -->
+<text class="envt" x="36" y="700">升级通道：任一岗 blocked → 按升级条件回上一棒或转 user（needs_input / 硬停）</text>
+<text class="envt" x="36" y="716">例如：J1/J2 卡住 → senior-engineer；方案要拍板 → S3；资损/合规 → 硬停转人工</text>
+</svg>
+<div class="cap">图 C-1 · 五岗接力泳道：每棒以 handoff 信封交接，P/S/J/F/DV 六套门禁逐级放行</div>
+<div class="legend"><span class="l-step">岗位步骤</span><span class="l-note">信封交接</span></div>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">接力话术模板（每棒结尾 / 下一棒开头）</h3>
+<pre><span class="c"># 当前岗结束时说：</span>
+把成果打包成 handoff 信封（from/to/gate/status/inputs/artifacts），gate 填本岗已过门禁。
+
+<span class="c"># 下一棒开场粘贴信封：</span>
+/senior-engineer:senior-engineer 收到如下 handoff 信封，按信封内容开工：
+{ "id":"po-01", "from":"product-owner", "to":"senior-engineer",
+  "gate":"P5-prd", "status":"pending",
+  "inputs":["docs/prd.md"], "artifacts":[] }</pre>
+  <div class="callout"><b>懒人版</b>：不想手动传信封，直接对当前岗说「把交接内容写进 <code>handoffs/</code> 目录并告诉下一棒该读哪个文件」，然后新会话粘贴文件路径开场即可——信封字段约束（status 四枚举、gate 必须是发出方门禁表里的 ID）不变。</div>
+</div>
+
+<!-- ============ 场景 D ============ -->
+<h2><span class="no">D</span>场景 D：代码评审与质量把关</h2>
+<div class="card">
+  <p><span class="tag t-pri">岗位</span><code>senior-engineer</code>（资深技术专家）　<span class="tag t-ok">适用</span>PR / 提交评审、方案评审、AI 产出质量裁决（也是场景 A 产出进正式仓库的强制关卡）</p>
+  <h3>开场提示词</h3>
+<pre>/senior-engineer:senior-engineer 审查 &lt;PR / 代码路径&gt;。
+重点：&lt;事务边界 / 并发安全 / 兼容性 / 性能&gt;。
+输出分级：blocker（必须改）/ major（建议改）/ minor（可忽略），每条引用具体代码位置与理由。</pre>
+</div>
+<div class="fig">
+<svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<style>
+.st{fill:#1e3a8a}.stp{fill:#fff;font-size:13.5px;font-weight:600}
+.bx{fill:#eff6ff;stroke:#2563eb;stroke-width:1.6}.bxt{font-size:13.5px;font-weight:600;fill:#1e3a8a}.bxs{font-size:11.5px;fill:#475569}
+.dec{fill:#fffbeb;stroke:#d97706;stroke-width:1.6}.dect{font-size:13.5px;font-weight:600;fill:#92400e}
+.ok{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.7}.okt{font-size:13.5px;font-weight:700;fill:#166534}
+.up{fill:#fef2f2;stroke:#dc2626;stroke-width:1.6}.upt{font-size:13px;font-weight:600;fill:#991b1b}
+.ln{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#arD)}
+.lbl{font-size:11.5px;fill:#dc2626;font-weight:600}.lblg{font-size:11.5px;fill:#16a34a;font-weight:600}
+</style>
+<rect class="st" x="230" y="20" width="420" height="46" rx="9"/>
+<text class="stp" x="440" y="48" text-anchor="middle">提交审查：PR / 代码路径 + 重点关注项</text>
+<line class="ln" x1="440" y1="66" x2="440" y2="98"/>
+
+<rect class="bx" x="230" y="100" width="420" height="64" rx="9"/>
+<text class="bxt" x="440" y="125" text-anchor="middle">S5 · 分级审查（blocker / major / minor）</text>
+<text class="bxs" x="440" y="145" text-anchor="middle">每条结论引用具体文件与行号，不以「以前是这样」为依据</text>
+<line class="ln" x1="440" y1="164" x2="440" y2="196"/>
+
+<rect class="dec" x="300" y="198" width="280" height="54"/>
+<text class="dect" x="440" y="230" text-anchor="middle">存在 blocker？</text>
+<path class="ln" d="M580 225 L680 225 L680 262"/>
+<text class="lbl" x="590" y="217">是 · 打回</text>
+<rect class="up" x="620" y="264" width="240" height="54" rx="9"/>
+<text class="upt" x="740" y="287" text-anchor="middle">按意见修复后重新提交</text>
+<text class="upt" x="740" y="306" text-anchor="middle">回到审查（循环直至清零）</text>
+<path d="M620 291 L520 291 L520 258" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arD)"/>
+
+<line class="ln" x1="440" y1="252" x2="440" y2="284"/>
+<text class="lblg" x="448" y="272">否 · 清零</text>
+<rect class="bx" x="230" y="286" width="420" height="56" rx="9"/>
+<text class="bxt" x="440" y="310" text-anchor="middle">放行：major / minor 作为建议单列出</text>
+<text class="bxs" x="440" y="330" text-anchor="middle">评审结论可直接作为场景 A 的 S5 通过凭证</text>
+<line class="ln" x1="440" y1="342" x2="440" y2="368"/>
+<rect class="ok" x="360" y="370" width="160" height="44" rx="9"/>
+<text class="okt" x="440" y="397" text-anchor="middle">可进正式仓库 ✓</text>
+</svg>
+<div class="cap">图 D-1 · 场景 D：S5 分级评审循环，blocker 清零即放行</div>
+</div>
+
+<!-- ============ 场景 E ============ -->
+<h2><span class="no">E</span>场景 E：集成发布上线</h2>
+<div class="card">
+  <p><span class="tag t-pri">岗位</span><code>delivery-orchestrator</code>（资深交付工程师）　<span class="tag t-ok">适用</span>前后端集成、发版上线、生产排障、把已定方案跑通交付</p>
+  <h3>开场提示词</h3>
+<pre>/delivery-orchestrator:delivery-orchestrator 把 &lt;方案/仓库&gt; 跑通交付。
+当前状态：&lt;代码就绪/契约文档/环境信息&gt;。
+先核对契约与就绪条件（DV1/DV2），再集成（DV3），发布必须给可回滚方案。</pre>
+</div>
+<div class="fig">
+<svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<style>
+.bx{fill:#eff6ff;stroke:#2563eb;stroke-width:1.5}.bxt{font-size:12.5px;font-weight:600;fill:#1e3a8a}.bxs{font-size:10.5px;fill:#475569}
+.g{font-size:10.5px;font-weight:700;fill:#2563eb}
+.ok{fill:#f0fdf4;stroke:#16a34a;stroke-width:1.6}.okt{font-size:12.5px;font-weight:700;fill:#166534}
+.up{fill:#fef2f2;stroke:#dc2626;stroke-width:1.5}.upt{font-size:11.5px;font-weight:600;fill:#991b1b}
+.ln{stroke:#475569;stroke-width:1.5;fill:none;marker-end:url(#arE)}
+.lbl{font-size:11px;fill:#dc2626;font-weight:600}
+</style>
+<rect class="bx" x="20" y="60" width="130" height="70" rx="9"/>
+<text class="g" x="85" y="84" text-anchor="middle">DV1-ready</text>
+<text class="bxt" x="85" y="102" text-anchor="middle">方案就绪</text>
+<text class="bxs" x="85" y="118" text-anchor="middle">输入齐备</text>
+<line class="ln" x1="150" y1="95" x2="172" y2="95"/>
+<rect class="bx" x="175" y="60" width="130" height="70" rx="9"/>
+<text class="g" x="240" y="84" text-anchor="middle">DV2-contract</text>
+<text class="bxt" x="240" y="102" text-anchor="middle">契约核对</text>
+<text class="bxs" x="240" y="118" text-anchor="middle">接口对齐</text>
+<line class="ln" x1="305" y1="95" x2="327" y2="95"/>
+<rect class="bx" x="330" y="60" width="130" height="70" rx="9"/>
+<text class="g" x="395" y="84" text-anchor="middle">DV3-integrate</text>
+<text class="bxt" x="395" y="102" text-anchor="middle">集成联调</text>
+<text class="bxs" x="395" y="118" text-anchor="middle">前后端合流</text>
+<line class="ln" x1="460" y1="95" x2="482" y2="95"/>
+<rect class="bx" x="485" y="60" width="130" height="70" rx="9"/>
+<text class="g" x="550" y="84" text-anchor="middle">DV4-release</text>
+<text class="bxt" x="550" y="102" text-anchor="middle">发布</text>
+<text class="bxs" x="550" y="118" text-anchor="middle">附可回滚方案</text>
+<line class="ln" x1="615" y1="95" x2="637" y2="95"/>
+<rect class="bx" x="640" y="60" width="130" height="70" rx="9"/>
+<text class="g" x="705" y="84" text-anchor="middle">DV5-accept</text>
+<text class="bxt" x="705" y="102" text-anchor="middle">端到端验收</text>
+<text class="bxs" x="705" y="118" text-anchor="middle">真实链路验证</text>
+<line class="ln" x1="705" y1="130" x2="705" y2="160"/>
+<rect class="ok" x="620" y="162" width="170" height="44" rx="9"/>
+<text class="okt" x="705" y="189" text-anchor="middle">DV6 证据归档 · 完成 ✓</text>
+<rect class="up" x="330" y="196" width="270" height="54" rx="9"/>
+<text class="upt" x="465" y="219" text-anchor="middle">发布失败 → 按 DV4 回滚方案回退</text>
+<text class="upt" x="465" y="238" text-anchor="middle">止血后再排障；事件复盘走 /reviewing-incidents</text>
+<path class="ln" d="M550 131 L550 223" />
+<text class="lbl" x="558" y="150">失败</text>
+</svg>
+<div class="cap">图 E-1 · 场景 E：DV1→DV6 线性门禁，发布必附回滚方案</div>
+</div>
+
+<!-- ============ 场景 F ============ -->
+<h2><span class="no">F</span>场景 F：多任务自动派发（进阶）</h2>
+<div class="card">
+  <p><span class="tag t-vio">岗位</span><code>orchestrator</code>（多智能体编排器，meta 岗）　<span class="tag t-warn">定位</span>手上有多个任务、想按判断域自动分发给四个业务岗时使用。它只做确定性调度——不做业务判断、不产出业务内容。</p>
+  <ul style="margin:8px 0 8px 22px;font-size:14px">
+    <li><b>L2 路由模式</b>：按路由表把任务派给 product-owner / senior-engineer / java-backend-engineer / delivery-orchestrator；门禁 O1 路由命中、O2 信封合法、O3 硬停转人工、O4 幂等、O5 裁决序、O6 可追溯。</li>
+    <li><b>L3 计划模式</b>：计划驱动的并行自治——stage 线性分段、段内 fan-out 并行、fan-in 聚合，冲突自动升级。</li>
+    <li><b>可运行引擎</b>：插件自带 <code>tools/orchestrator.py</code> 与机器路由规格 <code>routing-spec.json</code>。</li>
+  </ul>
+  <div class="callout warn"><b>何时不用</b>：单任务别上编排器——直接走场景 A/B；资金扣减、资损、合规底线类任务会被 O3 硬停转人工（<code>to=user / gate=O3 / status=needs_input</code>），不可自动降级。正确姿势是开场就带边界信息（幂等键设计、对账方案、需人工确认步骤清单）。</div>
+</div>
+
+<!-- ============ 附录 ============ -->
+<h2><span class="no">附</span>附录一：命令速查表</h2>
+<div class="card">
+  <h3 style="margin-top:0">技能入口（让岗位干活）</h3>
+  <table>
+    <tr><th>岗位</th><th>技能命令</th><th>一句话定位</th></tr>
+    <tr><td>product-pm</td><td><code>/product-pm:product-pm</code></td><td>需求澄清、PRD、用户故事、验收口径、风险评估</td></tr>
+    <tr><td>senior-engineer</td><td><code>/senior-engineer:senior-engineer</code></td><td>方案评审、架构裁决、质量红线、疑难攻坚</td></tr>
+    <tr><td>java-backend-engineer</td><td><code>/java-backend-engineer:java-backend-engineer</code></td><td>企业级 Java 后端：事务/并发/schema/兼容</td></tr>
+    <tr><td>frontend-engineer</td><td><code>/frontend-engineer:frontend-engineer</code></td><td>Vue/React 页面组件、状态管理、联调前端侧</td></tr>
+    <tr><td>fullstack-dev-engineer</td><td><code>/fullstack-dev-engineer:fullstack-dev-engineer</code></td><td>小需求单岗快闭环（1–3 天）</td></tr>
+    <tr><td>delivery-orchestrator</td><td><code>/delivery-orchestrator:delivery-orchestrator</code></td><td>集成、发布、端到端交付、生产排障</td></tr>
+    <tr><td>分诊入口</td><td><code>/dev-workflow:routing-dev-tasks</code></td><td>含糊起点先分诊，确认后再进流程</td></tr>
+    <tr><td>Bug 修复流程</td><td><code>/dev-workflow:fixing-bugs</code></td><td>先 spec 后修复，防盲修</td></tr>
+    <tr><td>生产事件复盘</td><td><code>/dev-workflow:reviewing-incidents</code></td><td>时间线/影响/根因/行动项</td></tr>
+  </table>
+  <h3>人格切换（整个会话按岗位口径）</h3>
+  <table>
+    <tr><th>插件</th><th>命令</th></tr>
+    <tr><td>product-pm</td><td><code>/output-style product-pm:product-manager</code></td></tr>
+    <tr><td>senior-engineer</td><td><code>/output-style senior-engineer:technical-expert</code></td></tr>
+    <tr><td>java-backend-engineer</td><td><code>/output-style java-backend-engineer:java-backend-engineer</code></td></tr>
+    <tr><td>frontend-engineer</td><td><code>/output-style frontend-engineer:frontend-engineer</code></td></tr>
+    <tr><td>fullstack-dev-engineer</td><td><code>/output-style fullstack-dev-engineer:fullstack-developer</code></td></tr>
+    <tr><td>delivery-orchestrator</td><td><code>/output-style delivery-orchestrator:delivery-engineer</code></td></tr>
+  </table>
+</div>
+
+<h2><span class="no">附</span>附录二：门禁与升级出口速查</h2>
+<div class="card">
+  <table>
+    <tr><th>岗</th><th>门禁</th><th>典型升级出口（卡住时去哪）</th></tr>
+    <tr><td>product-pm</td><td>P1-problem · P2-accept · P3-options · P4-risk · P5-prd · P6-compliance</td><td>技术可行性争议 → senior-engineer；资损/合规 → 硬停转人工</td></tr>
+    <tr><td>senior-engineer</td><td>S1-min-spec · S2-contract · S3-scorecard · S4-red-green · <b>S5-review-graded</b> · S6-rollback</td><td>实现细节 → 对应工程岗；端到端上线 → delivery-orchestrator</td></tr>
+    <tr><td>java-backend-engineer</td><td>J1-spec · J2-schema · J3-tx · J4-red-green · J5-compat · J6-evidence</td><td>J1/J2 卡住（spec/schema 不足）→ senior-engineer</td></tr>
+    <tr><td>frontend-engineer</td><td>F1-contract · F2-structure · F3-ux-state · F4-red-green · F5-compat · F6-evidence</td><td>F1/F2 卡住（契约/结构不清）→ senior-engineer</td></tr>
+    <tr><td>fullstack-dev-engineer</td><td>R1-four-factors · R2-check-first · R3-evidence</td><td>不可逆架构 → senior-engineer；进正式仓 → <b>S5 强制审查</b></td></tr>
+    <tr><td>delivery-orchestrator</td><td>DV1-ready · DV2-contract · DV3-integrate · DV4-release · DV5-accept · DV6-evidence</td><td>DV1/DV2 卡住（方案/契约未就绪）→ 上一棒补齐</td></tr>
+    <tr><td>orchestrator</td><td>O1-signal-matched · O2-envelope-valid · O3-no-hardstop · O4-idempotent · O5-precedence · O6 可追溯（O7–O9 引擎级）</td><td>硬停（资金/合规）→ 转人工 <code>to=user / gate=O3</code></td></tr>
+  </table>
+  <h3>handoff 信封（最小合法示例）</h3>
+<pre>{
+  "id": "se-01",
+  "from": "senior-engineer",
+  "to": "java-backend-engineer",
+  "gate": "S3-scorecard",
+  "status": "pending",
+  "inputs": ["docs/spec.md", "docs/contract.md"],
+  "artifacts": []
+}</pre>
+  <p style="font-size:13px;color:var(--ink2)">硬约束：<code>status</code> 只能取 pending / done / blocked / needs_input 四枚举；<code>gate</code> 必须能在发出方 persona 的验收标准表里找到；路径一律相对工作区根。</p>
+</div>
+
+<footer>agent-plugins-official · 实战开发手册 v1.0 · 2026-12-13 · 与插件事实源（src/experts/*/persona.md、handoff-protocol.md）同步维护</footer>
+</div>
+</body>
+</html>
