@@ -20,9 +20,9 @@
       "description": "高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。"
     },
     {
-      "name": "sinan-pm",
-      "source": "./plugins/sinan-pm",
-      "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家：四问人格 + 交接契约，可接入多智能体流水线。"
+      "name": "sinan-owner",
+      "source": "./plugins/sinan-owner",
+      "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 包更名 sinan-owner，原 product-pm 技能与能力资产并入 skills/product-owner。"
     },
     {
       "name": "java-backend-engineer",

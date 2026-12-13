@@ -1,6 +1,6 @@
 # AI 资产私有仓库（Marketplace）
 
-> 面向 **发布与分发** 的私有仓库：存放经过打磨的 Claude Code / Codex 插件与技能，用标准 marketplace 清单统一管理、开关与版本。`sinan-pm` 实体在本仓库；`dev-workflow` / `wiki-studio` 由 `claude-config` 构建生成，不在本目录手工改。
+> 面向 **发布与分发** 的私有仓库：存放经过打磨的 Claude Code / Codex 插件与技能，用标准 marketplace 清单统一管理、开关与版本。`sinan-owner` 实体在本仓库（原 sinan-pm 更名）；`dev-workflow` / `wiki-studio` 由 `claude-config` 构建生成，不在本目录手工改。
 
 ## 与 claude-config 的分工
 
@@ -9,7 +9,7 @@
 | `D:\storage\ai\claude-config` | 日常配置资产事实源（rules / skills / tools），也是两个工作流插件的唯一源 | junction 单向同步到 `~/.claude/`；`tools/build_plugins.py` 生成插件 |
 | `D:\storage\ai\marketplace`（本仓库） | 发布态插件与技能包；生成插件在此仅为构建产物 | `/plugin`、`/plugins` 安装；`--plugin-dir` 本地加载 |
 
-边界：**手工插件（sinan-pm）在本仓库维护；工作流插件在 claude-config 改源后重跑构建脚本同步到这里。** 不要在 `plugins/dev-workflow/`、`plugins/wiki-studio/` 里直接改文件——下次构建会整体覆盖。同一技能不要两边各维护一份实体。
+边界：**手工插件（sinan-owner）在本仓库维护；工作流插件在 claude-config 改源后重跑构建脚本同步到这里。** 不要在 `plugins/dev-workflow/`、`plugins/wiki-studio/` 里直接改文件——下次构建会整体覆盖。同一技能不要两边各维护一份实体。
 
 ## 目录结构
 
@@ -28,7 +28,7 @@
 
 | 插件 | 版本 | 维护方式 | 组成 / 调用 |
 |---|---|---|---|
-| `sinan-pm` | 1.21.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产；v1.20.0 叠加 `product-owner` 四问人格与交接契约；`/sinan-pm:product-pm`、`/output-style product-owner` |
+| `sinan-owner` | 1.22.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-owner 技能（11 份知识资产自包含）；v1.20.0 叠加四问人格与交接契约；v1.22.0 由 sinan-pm 更名并移除 product-pm 技能；`/sinan-owner:product-owner`、`/output-style product-owner` |
 | `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
 | `senior-engineer` | 1.0.2 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 第〇条快答闸门 + 6 门禁（S1–S6）+ 先读后答 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
@@ -63,10 +63,10 @@ python plugins/orchestrator/tools/orchestrator.py run <workspace>
 
 ```bash
 # Claude Code：直接加载单个插件目录（本地试跑）
-claude --plugin-dir D:\storage\ai\marketplace\plugins\sinan-pm
+claude --plugin-dir D:\storage\ai\marketplace\plugins\sinan-owner
 # 或注册整个仓库为市场，按需安装
 claude plugin marketplace add D:\storage\ai\marketplace
-claude plugin install sinan-pm@scday-ai-marketplace --scope user
+claude plugin install sinan-owner@scday-ai-marketplace --scope user
 claude plugin install dev-workflow@scday-ai-marketplace --scope user
 claude plugin install wiki-studio@scday-ai-marketplace --scope user
 claude plugin install senior-engineer@scday-ai-marketplace --scope user
@@ -76,10 +76,10 @@ claude plugin install fullstack-dev-engineer@scday-ai-marketplace --scope user
 claude plugin install delivery-orchestrator@scday-ai-marketplace --scope user
 
 # Codex
-codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
+codex plugin add D:\storage\ai\marketplace\plugins\sinan-owner
 ```
 
-装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/frontend-engineer:frontend-engineer`、`/fullstack-dev-engineer:fullstack-dev-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/sinan-owner:product-owner`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/frontend-engineer:frontend-engineer`、`/fullstack-dev-engineer:fullstack-dev-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 
@@ -89,7 +89,7 @@ codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 
 ```text
 /plugin marketplace add git@github.com:scdays/marketplace.git   # SSH 地址注册市场
-/plugin install sinan-pm@scday-ai-marketplace                    # 安装；@ 后是市场 name
+/plugin install sinan-owner@scday-ai-marketplace                   # 安装；@ 后是市场 name
 /plugin install dev-workflow@scday-ai-marketplace
 /plugin install wiki-studio@scday-ai-marketplace
 /plugin list                                                     # 确认 Status: enabled
@@ -99,26 +99,26 @@ codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 
 ```bash
 claude plugin marketplace add git@github.com:scdays/marketplace.git
-claude plugin install sinan-pm@scday-ai-marketplace --scope user
+claude plugin install sinan-owner@scday-ai-marketplace --scope user
 claude plugin install dev-workflow@scday-ai-marketplace --scope user
 claude plugin install wiki-studio@scday-ai-marketplace --scope user
 claude plugin list
 ```
 
-私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/sinan-pm:product-pm` 等技能，避免缓存未刷新。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
+私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/sinan-owner:product-owner` 等技能，避免缓存未刷新。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
 
 **Codex**
 
 ```text
 /plugins                                    # 打开浏览器，添加市场 scdays/marketplace
-/plugins                                    # 空格切换 sinan-pm / dev-workflow / wiki-studio 启停
+/plugins                                    # 空格切换 sinan-owner / dev-workflow / wiki-studio 启停
 ```
 
 终端：`codex plugin marketplace add scdays/marketplace --ref main`，再逐个 `codex plugin add <插件名>@scday-ai-marketplace`。Codex 装完同样需新开会话。
 
 **私有仓库注意**：`/plugin marketplace add owner/repo` 拉取私有仓库依赖本机已登录的 GitHub 凭据（`gh auth login` 或 git credential）。未登录会报认证失败——先登录再添加。公开仓库无此步骤。
 
-**版本更新**：仓库 push 新提交后，各消费端执行 `/plugin marketplace update scday-ai-marketplace`（Codex 对应命令查 `/plugins` 帮助）刷新，再逐个 `/plugin update dev-workflow@scday-ai-marketplace`、`/plugin update wiki-studio@scday-ai-marketplace`、`/plugin update sinan-pm@scday-ai-marketplace`。**同版本号不会重装**：改了生成插件内容必须同步升 `build_plugins.py` 中的 `version`。
+**版本更新**：仓库 push 新提交后，各消费端执行 `/plugin marketplace update scday-ai-marketplace`（Codex 对应命令查 `/plugins` 帮助）刷新，再逐个 `/plugin update dev-workflow@scday-ai-marketplace`、`/plugin update wiki-studio@scday-ai-marketplace`、`/plugin update sinan-owner@scday-ai-marketplace`。**同版本号不会重装**：改了生成插件内容必须同步升 `build_plugins.py` 中的 `version`。
 
 ## 持续维护
 

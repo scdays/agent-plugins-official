@@ -6,7 +6,7 @@
 - A2 人格文件含 frontmatter（name/profession/displayName/categoryId/version）。
 - A3 四问五节齐全：判断域 / 验收标准 / 升级条件 / AI 协作契约 / 交接契约。
 - A4 两份契约文件存在：contracts/handoff-protocol.md、contracts/routing-table.md。
-- A5 复用资产完整：skills/product-pm/SKILL.md 与 assets/ 原有 10 份资产未被破坏。
+- A5 复用资产完整：skills/product-owner/SKILL.md 与 assets/ 原有 10 份资产未被破坏（原 product-pm 技能已并入）。
 
 ## B 组 · 引用与边界（机械，脚本校验）
 

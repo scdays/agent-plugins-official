@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-13 — 插件改名：sinan-pm → sinan-owner v1.22.0（移除 product-pm 遗留层）
+
+- 统一命名：插件目录/ID/命令入口改为 `sinan-owner`；双 manifest 的 name 字段随构建同步（merge_manifest 新增 name 同步逻辑，description 强制更新）。
+- **移除 product-pm 遗留层**：删除 `agents/product-pm-expert.md`、`skills/product-pm/SKILL.md`、`output-styles/sinan-pm.md`；原 product-pm 的 11 份能力资产迁入 `skills/product-owner/assets/`（自包含），persona 引用路径与 skillRefs 同步改为 `sinan-owner:product-owner`，门禁资产不断链。
+- 变更范围：事实源 `experts/product-owner/`（persona/_verify/drills）+ `build_experts.py`；marketplace 插件目录 git mv 保历史；两个 marketplace.json 剔除旧条目（10 → 9）。
+- 校验：sinan-owner 分发态 29 PASS / 0 FAIL；七岗回归（28/33/36/33/33/82）全 0 FAIL；validate FAIL 0。
+
 ## 2026-12-13 — 插件改名：rapid-dev-engineer → fullstack-dev-engineer v1.1.0（资深全栈开发工程师）
 
 - 应用户要求对齐官方命名规格：插件目录/ID/命令入口统一改为 `fullstack-dev-engineer`，职业名由「快速全栈工程师」升格为「**资深全栈开发工程师** / Senior Fullstack Developer」；花名「快栈 / Swift」保留。

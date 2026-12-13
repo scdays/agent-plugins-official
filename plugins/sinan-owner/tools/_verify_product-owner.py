@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """product-owner 专家结构回归校验（随插件分发，自包含）。
 
-merge 模式：校验 sinan-pm 中新增的职能化专家层，同时确认原有能力资产未被破坏。
+merge 模式：校验 sinan-owner 中新增的职能化专家层，同时确认原有能力资产未被破坏。
 """
 import os, re, json, sys
 
@@ -54,12 +54,12 @@ chk(ostyle == persona, "A5 output-style 与 agent 同源")
 chk(exists("contracts/handoff-protocol.md"), "A4 交接契约存在")
 chk(exists("contracts/routing-table.md"), "A4 路由表存在")
 
-# merge-mode: original sinan-pm capability assets must survive
-chk(exists("skills/product-pm/SKILL.md"), "A5 原有 product-pm 技能保留")
-asset_dir = os.path.join(ROOT, "skills", "product-pm", "assets")
+# merge-mode: original capability assets must survive (relocated under skills/product-owner)
+chk(exists("skills/product-owner/SKILL.md"), "A5 入口技能保留")
+asset_dir = os.path.join(ROOT, "skills", "product-owner", "assets")
 n_assets = len([f for f in os.listdir(asset_dir) if f.endswith(".md")]) if os.path.isdir(asset_dir) else 0
 chk(n_assets >= 10, f"A5 原有能力资产保留 >= 10（实际 {n_assets}）")
-chk(exists("skills/product-pm/assets/avatar.png"), "A5 原有 avatar 保留")
+chk(exists("skills/product-owner/assets/avatar.png"), "A5 原有 avatar 保留")
 
 scan = [os.path.join(ROOT, p) for p in (
     f"agents/{NAME}.md", f"output-styles/{NAME}.md",
