@@ -1,0 +1,61 @@
+{
+  "name": "delivery-orchestrator",
+  "version": "1.0.0",
+  "description": "全栈交付工程师（交付编排者）：从需求到上线的端到端交付闭环、前后端集成、发布部署与运维排障，多任务分派与集成验收。以四问人格守 DV1–DV6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
+  "expertType": "agent",
+  "agentName": "delivery-orchestrator",
+  "profession": {
+    "zh": "全栈交付工程师",
+    "en": "Delivery Orchestrator"
+  },
+  "displayName": {
+    "zh": "舵手",
+    "en": "Helm"
+  },
+  "categoryId": "02-Engineering",
+  "outputStyles": [
+    "./output-styles/delivery-orchestrator.md"
+  ],
+  "agents": [
+    "./agents/delivery-orchestrator.md"
+  ],
+  "skills": [
+    "./skills/delivery-orchestrator"
+  ],
+  "skillRefs": [
+    {
+      "name": "implementing-plans",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "preparing-releases",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "routing-dev-tasks",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "reviewing-incidents",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "analyzing-requirements",
+      "source": "dev-workflow"
+    }
+  ],
+  "contracts": [
+    "./contracts/handoff-protocol.md",
+    "./contracts/routing-table.md"
+  ],
+  "drills": "./drills/drill-cases.md",
+  "keywords": [
+    "fullstack",
+    "delivery",
+    "devops",
+    "integration",
+    "orchestration",
+    "expert"
+  ],
+  "selfVerify": "./tools/_verify_delivery-orchestrator.py"
+}

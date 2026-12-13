@@ -1,5 +1,15 @@
 # 变更记录
 
+## 2026-12-13 — Phase 3：四岗闭环（补齐 java-backend-engineer / delivery-orchestrator）
+
+- **新增两个职能专家**（均 new 模式，v1.0.0）：
+  - `java-backend-engineer`（匠人 / Artisan）：Java 后端工程师（业务实现者），判断域锁定企业级后端业务正确性、事务/并发/兼容，与 senior 的架构裁决分层；J1–J6 门禁、升级表、5 演练、3 资产，引用 dev-workflow 4 技能（spring-starters / backend-services / fixing-bugs / checking-dev-rules，不复制实体）。
+  - `delivery-orchestrator`（舵手 / Helm）：全栈交付工程师（交付编排者），判断域为端到端交付闭环、集成验收、部署排障；DV1–DV6 门禁、升级表、5 演练、2 资产，引用 dev-workflow 5 技能（implementing-plans / preparing-releases / routing-dev-tasks / reviewing-incidents / analyzing-requirements）。
+- **四岗闭环**：product-owner → senior-engineer → java-backend-engineer / delivery-orchestrator。路由表与 handoff 契约原已列全四岗，无需改契约；仅在 `build_experts.py` 的 `EXPERTS` 加两项配置，`register_market` 自动把两插件登记进两处市场清单。
+- **Phase 2 教训前置**：两个新岗 persona 第五节在新建时就写入 handoff 10 字段 + status 四值枚举 + gate 发出方语义硬约束，不重蹈"只写契约不写人格"的覆辙。verify 增加 B5 断言检查这些约束确实进了 persona（唯一必读源）。
+- **D 组盲测**：独立会话读重建后的 persona 抽测核心行为 + D4 handoff——java 岗指出三类并发竞态并给 SQL 级对策、D4 输出 `status=pending`/`gate=J1-spec`；交付岗逐条列 DV1–DV6 全未过拒绝"直接上线"、D4 输出 `status=pending`/`gate=DV2-contract`。四岗 status/gate 硬约束统一生效。
+- 校验：dev 52 / wiki 47 / senior 28 / product-owner 29 / java 33 / delivery 33 PASS，marketplace validate 220 PASS，均 0 FAIL；lint-naming 0 ERROR。
+
 ## 2026-12-13 — Phase 2：D 组行为演练（真实会话盲测）与契约修复
 
 - **方法**：两个独立会话盲测，仅注入 persona + 5 个演练输入，不提供断言清单；作答后对照 D1–D5 逐条评分，避免自证偏差。

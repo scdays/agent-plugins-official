@@ -31,7 +31,11 @@
 | `sinan-pm` | 1.20.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产；v1.20.0 叠加 `product-owner` 四问人格与交接契约；`/sinan-pm:product-pm`、`/output-style product-owner` |
 | `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
-| `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
+| `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁（S1–S6）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
+| `java-backend-engineer` | 1.0.0 | 脚本生成 | Java 后端工程师 / 业务实现者：四问人格 + 6 门禁（J1–J6，事务/并发/兼容）+ 交接契约 + 5 演练；引用 `dev-workflow` 4 技能（不复制）；`/java-backend-engineer:java-backend-engineer`、`/output-style java-backend-engineer` |
+| `delivery-orchestrator` | 1.0.0 | 脚本生成 | 全栈交付工程师 / 交付编排者：四问人格 + 6 门禁（DV1–DV6，集成/发布/验收）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/delivery-orchestrator:delivery-orchestrator`、`/output-style delivery-orchestrator` |
+
+**四岗职能体系已闭环**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）/ `delivery-orchestrator`（交付编排），四岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 的完整节点。路由表与交接契约来自单一事实源 `_shared/`，改后 `--all` 让四岗同步。
 
 两个生成插件的 rules / tools / assets / drills 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制。两组均含三类专业层：**人格**（`output-styles/`，身份边界 / 路由 / 交付标准 / 硬约束 / 出处）、**量化裁决资产**（评分卡 / 优先级公式 / 可复用判定表 + 交付自检 + 出处对照）、**回归演练**（`drills/` 用例与断言 + `tools/_verify_<group>.py` 自校验）。`dev-workflow` 另带 `assets/doc-spec-quickref.md` 替代外链的 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
 
@@ -53,12 +57,15 @@ claude plugin marketplace add D:\storage\ai\marketplace
 claude plugin install sinan-pm@scday-ai-marketplace --scope user
 claude plugin install dev-workflow@scday-ai-marketplace --scope user
 claude plugin install wiki-studio@scday-ai-marketplace --scope user
+claude plugin install senior-engineer@scday-ai-marketplace --scope user
+claude plugin install java-backend-engineer@scday-ai-marketplace --scope user
+claude plugin install delivery-orchestrator@scday-ai-marketplace --scope user
 
 # Codex
 codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```
 
-装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki` 等（插件名:技能名），或描述需求让 description 自动命中；`/output-style sinan-pm` / `dev-workflow` / `wiki-studio` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 

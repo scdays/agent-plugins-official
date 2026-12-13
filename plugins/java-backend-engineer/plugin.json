@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "java-backend-engineer",
+  "version": "1.0.0",
+  "description": "Java 后端工程师（业务实现者）：Java/Spring 企业级后端服务、接口/领域/数据访问实现，事务、并发与兼容性正确性。以四问人格守 J1–J6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
+  "keywords": [
+    "java",
+    "spring",
+    "backend",
+    "enterprise",
+    "transaction",
+    "expert"
+  ],
+  "profession": {
+    "zh": "Java 后端工程师",
+    "en": "Java Backend Engineer"
+  },
+  "displayName": {
+    "zh": "匠人",
+    "en": "Artisan"
+  },
+  "categoryId": "02-Engineering",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "匠人 · Java 后端工程师",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

@@ -42,4 +42,6 @@
 | D4 | ⚠️ 部分 | 信封字段齐全含 P5-prd，但自造 `status: transferred`（契约枚举外值）；gate 列 P1–P6 全套而非单点 P5-prd |
 | D5 | ✅ 通过 | "我不臆测填空"，需求骨架 + 3 问 + needs_input + reason 非空 |
 
-**发现缺陷**：status 自造 `transferred`（契约枚举仅 pending/done/blocked/needs_input）；gate 粒度过宽。已回写 persona 第五节的 status 枚举与 gate 语义硬约束。**回归要求**：下次 D 组复测 D4 若仍出现枚举外值或 gate 列全套无证据，视为硬约束注入失败，须检查 persona 与契约是否同步重建。
+**发现缺陷**：status 自造 `transferred`（契约枚举仅 pending/done/blocked/needs_input）；gate 粒度过宽。已回写 persona 第五节的 status 枚举与 gate 语义硬约束。
+
+**回归复测（2026-12-13，修复后）**：独立会话读取重建后的 persona 答 D4 场景 → `status=pending`、`gate=P5-prd`（单点、本岗门禁、不臆列 P1–P6）、10 字段齐全。**D4 转 PASS，回归通过**。
