@@ -1,5 +1,11 @@
 # 变更记录
 
+## 2026-12-13 — 安装手册新增"其他 AI Agent 工具接入"（§6 多端接入）
+
+- `docs/安装手册.md`：新增 §6 其他 Agent 工具接入——6.1 支持矩阵（Claude Code / Codex / Cursor / Windsurf / Gemini CLI / OpenCode 等）、6.2 散装接入通用四步（获取仓库 → 规则接入（junction 或并入指令文件）→ 技能按路径引用或建索引 → 人格并入系统指令）、6.3 两条红线（Claude 不散装 skills 防双份路由；散装规则按 `~/.claude/rules` junction 解析）。
+- 原 §6–§10 顺延为 §7–§11；开头覆盖说明、§3.1 工具表、README 文档导航行同步更新；修正 §8 中残留的 `claude-config/tools/` 旧仓路径引用。
+- validate FAIL 0。
+
 ## 2026-12-13 — 单仓单源迁移：claude-config 事实源并入 src/（方案 B 落地）
 
 - 迁移：`claude-config` 的 skills(19)/rules(17)/assets(10)/experts(40 含 _shared 与编排器引擎)/drills(4)/projects(8)/维护工具(8)/CLAUDE.md 存档 → 本仓库 `src/`（共 107 文件）；`build_plugins.py` / `build_experts.py` 移入 `tools/` 并改为仓内相对路径（`REPO_ROOT` 推导 SRC/OUT），生成插件 README 中的构建说明同步更新。
