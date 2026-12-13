@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "机器可读路由规格，与 routing-table.md 同源；改任一处须同步另一处并跑编排器自校验。orchestrator 是调度 meta 角色，不作为业务路由目标。",
+  "version": 2,
+  "note": "机器可读路由规格，与 routing-table.md 同源；改任一处须同步另一处并跑编排器自校验。orchestrator 是调度 meta 角色，不作为业务路由目标。v2 增加 L3 并行自治 planPolicy（计划驱动的 fan-out/fan-in）。",
   "roles": {
     "product-owner": {
       "domain": ["需求真伪", "优先级", "验收口径", "范围界定", "PRD", "用户故事"],
@@ -64,5 +64,13 @@
   "precedence": ["hardStop", "安全红线", "判断域独占", "主链路功能", "附属清单"],
   "fallback": "product-owner",
   "statusEnum": ["pending", "done", "blocked", "needs_input"],
-  "metaRole": "orchestrator"
+  "metaRole": "orchestrator",
+  "planPolicy": {
+    "note": "L3 并行自治：stage 线性流水线（stage 间串行聚合，stage 内任务并行派发），不做任意 DAG 以保持确定性。",
+    "parallelModel": "stage-linear",
+    "planStateFile": ".agent-state/plan-state.json",
+    "conflictPolicy": "escalate-user",
+    "fanoutAtomic": true,
+    "hardstopScan": true
+  }
 }

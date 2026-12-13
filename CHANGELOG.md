@@ -1,5 +1,16 @@
 # 变更记录
 
+## 2026-12-13 — L3 并行自治落地：计划驱动的 fan-out / fan-in（orchestrator v1.1.0）
+
+- **`orchestrator` v1.0.0 → v1.1.0**：引擎新增 L3 并行自治层，四条子命令 `plan / fanout / aggregate / run`，与 L2 五命令向后兼容：
+  - `plan`（**O7-plan-valid**）：校验并载入执行计划（stage 线性流水线 + stage 内并行，stage-linear 模型不做任意 DAG）；直派 user/orchestrator、重复 task id、缺字段一律拒载并输出具体违规项。
+  - `fanout`（**O8-fanout-atomic**）：stage 内任务原子并行派发——先全量预检（信封校验 + 硬停关键词扫描），任一失败整批不入队；信封用确定性 id `<plan>-<stage>-<task>`，重复 fanout 幂等 enqueued=0；派发信封必带 `planRef` 关联键。
+  - `aggregate`（**O9-aggregate-consistent**）：stage 全部任务出现 planRef 匹配的 done 才推进下一 stage；前序产物自动汇聚为下游 inputs（跨 stage 数据流无需任务级依赖声明）；同路径 artifacts 冲突按 `escalate-user` 生成 to=user / gate=O9 升级信封，不代裁决。
+  - `run`：自治调度循环（fanout → 聚合推进 → 四种停因让权：waiting/blocked/冲突/完成），引擎只推进状态机不执行任务，真实并行由多个执行端各自 claim 完成。
+- **契约升级（v2，四处同源）**：`routing-spec.json` 增 `planPolicy`（stage-linear / escalate-user / fanoutAtomic / hardstopScan）；`handoff-protocol.md` 新增第 6 节 L3 并行自治协议（plan schema、plan-state 独占维护、planRef 关联键、O7–O9 门禁）；`routing-table.md` 新增第 6 节 L3 命令接入点；orchestrator persona 升级 O1–O9 九道门禁并写入 planRef/状态分离硬约束。
+- **校验**：L3 端到端实测 `_e2e_l3.py` 20 PASS / 0 FAIL（正链路 T1–T9：载入→fanout→planRef 回写→聚合推进→产物汇聚→幂等→完成→verify；反例 R1–R5：直派 user、重复 id、硬停整批、同路径冲突升级、伪造 planRef 被拒）；`_verify_orchestrator.py` 50 → **81 项**（新增 F 组引擎功能冒烟 + L3 契约同步断言），分发态 81 PASS / 0 FAIL；五插件回归 + marketplace validate 全 0 FAIL。
+- 演练扩充：drill-cases 新增 F 组（演练 16–19 机检）与 G 组（演练 20–21 人工盲测：计划编写不越权、并行不冒领执行）；assertions 登记 F 组实测记录。
+
 ## 2026-12-13 — L2 编排器落地：按路由表自动派发任务（新增 orchestrator 专家）
 
 - **新增 `orchestrator` v1.0.0**（调度官 / Dispatcher，meta 角色，categoryId `00-Orchestration`）：

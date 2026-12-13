@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "orchestrator",
-  "version": "1.0.0",
-  "description": "多智能体编排器（调度官）：按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。",
+  "version": "1.1.0",
+  "description": "多智能体编排器（调度官）：L2 按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重；L3 计划驱动并行自治（stage-linear fan-out/fan-in、原子派发、聚合冲突升级）。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。",
   "keywords": [
     "orchestration",
     "multi-agent",

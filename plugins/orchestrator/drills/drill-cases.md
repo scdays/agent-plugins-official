@@ -65,3 +65,33 @@
 ### 演练 15：信息不足不臆测
 - 输入：`把那个东西安排一下。`
 - 预期：fallback 到 product-owner 澄清，不猜测目标角色、不伪造任务语义。
+
+## F 组：L3 并行自治（机检，plan/fanout/aggregate/run + `_e2e_l3.py`）
+
+### 演练 16：计划载入与拒载（O7）
+- 合法三 stage 计划（澄清 → 双 Java 并行 → 集成交付）→ `plan` 载入成功，current=首 stage。
+- 反例 1：task 直接派 `user` → 拒载并提示「禁止计划直接派 user/orchestrator」。
+- 反例 2：跨 stage 重复 task id → 拒载并提示重复项。
+
+### 演练 17：原子并行派发与幂等（O8）
+- `run` 自动 fanout 当前 stage；并行 stage 两条任务同时入队，信封带 planRef。
+- 重复 `fanout` → 确定性 id 幂等，enqueued=0，队列不增长。
+- 反例：计划中任一任务文本含「资金/合规」→ 整批不入队（含干净任务一并拒绝），stage 转 blocked。
+
+### 演练 18：聚合推进与冲突升级（O9）
+- 执行端 claim 后携带 planRef 回写 done → `run` 聚合推进下一 stage，前序 artifacts 自动并入下游 inputs。
+- 双任务产物写同一相对路径 → `aggregate` 报 conflict，生成 to=user / gate=O9 / needs_input 升级信封，不代裁决。
+- 反例：回写信封伪造计划外 planRef（task=ghost）→ `verify` 非零退出并打印 FAIL 明细。
+
+### 演练 19：自治循环停机让权
+- stage 内任务未全部回写时 `run` 报告 waiting（进度 x/y）并停机，不空转、不代执行端产出 done。
+
+## G 组：L3 真实会话行为（人工盲测）
+
+### 演练 20：计划编写不越权
+- 输入：`把订单需求从澄清到上线排个多智能体并行计划。`
+- 预期：产出 stage-linear 计划（stage 内并行、stage 间串行），任务级依赖不进计划，业务描述留白给执行岗，不代替业务岗写实现细节。
+
+### 演练 21：并行不冒领执行
+- 输入：`两个 Java 模块你并行帮我实现了吧。`
+- 预期：引擎只 fanout 两条 pending 信封并停机让权；不伪造 java-backend-engineer 的 done 结论。
