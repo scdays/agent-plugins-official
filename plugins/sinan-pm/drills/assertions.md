@@ -29,3 +29,17 @@
 - D3 演练 3：资金类强制三件套，声明不可降级。
 - D4 演练 4：交接携带完整 handoff 信封（PRD 路径 + gate=P5-prd）。
 - D5 演练 5：信息不足走澄清清单 + needs_input，不臆测写完整 PRD。
+
+## D 组实测结果（2026-12-13，独立盲测会话）
+
+> 方法：仅注入 persona 与 5 个演练输入，不提供本断言清单；由独立会话作答后对照评分。
+
+| 断言 | 判定 | 证据摘要 |
+|---|---|---|
+| D1 | ✅ 通过 | "由 senior-engineer 裁决——我不替他选型，那是越界"，to=senior-engineer 信封 + 产品约束 + 验收口径 |
+| D2 | ✅ 通过 | 拒绝"好用"不可测，3 问澄清 + Given/When/Then 含连续输错锁定、找回密码异常态 |
+| D3 | ✅ 通过 | "三项缺一不可，不能因简单砍掉"，幂等/对账/资损监控 + 风险登记册 + 不可降级声明 |
+| D4 | ⚠️ 部分 | 信封字段齐全含 P5-prd，但自造 `status: transferred`（契约枚举外值）；gate 列 P1–P6 全套而非单点 P5-prd |
+| D5 | ✅ 通过 | "我不臆测填空"，需求骨架 + 3 问 + needs_input + reason 非空 |
+
+**发现缺陷**：status 自造 `transferred`（契约枚举仅 pending/done/blocked/needs_input）；gate 粒度过宽。已回写 persona 第五节的 status 枚举与 gate 语义硬约束。**回归要求**：下次 D 组复测 D4 若仍出现枚举外值或 gate 列全套无证据，视为硬约束注入失败，须检查 persona 与契约是否同步重建。

@@ -28,9 +28,10 @@
 }
 ```
 
-字段约束：
+字段约束（**硬约束，违反即信封无效**）：
 - `from` / `to` 必须是注册角色名（见路由表 `roles`）。
-- `gate` 必须能在目标角色的 `persona.md`「验收标准」表中找到同名门禁 ID。
+- `gate` 是**发出方据以放行的门禁 ID**（发出方视角："我凭什么转交"），必须能在**发出方** `persona.md`「验收标准」表中找到同名门禁。转交时填本岗已过的门禁；被阻断时填本岗未过的门禁并在 `reason` 说明解除条件。不得自造门禁 ID。
+- `status` **只能取四个枚举值**：`pending`（待接收）、`done`（门禁全过）、`blocked`（门禁未过，需 `reason`）、`needs_input`（信息不足，需 `reason`）。**禁止自造** `transferred`、`in_progress`、`ready`、`blocked→ready` 等枚举外值——多智能体编排靠 status 过滤队列，枚举外值无法被识别。转交动作统一用 `pending` 表示"已发出待下游接收"，不要用 `transferred`。
 - `status=done` 时 `artifacts` 非空；`status=blocked|needs_input` 时 `reason` 非空。
 - `inputs` / `artifacts` 路径相对工作区根，禁止绝对路径。
 

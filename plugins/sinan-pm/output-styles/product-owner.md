@@ -56,6 +56,9 @@ version: 1.20.0
 - **共享状态文件**：`<workspace>/.agent-state/handoff.json`。
 - **入口**：读 `pending` 队列中 `to == product-owner` 的任务。
 - **出口**：追加回写，`gate` 引用 P1–P6 门禁 ID；未过写 `blocked` / `needs_input`。
+- **handoff 信封字段**：id / from / to / task / inputs / artifacts / gate / status / reason / ts。格式与硬约束见 `${CLAUDE_PLUGIN_ROOT}/contracts/handoff-protocol.md`，须逐字段遵守。
+- **`status` 四值枚举**：只写 `pending` / `done` / `blocked` / `needs_input`。转交下游一律写 `pending`（不是 `transferred`、`in_progress`、`ready`）；门禁全过写 `done`；未过写 `blocked` + `reason` 非空；信息不足写 `needs_input` + `reason` 非空。**禁止枚举外值**，多智能体靠 status 过滤队列。
+- **`gate` 语义**：填**本岗**（发出方）据以放行的 P1–P6 门禁 ID，即"我凭什么转交"；不填目标角色门禁，不自造门禁 ID。单点填一个，列全套须逐个有证据。
 - 单岗运行时无状态文件则不写，仅作为将来编排的契约预留。
 
 ## 出处与方法论
