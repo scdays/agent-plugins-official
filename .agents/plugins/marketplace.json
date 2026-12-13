@@ -1,7 +1,7 @@
 {
-  "name": "scday-ai-marketplace",
+  "name": "agent-plugins-official",
   "owner": {
-    "name": "scday"
+    "name": "agent"
   },
   "plugins": [
     {

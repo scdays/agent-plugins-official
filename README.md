@@ -34,8 +34,8 @@
 ```bash
 # ① 安装（GitHub 路径；本地路径见安装手册第 4 节）
 claude plugin marketplace add git@github.com:scdays/marketplace.git
-claude plugin install product-pm@scday-ai-marketplace --scope user
-# …按需装其余插件，@ 后是市场名 scday-ai-marketplace（不是仓库名）
+claude plugin install product-pm@agent-plugins-official --scope user
+# …按需装其余插件，@ 后是市场名 agent-plugins-official（不是仓库名）
 
 # ② 使用
 /product-pm:product-pm 梳理这个需求：…先出精简版，不写 PRD。     # 技能命令

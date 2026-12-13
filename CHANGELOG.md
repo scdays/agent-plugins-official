@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-13 — 市场更名：scday-ai-marketplace → agent-plugins-official
+
+- `.claude-plugin/marketplace.json` 与 `.agents/plugins/marketplace.json`：`name` → `agent-plugins-official`，`owner.name` → `agent`（两个清单手工维护，构建脚本只更新 plugins 数组，无需重建）。
+- 文档同步：README / 安装手册 / 接入速查 / 维护指南 全部安装与更新命令的 `@市场名` 换新；排障表新增"改名前已安装的机器需 remove 旧市场重新 add"条目；`~/.claude/CLAUDE.md` 能力来源节同步。
+- 历史 CHANGELOG 条目保留旧名原文，不回写。
+- **消费端迁移**：改名前已注册旧市场名的机器，先 `/plugin marketplace remove scday-ai-marketplace` 再重新 `marketplace add`。
+
 ## 2026-12-13 — 规则接线补课 + 散装链路退役（全插件化收口）
 
 - **接线 company-coding-standards（公司红线首次生效）**：`developing-backend-services` 加载清单新增框架层 `framework/company-coding-standards.md`（`COR-0xx`，Java 后端恒加载）；`checking-dev-rules` 的 check 子命令按 scope 纳入 COR 条款。
