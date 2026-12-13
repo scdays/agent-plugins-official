@@ -1,0 +1,60 @@
+{
+  "name": "senior-engineer",
+  "version": "1.0.0",
+  "description": "高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
+  "expertType": "agent",
+  "agentName": "senior-engineer",
+  "profession": {
+    "zh": "高级开发工程师",
+    "en": "Technical Steward"
+  },
+  "displayName": {
+    "zh": "守门人",
+    "en": "Gatekeeper"
+  },
+  "categoryId": "02-Engineering",
+  "outputStyles": [
+    "./output-styles/senior-engineer.md"
+  ],
+  "agents": [
+    "./agents/senior-engineer.md"
+  ],
+  "skills": [
+    "./skills/senior-engineer"
+  ],
+  "skillRefs": [
+    {
+      "name": "designing-solutions",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "fixing-bugs",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "refactoring-code",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "reviewing-incidents",
+      "source": "dev-workflow"
+    },
+    {
+      "name": "checking-dev-rules",
+      "source": "dev-workflow"
+    }
+  ],
+  "contracts": [
+    "./contracts/handoff-protocol.md",
+    "./contracts/routing-table.md"
+  ],
+  "drills": "./drills/drill-cases.md",
+  "keywords": [
+    "engineering",
+    "code-review",
+    "architecture",
+    "quality",
+    "expert"
+  ],
+  "selfVerify": "./tools/_verify_senior-engineer.py"
+}

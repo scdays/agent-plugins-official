@@ -28,9 +28,10 @@
 
 | 插件 | 版本 | 维护方式 | 组成 / 调用 |
 |---|---|---|---|
-| `sinan-pm` | 1.19.25 | 手工维护 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产 + output-style；`/sinan-pm:product-pm` |
+| `sinan-pm` | 1.20.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产；v1.20.0 叠加 `product-owner` 四问人格与交接契约；`/sinan-pm:product-pm`、`/output-style product-owner` |
 | `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
+| `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
 
 两个生成插件的 rules / tools / assets / drills 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制。两组均含三类专业层：**人格**（`output-styles/`，身份边界 / 路由 / 交付标准 / 硬约束 / 出处）、**量化裁决资产**（评分卡 / 优先级公式 / 可复用判定表 + 交付自检 + 出处对照）、**回归演练**（`drills/` 用例与断言 + `tools/_verify_<group>.py` 自校验）。`dev-workflow` 另带 `assets/doc-spec-quickref.md` 替代外链的 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
 

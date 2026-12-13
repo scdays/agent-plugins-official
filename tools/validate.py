@@ -82,6 +82,27 @@ def validate_manifest(rel, tag):
         tools_dir = os.path.join(base, "tools")
         if os.path.isdir(tools_dir) and any(f.startswith("_verify_") and f.endswith(".py") for f in os.listdir(tools_dir)):
             chk(True, f"{tag}: {name} ships self-verify script")
+        # function-role expert structures (Phase 0/1): four-question persona + contracts
+        with open(claude_m, encoding="utf-8") as f:
+            cm = json.load(f)
+        if cm.get("expertType") == "agent" and "skillRefs" in cm:
+            chk("profession" in cm and "categoryId" in cm, f"{tag}: {name} expert profession/category")
+            # agent persona carries four questions
+            agents = cm.get("agents") or []
+            persona_ok = False
+            for a in agents:
+                ap = os.path.join(base, a.lstrip("./"))
+                if os.path.isfile(ap):
+                    with open(ap, encoding="utf-8") as f:
+                        ptxt = f.read()
+                    if all(s in ptxt for s in ("判断域", "验收标准", "升级条件", "AI 协作契约", "交接契约")):
+                        persona_ok = True
+            chk(persona_ok, f"{tag}: {name} expert persona four-questions")
+            for c in cm.get("contracts", []):
+                chk(os.path.isfile(os.path.join(base, c.lstrip("./"))), f"{tag}: {name} contract resolves -> {c}")
+            for r in cm.get("skillRefs", []):
+                src = r.get("source") if isinstance(r, dict) else None
+                chk(bool(src), f"{tag}: {name} skillRef has source")
 
 
 validate_manifest(".claude-plugin/marketplace.json", "claude")

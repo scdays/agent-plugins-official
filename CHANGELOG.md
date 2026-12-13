@@ -1,5 +1,15 @@
 # 变更记录
 
+## 2026-12-13 — Phase 0/1：职能专家体系（四问人格 + 交接契约 + 多智能体预埋）
+
+- **架构决策**：保留职能制，但划分轴从"技术栈/资历/工种"改为"责任边界 + 判断类型"；人格从官方的"怎么干活"升级为"四问 + 交接契约"（判断域 / 验收标准 / 升级条件 / AI 协作契约 / 交接契约）。技能走"引用不复制"，实体留在共享库，避免多份漂移。
+- **Phase 0 底座**（事实源 `claude-config/experts/`）：新增 `_template/persona.md`（四问骨架）、`_shared/handoff-protocol.md`（handoff JSON 信封 + 共享状态文件 + 消费/产出协议 + 角色注册）、`_shared/routing-table.md`（信号→角色、升级规则、裁决序、编排器接入点）。新增 `tools/build_experts.py`：支持 `new`（新建）与 `merge`（增量升级，保留原资产）两种模式，双 manifest 注入 profession/displayName/categoryId，注册两处市场清单。`validate.py` 增加专家结构校验。
+- **Phase 1 两岗**：
+  - `senior-engineer` v1.0.0（新建）：高级开发工程师 / 技术守门人。四问人格 + 6 项验收门禁（S1–S6）+ 升级表 + 引用 `dev-workflow` 5 个共享技能；自带评分卡/自检/出处资产、演练 5 例、自校验脚本。
+  - `sinan-pm` v1.19.25 → **v1.20.0**（增量升级）：叠加 `product-owner` 职能人格（四问 + P1–P6 门禁），**原有 11 份能力资产与 avatar 完整保留**；双 manifest 增量合并职能字段，未覆盖原描述/作者/license。
+- **多智能体预埋**：`contracts/` 下发到每个专家包，`handoff.json` 单岗运行无副作用；四问的"升级条件"即编排器路由表数据源，为 L1 串行交接 / L2 条件编排预留，无需未来返工。
+- 校验：senior `_verify` 28 PASS、product-owner `_verify` 29 PASS、marketplace `validate.py` 150 PASS，均 0 FAIL；skillRefs 来源全部解析，两处市场清单一致。
+
 ## 2026-12-13 — P1/P2 专业化：人格、量化裁决资产与回归演练
 
 - `dev-workflow` 升至 v1.1.0、`wiki-studio` 升至 v1.1.0。两插件从"能用的流程工具包"升级为"可交付的专家作品"。

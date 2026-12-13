@@ -1,39 +1,36 @@
-# sinan-pm · 司南产品经理专家（标准 Plugin 包）
+# 司南 · 资深产品经理
 
-版本 1.19.25。一份包同时携带 Claude Code 与 Codex 清单，两端均可安装。
+**版本：1.20.0**
 
-## 包含组件
-- skills/product-pm/SKILL.md —— 产品经理完整工作流（技能）
-- skills/product-pm/assets/*.md —— 10 个知识库 + 头像（单一事实源，被技能/代理引用）
-- agents/product-pm-expert.md —— 司南 subagent（人格 / 大脑）
-- output-styles/sinan-pm.md —— 司南人格输出样式（Claude `/output-style`，复刻"选专家"体验）
-- .claude-plugin/plugin.json + plugin.json —— 两端 manifest
-- .claude-plugin/marketplace.json + .agents/plugins/marketplace.json —— 两端市场清单
+司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家：四问人格 + 交接契约，可接入多智能体流水线。
 
-## Claude Code 安装
+由 `claude-config/tools/build_experts.py` 从事实源自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
+本包为 `sinan-pm` 的**增量升级**：原有技能与 11 份能力资产完整保留，仅叠加职能化专家层。
+
+## 组成
+
+- `agents/product-owner.md`：Agent 人格定义（四问结构）。
+- `output-styles/product-owner.md`：可切换人格，`/output-style product-owner`。
+- `contracts/`：交接契约（handoff 信封 + 路由表），多智能体预埋。
+- `drills/`：演练用例与断言清单；`tools/_verify_product-owner.py`：结构自校验。
+- `assets/`：量化门禁资产（评分卡 / 自检 / 出处）。
+- 双 manifest：Claude `.claude-plugin/plugin.json` + Codex `plugin.json`，含 `profession` / `displayName` / `categoryId` 职能字段。
+
+## 引用的共享技能（不复制）
+
+- `/sinan-pm:product-pm`
+
+## 四问人格
+
+1. **判断域**：对什么结果负责，与哪些角色不重叠。
+2. **验收标准**：可断言的门禁 ID（见人格文件表格）。
+3. **升级条件**：触发转交的条件与目标角色，编排器路由表数据源。
+4. **AI 协作契约**：AI 做什么、本岗保留什么判断、哪些不得外包。
+5. **交接契约**：handoff.json 信封格式（单岗运行无副作用）。
+
+## 自校验
+
 ```bash
-# 方式 1：加市场后安装（可更新）
-claude plugin marketplace add <本目录路径或Git仓库>
-claude plugin install sinan-pm@sinan-market
-# 会话内等效：/plugin marketplace add <路径>  →  /plugin install sinan-pm@sinan-market
-# 方式 2：本地直载（当前会话）
-claude --plugin-dir <本目录路径>
+cd <plugin-root> && python tools/_verify_product-owner.py
 ```
-使用：技能 `/sinan-pm:product-pm`；人格 `/output-style sinan-pm`；委托 `让 product-pm-expert 写这份 PRD`。
-
-## Codex 安装
-```bash
-codex plugin marketplace add <owner/repo>       # 或 /plugins 浏览器
-codex plugin add sinan-pm@sinan-market
-# 本地目录可直接：codex plugin add <本目录路径>
-```
-安装后**新开一个会话**。使用：`$product-pm` 选技能，或直接描述需求自动触发。
-
-## 资产路径
-技能与代理内的知识库引用统一为 `${CLAUDE_PLUGIN_ROOT}/skills/product-pm/assets/<文件>`，
-确保插件被复制到缓存目录后仍能解析。Codex 兼容清单同样支持该变量。
-
-## 校验
-```bash
-claude plugin validate <本目录路径>
-```
+退出码 0 = 结构校验全过；D 组行为断言需按 `drills/drill-cases.md` 在真实会话人工执行。
