@@ -28,14 +28,14 @@
 
 | 插件 | 版本 | 维护方式 | 组成 / 调用 |
 |---|---|---|---|
-| `sinan-pm` | 1.20.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产；v1.20.0 叠加 `product-owner` 四问人格与交接契约；`/sinan-pm:product-pm`、`/output-style product-owner` |
+| `sinan-pm` | 1.21.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产；v1.20.0 叠加 `product-owner` 四问人格与交接契约；`/sinan-pm:product-pm`、`/output-style product-owner` |
 | `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
-| `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁（S1–S6）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
-| `java-backend-engineer` | 1.0.0 | 脚本生成 | Java 后端工程师 / 业务实现者：四问人格 + 6 门禁（J1–J6，事务/并发/兼容）+ 交接契约 + 5 演练；引用 `dev-workflow` 4 技能（不复制）；`/java-backend-engineer:java-backend-engineer`、`/output-style java-backend-engineer` |
-| `delivery-orchestrator` | 1.0.0 | 脚本生成 | 全栈交付工程师 / 交付编排者：四问人格 + 6 门禁（DV1–DV6，集成/发布/验收）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/delivery-orchestrator:delivery-orchestrator`、`/output-style delivery-orchestrator` |
-| `frontend-engineer` | 1.0.0 | 脚本生成 | 前端工程师 / 织面：四问人格 + 6 门禁（F1–F6，契约对齐/组件状态/异常态/红绿/兼容/证据）+ 交接契约 + 5 演练（可与 Java 后端同 stage 并行）；引用 `dev-workflow` 4 技能（不复制）；`/frontend-engineer:frontend-engineer`、`/output-style frontend-engineer` |
-| `rapid-dev-engineer` | 1.0.0 | 脚本生成 | 快速全栈工程师 / 快栈：小需求单岗快速闭环（四要素开场 + 先检查后实现 + 实际证据，R1–R3）；**不进编排器路由**的快速入口，产出进正式仓库前须过 SE 的 S5 审查；引用 `dev-workflow` 5 技能（不复制）；`/output-style rapid-dev-engineer` |
+| `senior-engineer` | 1.0.2 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 第〇条快答闸门 + 6 门禁（S1–S6）+ 先读后答 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
+| `java-backend-engineer` | 1.0.2 | 脚本生成 | 资深 Java 开发工程师 / 业务实现者（匠人）：四问人格 + 6 门禁（J1–J6，事务/并发/兼容）+ 先读后答 + dev/prod 分环境 + 交接契约 + 5 演练；引用 `dev-workflow` 4 技能（不复制）；`/java-backend-engineer:java-backend-engineer`、`/output-style java-backend-engineer` |
+| `delivery-orchestrator` | 1.0.2 | 脚本生成 | 资深全栈交付工程师 / 交付编排者（舵手）：四问人格 + 6 门禁（DV1–DV6，集成/发布/验收）+ 四步排障法 + 先读后答 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/delivery-orchestrator:delivery-orchestrator`、`/output-style delivery-orchestrator` |
+| `frontend-engineer` | 1.0.2 | 脚本生成 | 资深前端开发工程师 / 界匠：四问人格 + 6 门禁（F1–F6）+ 先读后答 + dev/prod 分环境 + 交接契约 + 5 演练（可与 Java 后端同 stage 并行）；引用 `dev-workflow` 4 技能（不复制）；`/frontend-engineer:frontend-engineer`、`/output-style frontend-engineer` |
+| `rapid-dev-engineer` | 1.0.1 | 脚本生成 | 快速全栈工程师 / 快栈：小需求单岗快速闭环（四要素开场 + 先检查后实现 + 实际证据 + 工程档案 PROJECT.md，R1–R3）；**不进编排器路由**的快速入口，产出进正式仓库前须过 SE 的 S5 审查；引用 `dev-workflow` 5 技能（不复制）；`/output-style rapid-dev-engineer` |
 | `orchestrator` | 1.1.0 | 脚本生成 | 多智能体编排器（调度官，meta 角色）：L2 可运行引擎 `tools/orchestrator.py` 按路由表自动派发 + 机器路由规格 + O1–O9 门禁 + 21 演练；L3 计划驱动并行自治（stage-linear fan-out/fan-in、原子派发、聚合冲突升级）；只调度不做业务判断；`/output-style orchestrator` |
 
 **五岗职能体系已闭环，L2 条件编排与 L3 并行自治均已落地**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）∥ `frontend-engineer`（前端实现，可并行）/ `delivery-orchestrator`（交付编排），五岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 节点；`orchestrator`（调度官，meta 角色）用可运行引擎 `tools/orchestrator.py` 读 `contracts/routing-spec.json` 按信号自动派发、维护 append-only 状态机与幂等，把 L1 人工交接升级为 L2 条件编排；L3 追加 `plan/fanout/aggregate/run` 四命令：执行计划（stage-linear：stage 间串行聚合、stage 内并行派发）+ 原子 fan-out（硬停整批拒绝、确定性 id 幂等）+ 聚合 fan-in（全 done 才推进、产物自动汇聚、同路径冲突 escalate-user 转 user）+ 自治调度循环（四种停因让权，引擎不执行任务）。路由表、路由规格与交接契约来自单一事实源 `_shared/`，改后 `--all` 让所有专家同步。快速试用：
