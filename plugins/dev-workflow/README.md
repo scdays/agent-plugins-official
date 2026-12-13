@@ -1,6 +1,8 @@
 # dev-workflow
 
-开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。规则、工具与 DOC_SPEC 快查随插件自包含。
+**版本：1.1.0**
+
+开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。含工程师人格、量化评分卡、交付自检与回归演练，规则与工具随插件自包含。
 
 由 `claude-config/tools/build_plugins.py` 从事实源自动生成，请勿手工编辑本目录。
 修改技能或规则后，在事实源改动并重跑构建：
@@ -14,9 +16,18 @@ python tools/build_plugins.py dev-workflow
 
 - `skills/`：15 个技能（路径已改写为 `${CLAUDE_PLUGIN_ROOT}/...`）
 - `rules/`：12 个规则文件（按本组实际引用筛选），随插件自包含
-- `assets/`：1 份模板 / 快查资产，随插件自包含
-- `tools/`：2 个工具脚本，随插件自包含
+- `assets/`：4 份模板 / 快查 / 决策资产，随插件自包含
+- `output-styles/`：dev-workflow 人格（含身份边界 / 路由 / 交付标准 / 硬约束 / 出处）
+- `drills/`：2 份演练用例 + 断言清单（回归用）
+- `tools/`：3 个工具脚本（含本组 `_verify_dev-workflow.py` 自校验），随插件自包含
 - `.claude-plugin/plugin.json` / `plugin.json`：Claude / Codex 双端清单
+
+## 专业标准与自校验
+
+插件不止给步骤，还给量化裁决与可证明的回归：
+- 评分 / 判定 / 优先级等决策资产在 `assets/`，技能正文按锚点引用，改资产即改标准（单一事实源）。
+- `output-styles/` 提供可切换人格：`/output-style dev-workflow`。
+- `drills/` 给出真实会话演练用例与断言清单；构建后运行 `python tools/_verify_dev-workflow.py` 做结构回归（0 FAIL 为通过），D 组行为演练需人工按 `drills/*/drill-cases.md` 执行。
 
 ## 前置数据契约（运行时）
 
@@ -37,3 +48,4 @@ python tools/build_plugins.py dev-workflow
 ## 调用
 
 安装后技能带命名空间：`/dev-workflow:<skill-name>`，或描述需求让 description 自动命中。
+人格切换：`/output-style dev-workflow`（若本组提供）。结构自校验：`python tools/_verify_dev-workflow.py`。

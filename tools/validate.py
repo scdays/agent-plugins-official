@@ -65,6 +65,23 @@ def validate_manifest(rel, tag):
                     else:
                         target = os.path.join(d, r)
                     chk(os.path.exists(target), f"{tag}: asset resolves -> {r}")
+        # professional structures: output-style, drills, self-verify (P1/P2)
+        ostyles_dir = os.path.join(base, "output-styles")
+        if os.path.isdir(ostyles_dir):
+            for fn in os.listdir(ostyles_dir):
+                if fn.endswith(".md"):
+                    with open(os.path.join(ostyles_dir, fn), encoding="utf-8") as f:
+                        txt = f.read()
+                    chk(bool(re.search(r"^name:\s*\S+", txt, re.M)), f"{tag}: {name} output-style {fn} has name")
+        drills_dir = os.path.join(base, "drills")
+        if os.path.isdir(drills_dir):
+            has_cases = any(f.endswith("drill-cases.md") for _, _, fs in os.walk(drills_dir) for f in fs)
+            has_assert = any(f.endswith("assertions.md") for _, _, fs in os.walk(drills_dir) for f in fs)
+            chk(has_cases, f"{tag}: {name} drills have case file")
+            chk(has_assert, f"{tag}: {name} drills have assertion file")
+        tools_dir = os.path.join(base, "tools")
+        if os.path.isdir(tools_dir) and any(f.startswith("_verify_") and f.endswith(".py") for f in os.listdir(tools_dir)):
+            chk(True, f"{tag}: {name} ships self-verify script")
 
 
 validate_manifest(".claude-plugin/marketplace.json", "claude")

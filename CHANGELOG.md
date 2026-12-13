@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — P1/P2 专业化：人格、量化裁决资产与回归演练
+
+- `dev-workflow` 升至 v1.1.0、`wiki-studio` 升至 v1.1.0。两插件从"能用的流程工具包"升级为"可交付的专家作品"。
+- **P1 人格与裁决**：新增 `output-styles/<group>.md` 可切换人格（身份边界 / 开工路由 / 交付标准 / 硬约束 / 出处五段），并在双 manifest 声明 `outputStyles`。新增决策资产：`dev-workflow/assets/solution-scorecard.md`（五维评分卡 1–5 + 加权总分 + 不选理由 + ADR 阈值）、`audit-priority.md`（`P = S × I × C` 四档）、`reusable-criteria.md`（可复用结论六项判定 + Diátaxis/PARA 落点）；两组各补 `deliverable-check.md`（交付自检）与 `methodology-sources.md`（ADR/DDD/契约测试/5Why、Diátaxis/PARA/风险矩阵出处）。技能正文按锚点引用资产：`designing-solutions` 用评分卡、`auditing-wiki` 用优先级公式、`distilling-knowledge` 用判定表。
+- **P2 回归演练**：新增 `drills/<group>/`（drill-cases 用例 5/4 个 + assertions 断言清单，分机械项 A/B/C 与人工项 D 两层）与随插件分发的 `tools/_verify_<group>.py` 自校验脚本（从脚本位置推断插件根，无本机绝对路径）。
+- `build_plugins.py` 扩展：`output-style.md` 源改安装到 `output-styles/`（不在 assets 重复）、drills 复制、verify 脚本纳入白名单、README 生成版本行与新结构说明、技能与规则引用改写统一。`validate.py` 增加 output-style / drills / verify 结构校验。规则复制同时走 `rewrite_paths`，修复 `~/.claude/tools/` 未被改写的问题；`doclint.py` 引用归一为项目侧可选资产。
+- 校验：dev `_verify` 52 PASS / 0 FAIL、wiki `_verify` 47 PASS / 0 FAIL、marketplace `validate.py` 96 PASS / 0 FAIL。
+
 ## 2026-12-13 — P0 专业化补强：清外部依赖、规则瘦身、补快查资产
 
 - `dev-workflow` 升至 v1.0.2、`wiki-studio` 升至 v1.0.1。规则改为按分组白名单复制：`dev-workflow` 17 → 12 份（仅保留技能直接引用及 `java-backend` / `vue-frontend` 传递依赖的 `general-coding`、`spore-ddd-layers`），`wiki-studio` 17 → 2 份（仅 `personal-wiki`、`documentation-convention`）。

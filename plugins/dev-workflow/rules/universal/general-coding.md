@@ -57,8 +57,8 @@ scope: universal
   **机械校验（必须执行）**：
 
   ```bash
-  python ~/.claude/tools/check-fqn.py <改动的文件或模块目录>   # 检测，退出码 1 = 有 ERROR
-  python ~/.claude/tools/fix-fqn.py <文件或目录>                # 自动修复 ERROR 类（冗余）
+  python ${CLAUDE_PLUGIN_ROOT}/tools/check-fqn.py <改动的文件或模块目录>   # 检测，退出码 1 = 有 ERROR
+  python ${CLAUDE_PLUGIN_ROOT}/tools/fix-fqn.py <文件或目录>                # 自动修复 ERROR 类（冗余）
   ```
 
   判定分级：ERROR = 该包已 import 却仍写全名（纯冗余，必须修）；

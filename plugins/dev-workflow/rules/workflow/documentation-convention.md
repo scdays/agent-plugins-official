@@ -55,7 +55,7 @@ scope: workflow
 | 提炼（发布后，可选） | Personal Wiki 知识页 + rules 回填 | /distilling-knowledge | 源文档已定稿；提炼清单经用户确认 | 不改变工作线状态 |
 
 - `[DOCS-011]` 03-06 无专设技能：随对应阶段自然产出；**过门三件事**（落盘段文档 + 追加 README 章节阶段日志 + 刷新状态）见"README 结构"节，缺一不算过门。
-- `[DOCS-012]` **提炼桥**：01/02 定稿后或发布后，可走 `/distilling-knowledge` 把可复用结论提炼进 Personal Wiki（过程档案→知识资产），重大约束经确认回填 `~/.claude/rules/`。属可选动作，不改变工作线状态；两库边界见 `rules/workflow/personal-wiki.md`（AI Notes 只读、禁读敏感区）。
+- `[DOCS-012]` **提炼桥**：01/02 定稿后或发布后，可走 `/distilling-knowledge` 把可复用结论提炼进 Personal Wiki（过程档案→知识资产），重大约束经确认回填 `${CLAUDE_PLUGIN_ROOT}/rules/`。属可选动作，不改变工作线状态；两库边界见 `${CLAUDE_PLUGIN_ROOT}/rules/workflow/personal-wiki.md`（AI Notes 只读、禁读敏感区）。
 - `[DOCS-013]` **起点分诊**：含糊的开发请求先走 `/routing-dev-tasks` 判路由（需求/新项目→`/analyzing-requirements`，开发中 bug→`/fixing-bugs`，生产事件→`/reviewing-incidents`，重构→`/refactoring-code`），确认后再进入对应阶段。
 - `[DOCS-014]` 任意段可挂起：frontmatter 状态改挂起，悬挂项写原因。
 

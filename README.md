@@ -29,10 +29,10 @@
 | 插件 | 版本 | 维护方式 | 组成 / 调用 |
 |---|---|---|---|
 | `sinan-pm` | 1.19.25 | 手工维护 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产 + output-style；`/sinan-pm:product-pm` |
-| `dev-workflow` | 1.0.2 | 脚本生成 | 15 技能 + 12 规则 + 1 快查资产 + 2 工具，自包含；`/dev-workflow:<skill-name>` |
-| `wiki-studio` | 1.0.1 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 2 工具；`/wiki-studio:<skill-name>` |
+| `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
+| `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
 
-两个生成插件的 rules / tools 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制；`dev-workflow` 另带 `assets/doc-spec-quickref.md`，替代原先外链的项目 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
+两个生成插件的 rules / tools / assets / drills 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制。两组均含三类专业层：**人格**（`output-styles/`，身份边界 / 路由 / 交付标准 / 硬约束 / 出处）、**量化裁决资产**（评分卡 / 优先级公式 / 可复用判定表 + 交付自检 + 出处对照）、**回归演练**（`drills/` 用例与断言 + `tools/_verify_<group>.py` 自校验）。`dev-workflow` 另带 `assets/doc-spec-quickref.md` 替代外链的 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
 
 | 变量 | 指向 | 说明 |
 |---|---|---|
@@ -57,7 +57,7 @@ claude plugin install wiki-studio@scday-ai-marketplace --scope user
 codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```
 
-装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki` 等（插件名:技能名），或描述需求让 description 自动命中；`/output-style sinan-pm` 切换人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki` 等（插件名:技能名），或描述需求让 description 自动命中；`/output-style sinan-pm` / `dev-workflow` / `wiki-studio` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 
