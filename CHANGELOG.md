@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — 快速通道落地：rapid-dev-engineer v1.0.0（快栈 / Swift，市场第 9 插件）
+
+- **定位**：小需求（1–3 天、单人闭环、非生产/资金）单岗端到端快速实现的轻量人格，对应外部"栈师"类单体全栈专家的规范化移植——**不进编排器路由表**，是多智能体体系之外的快速入口。
+- **门禁 R1–R3（刻意精简）**：R1-four-factors（四要素开场不臆测 + 最小 spec）、R2-check-first（先检查后实现 + 关键变更回滚）、R3-evidence（实际运行证据，未跑过不写通过）。
+- **与五岗的接口**：唯一强制出口——产出进正式仓库/生产环境前须切 senior-engineer 过 S5 审查（blocker 清零）；需求升级（要留痕/碰生产/跨多人）显式转五岗接力。
+- **定位断言**：`_verify_rapid-dev-engineer.py` 校验 routing-table 与 routing-spec 均不含本角色（C3），防止快速通道静默混入接力；分发态 33 PASS / 0 FAIL。
+- 七岗回归（29/28/33/36/33/33/82）全 0 FAIL，validate FAIL 0。
+
 ## 2026-12-13 — 吸收外部专家优点：四岗 persona 增补三条实践（SE/JBE/FE/DV v1.0.1）
 
 - 对比外部专家 `fullstack-dev-engineer`（栈师）后，吸收其三条成熟实践进五岗 persona 判据：

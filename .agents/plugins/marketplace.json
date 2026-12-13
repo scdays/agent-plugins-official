@@ -35,6 +35,11 @@
       "description": "前端工程师（界面实现者）：Web 前端应用（Vue/React 等）页面与组件实现、状态管理、接口联调前端侧、交互与异常态完整性、前端构建与浏览器兼容。以四问人格守 F1–F6 门禁，按交接契约与多智能体流水线协作（可与 Java 后端同 stage 并行）；技能引用共享库 dev-workflow，不复制实体。"
     },
     {
+      "name": "rapid-dev-engineer",
+      "source": "./plugins/rapid-dev-engineer",
+      "description": "快速全栈工程师（快栈）：小需求（1-3 天、单人闭环、非生产/资金）单岗端到端快速实现，四要素开场、先检查后实现、实际运行证据；不进编排器路由，是多智能体体系之外的快速入口，产出进正式仓库前须过 senior-engineer 的 S5 审查。技能引用共享库 dev-workflow，不复制实体。"
+    },
+    {
       "name": "delivery-orchestrator",
       "source": "./plugins/delivery-orchestrator",
       "description": "全栈交付工程师（交付编排者）：从需求到上线的端到端交付闭环、前后端集成、发布部署与运维排障，多任务分派与集成验收。以四问人格守 DV1–DV6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。"
