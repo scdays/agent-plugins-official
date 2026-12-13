@@ -28,7 +28,7 @@
 
 | 插件 | 版本 | 维护方式 | 组成 / 调用 |
 |---|---|---|---|
-| `product-pm` | 1.23.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-owner 技能（11 份知识资产自包含）；v1.20.0 叠加四问人格与交接契约；v1.23.0 包定名 product-pm；`/product-pm:product-owner`、`/output-style product-owner` |
+| `product-pm` | 1.24.0 | 增量升级 | 司南产品经理专家：agent 人格 + product-pm 技能（11 份知识资产自包含）；v1.20.0 叠加四问人格与交接契约；v1.24.0 包与技能均定名 product-pm；`/product-pm:product-pm`、`/output-style product-owner` |
 | `dev-workflow` | 1.1.0 | 脚本生成 | 15 技能 + 12 规则 + 4 决策资产 + 人格 + 5 演练 + 3 工具，自包含；`/dev-workflow:<skill-name>`、`/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 4 决策资产 + 人格 + 4 演练 + 3 工具；`/wiki-studio:<skill-name>`、`/output-style wiki-studio` |
 | `senior-engineer` | 1.0.2 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 第〇条快答闸门 + 6 门禁（S1–S6）+ 先读后答 + 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
@@ -79,7 +79,7 @@ claude plugin install delivery-orchestrator@scday-ai-marketplace --scope user
 codex plugin add D:\storage\ai\marketplace\plugins\product-pm
 ```
 
-装好后：Claude 用 `/product-pm:product-owner`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/frontend-engineer:frontend-engineer`、`/fullstack-dev-engineer:fullstack-dev-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/product-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/frontend-engineer:frontend-engineer`、`/fullstack-dev-engineer:fullstack-dev-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 
@@ -105,7 +105,7 @@ claude plugin install wiki-studio@scday-ai-marketplace --scope user
 claude plugin list
 ```
 
-私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/product-pm:product-owner` 等技能，避免缓存未刷新。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
+私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/product-pm:product-pm` 等技能，避免缓存未刷新。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
 
 **Codex**
 

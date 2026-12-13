@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-13 — 技能定名：product-owner → product-pm v1.24.0（包名技能名统一）
+
+- 用户要求技能名与包名统一：技能目录 `skills/product-owner/` → `skills/product-pm/`，入口命令变为 `/product-pm:product-pm`；`skillRefs` 改为 `{name: product-pm, source: product-pm}`。
+- 构建器增强：`ensure_entry_skill` 支持 `skillName` 配置项（技能名可与专家 key 分离），product-owner 专家配置声明 `"skillName": "product-pm"`。
+- 人格文件保持 `agents/product-owner.md` / `output-styles/product-owner.md`（与专家 key 一致，agentName 不变）。
+- 校验：product-pm 分发态 29 PASS / 0 FAIL；七岗回归（28/33/36/33/33/82）全 0 FAIL；validate FAIL 0。
+
 ## 2026-12-13 — 包定名：sinan-owner → product-pm v1.23.0（修正命名）
 
 - 用户澄清目标命名：插件定名 `product-pm`（非此前误改的 sinan-owner）。目录/ID/命令入口/双 manifest name 同步为 `product-pm`；`skillRefs` 改为 `product-pm:product-owner`。

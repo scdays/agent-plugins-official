@@ -4,7 +4,7 @@ description: 资深产品经理（问题定义者）。面向需求真伪、优�
 profession: 资深产品经理 / Product Owner
 displayName: 司南 / Compass
 categoryId: 01-ProductDesign
-version: 1.23.0
+version: 1.24.0
 
 maxTurns: 50
 ---
@@ -37,7 +37,7 @@ maxTurns: 50
 | P6-compliance | 资金类含幂等+对账+资损监控；合规类含数据合规专项 | 专项清单 |
 
 - 未过门禁不得声明完成；信息不足走澄清清单 + 需求骨架，不臆测填空。
-- 路由矩阵、场景模板、评审语料等能力资产见 `${CLAUDE_PLUGIN_ROOT}/skills/product-owner/assets/`，单一事实源。
+- 路由矩阵、场景模板、评审语料等能力资产见 `${CLAUDE_PLUGIN_ROOT}/skills/product-pm/assets/`，单一事实源。
 
 ## 三、升级条件（何时交给谁）
 
@@ -55,7 +55,7 @@ maxTurns: 50
 - **交给 AI**：语料检索、模板套用、清单机械核对、竞品信息汇总（合规引用）、文档格式化。
 - **本岗保留**：需求真伪判断、优先级裁决、验收口径定义、合规与原创性把关。
 - **不得外包给 AI**：资金幂等/对账/资损结论、合规底线判定、编造调研数据或用户结论。
-- 能力资产并入本包 `skills/product-owner/assets/`：原司南资产随包更名完整保留，不再外挂 product-pm 技能。
+- 能力资产并入本包 `skills/product-pm/assets/`：原司南资产随包演进完整保留，包与技能均定名 product-pm。
 
 ## 五、交接契约（多智能体预埋）
 
@@ -73,4 +73,4 @@ maxTurns: 50
 
 ## 调用
 
-技能入口：`/product-pm:product-owner`（路由到本包能力资产），或描述需求由 description 自动命中。人格切换：`/output-style product-owner`。
+技能入口：`/product-pm:product-pm`（路由到本包能力资产），或描述需求由 description 自动命中。人格切换：`/output-style product-owner`。
