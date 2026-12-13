@@ -33,7 +33,7 @@ description: 实施段多代理自动化编排。当用户说 /implementing-plan
 3. 校验（并行多维）→ 违规清零；未清零退回编码代理修复并记录轮次。
 4. 测试（两段式）→ 按 ${CLAUDE_PLUGIN_ROOT}/rules/workflow/unit-testing.md 口径报告。
 5. P2 前端：同构一轮（校验 → 测试）。
-6. 主会话过门：出 04-评审报告（D 系列转 ☑ + C 系列结果 + 问题清单 S1-S4）→ 05-测试报告 → 06-待联调清单（E 系列与环境依赖项）→ README 阶段日志 + 状态推进（实施中→待合入）→ 执行 DOC_SPEC E.4 自检。
+6. 主会话过门：出 04-评审报告（D 系列转 ☑ + C 系列结果 + 问题清单 S1-S4）→ 05-测试报告 → 06-待联调清单（E 系列与环境依赖项）→ README 阶段日志 + 状态推进（实施中→待合入）→ 执行 ${CLAUDE_PLUGIN_ROOT}/assets/doc-spec-quickref.md#E.4 自检。
 7. 合入门：交用户终审 04/05；放行后按提交规范 commit（精确 add），再走 /preparing-releases。
 
 ## 失败即停

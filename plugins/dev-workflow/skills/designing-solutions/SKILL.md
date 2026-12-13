@@ -5,7 +5,7 @@ description: 方案设计与架构评审工具，承接需求分析移交并落�
 
 # /designing-solutions 方案设计
 
-规则依据：读相关 rules 文件（按 context-policy 映射）+ ${CLAUDE_PLUGIN_ROOT}/rules/workflow/documentation-convention.md（落盘与流转地图）+ 仓库 project-context.md（有则先读）+ 记忆中的工作线事实（有则引用，注意按现状核实）。
+规则依据：读相关 rules 文件（按 context-policy 映射）+ ${CLAUDE_PLUGIN_ROOT}/rules/workflow/documentation-convention.md（落盘与流转地图）+ 仓库 project-context.md（如存在，作为可选运行时输入先读）+ 记忆中的工作线事实（有则引用，注意按现状核实）。
 承接方式：/analyzing-requirements 定稿移交（`DOCS_ROOT` 下的中文工作线目录与 slug 已就绪），或用户直接指定；指定时先读 `DOCS_ROOT\README.md`（存量未迁的线读项目 `docs\README.md`）按 slug 定位文档集，不按目录名猜。
 内置确认制：方案先行确认，确认前零执行。
 
@@ -16,8 +16,8 @@ description: 方案设计与架构评审工具，承接需求分析移交并落�
 4. 给推荐：推荐方案 + 推荐理由；列出需要用户拍板的点，形成逐条待确认清单。
 5. 重大不可逆决策附 ADR：背景 / 备选与放弃理由 / 决策 / 后果（模板见《大模型工作体系设计.md》7.4）。
 6. 架构自检：影响面（容器级）/ 向后兼容 / 数据迁移 / 回滚方式，逐项给一句结论。
-7. 输出【审阅说明】（假设、采用的约束、待确认点）+【方案正文】；执行 docs/DOC_SPEC.md E.4 自检；等用户确认。
-8. 落盘：确认后把方案正文写入同一文档集（`DOCS_ROOT\<工作线目录>\02-概详设计.md`，骨架按 docs/DOC_SPEC.md B.14 的 02 行），frontmatter 沿用 01 的 slug 与中文目录名并同步刷新状态与 updated，`DOCS_ROOT\README.md` 章节追加"概详设计"阶段日志并刷新摘要行；按流转地图进入评审准备（03）或开发计划。
+7. 输出【审阅说明】（假设、采用的约束、待确认点）+【方案正文】；执行 ${CLAUDE_PLUGIN_ROOT}/assets/doc-spec-quickref.md#E.4 自检；等用户确认。
+8. 落盘：确认后把方案正文写入同一文档集（`DOCS_ROOT\<工作线目录>\02-概详设计.md`，骨架按 ${CLAUDE_PLUGIN_ROOT}/assets/doc-spec-quickref.md#B.14 的 02 行），frontmatter 沿用 01 的 slug 与中文目录名并同步刷新状态与 updated，`DOCS_ROOT\README.md` 章节追加"概详设计"阶段日志并刷新摘要行；按流转地图进入评审准备（03）或开发计划。
 
 ## 禁止事项
 - 未确认不动手写代码。

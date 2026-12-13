@@ -1,15 +1,15 @@
 # AI 资产私有仓库（Marketplace）
 
-> 面向 **发布与分发** 的私有仓库：存放经过打磨的 Claude Code / Codex 插件与技能，用标准 marketplace 清单统一管理、开关与版本。事实源在本目录，不依赖 `~/.claude/`。
+> 面向 **发布与分发** 的私有仓库：存放经过打磨的 Claude Code / Codex 插件与技能，用标准 marketplace 清单统一管理、开关与版本。`sinan-pm` 实体在本仓库；`dev-workflow` / `wiki-studio` 由 `claude-config` 构建生成，不在本目录手工改。
 
 ## 与 claude-config 的分工
 
 | 仓库 | 职责 | 消费方式 |
 |---|---|---|
-| `D:\storage\ai\claude-config` | 日常在用的配置资产事实源（rules / skills / tools），持续迭代 | junction 单向同步到 `~/.claude/` |
-| `D:\storage\ai\marketplace`（本仓库） | 成熟后可发布、可分发的插件与技能包 | `/plugin`、`/plugins` 安装；`--plugin-dir` 本地加载 |
+| `D:\storage\ai\claude-config` | 日常配置资产事实源（rules / skills / tools），也是两个工作流插件的唯一源 | junction 单向同步到 `~/.claude/`；`tools/build_plugins.py` 生成插件 |
+| `D:\storage\ai\marketplace`（本仓库） | 发布态插件与技能包；生成插件在此仅为构建产物 | `/plugin`、`/plugins` 安装；`--plugin-dir` 本地加载 |
 
-边界：**正在写的技能放 claude-config，打磨稳定、需要发布或分享的才打包进本仓库。** 同一技能不要两边各维护一份实体。
+边界：**手工插件（sinan-pm）在本仓库维护；工作流插件在 claude-config 改源后重跑构建脚本同步到这里。** 不要在 `plugins/dev-workflow/`、`plugins/wiki-studio/` 里直接改文件——下次构建会整体覆盖。同一技能不要两边各维护一份实体。
 
 ## 目录结构
 
@@ -17,7 +17,7 @@
 |---|---|
 | `.claude-plugin/marketplace.json` | Claude Code 市场清单，列出全部插件 |
 | `.agents/plugins/marketplace.json` | Codex 市场清单（与上表等价，供 `/plugins` 读取） |
-| `plugins/<名称>/` | 标准插件：manifest + skills / agents / output-styles |
+| `plugins/<名称>/` | 标准插件：双端 manifest + skills / agents / output-styles；生成插件另含 rules / tools |
 | `plugins/_template/` | 新建插件模板（校验器跳过） |
 | `skills/` | 独立技能，遵循 `skills/<名称>/SKILL.md` 一层结构 |
 | `tools/validate.py` | 仓库校验：清单字段、source 路径、组件齐全、资产可解析 |
@@ -26,24 +26,38 @@
 
 ## 已纳管资产
 
-| 插件 | 版本 | 说明 |
+| 插件 | 版本 | 维护方式 | 组成 / 调用 |
+|---|---|---|---|
+| `sinan-pm` | 1.19.25 | 手工维护 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产 + output-style；`/sinan-pm:product-pm` |
+| `dev-workflow` | 1.0.2 | 脚本生成 | 15 技能 + 12 规则 + 1 快查资产 + 2 工具，自包含；`/dev-workflow:<skill-name>` |
+| `wiki-studio` | 1.0.1 | 脚本生成 | 4 技能（审计 / PARA / 编译 / 蒸馏）+ 2 规则 + 2 工具；`/wiki-studio:<skill-name>` |
+
+两个生成插件的 rules / tools 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制；`dev-workflow` 另带 `assets/doc-spec-quickref.md`，替代原先外链的项目 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
+
+| 变量 | 指向 | 说明 |
 |---|---|---|
-| `sinan-pm` | 1.19.25 | 司南产品经理专家：agent 人格 + product-pm 技能 + 11 份知识资产 + output-style |
+| `WIKI_ROOT` | `D:\storage\ai\libraries\Personal Wiki` | 知识沉淀区，可读写 |
+| `PRODUCT_ROOT`（=`DOCS_ROOT`） | `D:\storage\ai\libraries\AI Notes\10-开发文档` | 过程产物，仅此分区可写 |
+| `WORK_ARCHIVE` | `D:\note\vtc-docs` | 历史档案，只读回退；不迁移、不写入 |
+
+在 `CLAUDE.md` 或 shell profile 设置同名环境变量即可覆盖本机默认值，插件本体无需改动。
 
 ## 本地使用（不建远端市场）
 
 ```bash
-# Claude Code：直接加载本仓库下的插件目录
+# Claude Code：直接加载单个插件目录（本地试跑）
 claude --plugin-dir D:\storage\ai\marketplace\plugins\sinan-pm
-# 或注册整个仓库为市场
+# 或注册整个仓库为市场，按需安装
 claude plugin marketplace add D:\storage\ai\marketplace
 claude plugin install sinan-pm@scday-ai-marketplace --scope user
+claude plugin install dev-workflow@scday-ai-marketplace --scope user
+claude plugin install wiki-studio@scday-ai-marketplace --scope user
 
 # Codex
 codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```
 
-装好后：Claude 用 `/sinan-pm:product-pm` 或描述需求让 description 自动命中；`/output-style sinan-pm` 切换人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki` 等（插件名:技能名），或描述需求让 description 自动命中；`/output-style sinan-pm` 切换人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 
@@ -54,6 +68,8 @@ codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```text
 /plugin marketplace add git@github.com:scdays/marketplace.git   # SSH 地址注册市场
 /plugin install sinan-pm@scday-ai-marketplace                    # 安装；@ 后是市场 name
+/plugin install dev-workflow@scday-ai-marketplace
+/plugin install wiki-studio@scday-ai-marketplace
 /plugin list                                                     # 确认 Status: enabled
 ```
 
@@ -62,35 +78,41 @@ codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```bash
 claude plugin marketplace add git@github.com:scdays/marketplace.git
 claude plugin install sinan-pm@scday-ai-marketplace --scope user
+claude plugin install dev-workflow@scday-ai-marketplace --scope user
+claude plugin install wiki-studio@scday-ai-marketplace --scope user
 claude plugin list
 ```
 
-私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。`@` 后固定为市场名 `scday-ai-marketplace`，与仓库名无关。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
-
-市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/sinan-pm:product-pm`，避免缓存未刷新。
+私有仓库须先完成 SSH（`ssh -T git@github.com`）或 `gh auth login` 认证。市场名固定为 `scday-ai-marketplace`（取自 `.claude-plugin/marketplace.json` 的 `name`），与 GitHub 仓库名无关。安装后**重启会话**再调用 `/sinan-pm:product-pm` 等技能，避免缓存未刷新。完整安装步骤、验证清单与故障排查见 `docs/安装手册.md`。
 
 **Codex**
 
 ```text
 /plugins                                    # 打开浏览器，添加市场 scdays/marketplace
-/plugins                                    # 空格切换 sinan-pm 启停
+/plugins                                    # 空格切换 sinan-pm / dev-workflow / wiki-studio 启停
 ```
 
-终端：`codex plugin marketplace add scdays/marketplace --ref main` → `codex plugin add sinan-pm@scday-ai-marketplace`。Codex 装完同样需新开会话。
+终端：`codex plugin marketplace add scdays/marketplace --ref main`，再逐个 `codex plugin add <插件名>@scday-ai-marketplace`。Codex 装完同样需新开会话。
 
 **私有仓库注意**：`/plugin marketplace add owner/repo` 拉取私有仓库依赖本机已登录的 GitHub 凭据（`gh auth login` 或 git credential）。未登录会报认证失败——先登录再添加。公开仓库无此步骤。
 
-**版本更新**：仓库 push 新提交后，各消费端执行 `/plugin marketplace update scday-ai-marketplace`（Codex 对应命令查 `/plugins` 帮助）刷新，再 `/plugin update sinan-pm@...`。
+**版本更新**：仓库 push 新提交后，各消费端执行 `/plugin marketplace update scday-ai-marketplace`（Codex 对应命令查 `/plugins` 帮助）刷新，再逐个 `/plugin update dev-workflow@scday-ai-marketplace`、`/plugin update wiki-studio@scday-ai-marketplace`、`/plugin update sinan-pm@scday-ai-marketplace`。**同版本号不会重装**：改了生成插件内容必须同步升 `build_plugins.py` 中的 `version`。
 
 ## 持续维护
 
 ```bash
-python tools/validate.py                  # 提交前必跑
-python tools/new_plugin.py my-plugin      # 新建插件并登记
+# 1. 改事实源：D:\storage\ai\claude-config 的 skills / rules / tools
+cd D:\storage\ai\claude-config
+python tools/build_plugins.py dev-workflow   # 或 wiki-studio / --all；改内容时先升脚本里的 version
+
+# 2. 回发布仓库校验并提交
+cd D:\storage\ai\marketplace
+python tools/validate.py                     # 提交前必跑
+python tools/new_plugin.py my-plugin         # 仅手工新建插件时用，自动登记双清单
 ```
 
 详细流程见 `docs/维护指南.md`。新增/变更资产后在 `CHANGELOG.md` 记一行。
 
 ## 私有性
 
-本仓库不含远端配置，所有清单与资产均为本地私有。需要团队共享时再配置 remote，并把 `marketplace.json` 的 `owner` 改为团队名。
+本仓库已配置私有远端 `git@github.com:scdays/marketplace.git`（分支 `main`）。清单与资产不含机器凭据；SSH/gh 认证归本机。团队共享时把 `marketplace.json` 的 `owner` 改为团队名，并单独授权成员访问远端。

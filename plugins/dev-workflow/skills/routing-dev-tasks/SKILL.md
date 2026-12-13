@@ -5,7 +5,7 @@ description: 开发任务统一入口分诊器。当用户说 "/routing-dev-task
 
 # /routing-dev-tasks 开发任务入口分诊
 
-规则依据：`${CLAUDE_PLUGIN_ROOT}/rules/workflow/documentation-convention.md`（DOCS_ROOT 与流转地图）、`${CLAUDE_PLUGIN_ROOT}/rules/workflow/personal-wiki.md`（两库边界）、`~/.claude/CLAUDE.md`（四库体系）。
+规则依据：`${CLAUDE_PLUGIN_ROOT}/rules/workflow/documentation-convention.md`（DOCS_ROOT 与流转地图）、`${CLAUDE_PLUGIN_ROOT}/rules/workflow/personal-wiki.md`（两库边界）、`项目 CLAUDE.md / AGENTS.md`（如存在，可选运行时输入；不再依赖全局会话配置）。
 
 **定位**：本技能是**路由器，不是执行器**。输出判定结论 + 推荐技能 + 启动语，**等用户确认**才调用目标技能。禁止跳过确认直接开工。
 

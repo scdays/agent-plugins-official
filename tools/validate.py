@@ -58,9 +58,13 @@ def validate_manifest(rel, tag):
                 fp = os.path.join(d, fn)
                 with open(fp, encoding="utf-8") as f:
                     text = f.read()
-                refs = re.findall(r"assets/[A-Za-z0-9_.-]+", text)
+                refs = re.findall(r"(?:\$\{CLAUDE_PLUGIN_ROOT\}/)?assets/[A-Za-z0-9_.-]+", text)
                 for r in refs:
-                    chk(os.path.exists(os.path.join(d, r)), f"{tag}: asset resolves -> {r}")
+                    if r.startswith("${CLAUDE_PLUGIN_ROOT}/"):
+                        target = os.path.join(base, r.replace("${CLAUDE_PLUGIN_ROOT}/", ""))
+                    else:
+                        target = os.path.join(d, r)
+                    chk(os.path.exists(target), f"{tag}: asset resolves -> {r}")
 
 
 validate_manifest(".claude-plugin/marketplace.json", "claude")

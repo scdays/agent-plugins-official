@@ -30,4 +30,4 @@ domain 类规则由 paths 门控自动生效；上表指显式组装提示词（
 ## 四、轻量手段
 - `[CTX-008]` 轻度膨胀：/compact
 - `[CTX-009]` 领域切换或多次 compact 后仍不稳：/clear 或重开会话
-- `[CTX-010]` 项目全局理解读 project-context.md，不靠会话历史
+- `[CTX-010]` 项目全局理解读 project-context.md（如存在，可选运行时输入），不靠会话历史

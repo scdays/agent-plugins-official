@@ -1,6 +1,6 @@
 # dev-workflow
 
-开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。规则与工具随插件自包含。
+开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。规则、工具与 DOC_SPEC 快查随插件自包含。
 
 由 `claude-config/tools/build_plugins.py` 从事实源自动生成，请勿手工编辑本目录。
 修改技能或规则后，在事实源改动并重跑构建：
@@ -13,9 +13,14 @@ python tools/build_plugins.py dev-workflow
 ## 组成
 
 - `skills/`：15 个技能（路径已改写为 `${CLAUDE_PLUGIN_ROOT}/...`）
-- `rules/`：17 个规则文件，随插件自包含
+- `rules/`：12 个规则文件（按本组实际引用筛选），随插件自包含
+- `assets/`：1 份模板 / 快查资产，随插件自包含
 - `tools/`：2 个工具脚本，随插件自包含
 - `.claude-plugin/plugin.json` / `plugin.json`：Claude / Codex 双端清单
+
+## 前置数据契约（运行时）
+
+项目侧 `docs/DOC_SPEC.md` 与 `doclint.py` 不再是前置条件；B.10 / B.14 / E.4 最小骨架已随插件放在 `assets/doc-spec-quickref.md`。`project-context.md` 与项目 `CLAUDE.md` / `AGENTS.md` 仅作可选运行时输入。
 
 ## 运行时变量
 

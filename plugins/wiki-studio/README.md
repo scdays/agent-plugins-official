@@ -1,6 +1,6 @@
 # wiki-studio
 
-个人知识库沉淀技能集：wiki 审计、PARA 分类、页面编译、知识蒸馏。运行时需配置 WIKI_ROOT 环境变量。
+个人知识库沉淀技能集：wiki 审计、PARA 分类、页面编译、知识蒸馏。运行时需配置 WIKI_ROOT 及规则前置文件。
 
 由 `claude-config/tools/build_plugins.py` 从事实源自动生成，请勿手工编辑本目录。
 修改技能或规则后，在事实源改动并重跑构建：
@@ -13,9 +13,14 @@ python tools/build_plugins.py wiki-studio
 ## 组成
 
 - `skills/`：4 个技能（路径已改写为 `${CLAUDE_PLUGIN_ROOT}/...`）
-- `rules/`：17 个规则文件，随插件自包含
+- `rules/`：2 个规则文件（按本组实际引用筛选），随插件自包含
+- `assets/`：本组暂无
 - `tools/`：2 个工具脚本，随插件自包含
 - `.claude-plugin/plugin.json` / `plugin.json`：Claude / Codex 双端清单
+
+## 前置数据契约（运行时）
+
+`WIKI_ROOT/90-规则/` 下的 `AGENTS.md`、`CONVENTION.md`、`写作规范.md`、`Diátaxis-四象限参考.md` 是运行时数据契约，需在 `WIKI_ROOT` 中预先存在；插件只分发边界规则，不分发这些页面。
 
 ## 运行时变量
 

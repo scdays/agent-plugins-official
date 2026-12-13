@@ -5,7 +5,7 @@ description: 生产事件/线上问题的复盘工具。当用户说 /reviewing-
 
 # /reviewing-incidents 复盘
 
-规则依据：${CLAUDE_PLUGIN_ROOT}/rules/universal/security-compliance.md（敏感数据红线——复盘材料同样不得含凭据）、${CLAUDE_PLUGIN_ROOT}/rules/universal/general-conduct.md（如实报告）；复盘报告骨架按 docs/DOC_SPEC.md B.14 的复盘行（B.11）。
+规则依据：${CLAUDE_PLUGIN_ROOT}/rules/universal/security-compliance.md（敏感数据红线——复盘材料同样不得含凭据）、${CLAUDE_PLUGIN_ROOT}/rules/universal/general-conduct.md（如实报告）；复盘报告骨架按 ${CLAUDE_PLUGIN_ROOT}/assets/doc-spec-quickref.md#B.14 的复盘行（B.11）。
 内置闭环：复盘新增约束必须回填 rules，经用户确认后写入，不许只留在复盘文档里。
 
 ## 步骤

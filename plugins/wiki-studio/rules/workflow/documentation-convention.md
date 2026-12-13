@@ -13,8 +13,8 @@ scope: workflow
 > **插件运行时根目录解析**（优先级从高到低）：① 环境变量 `WIKI_ROOT` / `PRODUCT_ROOT` / `WORK_ARCHIVE`；② 上文定义值（本机默认）。换机只需设置环境变量，插件本体零改动。三条变量均为外部数据根，禁止写死进技能或随插件分发的数据。
   - **别名 `PRODUCT_ROOT`**：与 `DOCS_ROOT` 同值，指"全部过程产物"的落盘根（工作线文档 01–06 + prompts + notes）。两个名字指同一个目录，不得各自赋值；技能正文按产物类型二选一，语义见 `DOCS-030`。
 - `[DOCS-002]` 本约定其余章节、以及所有技能，一律写「`DOCS_ROOT`」「`PRODUCT_ROOT`」或「落盘根」，**禁止再写死绝对路径**。换落盘位置只改本节这一行。
-- `[DOCS-003]` **规范与工具不入该分区**：`DOC_SPEC.md` / `GLOSSARY.md` / `EXAMPLES.md` / `templates/` / `tools/doclint.py` 仍留在项目 `D:\ai_project_workspace\3.0\docs\DOC_SPEC\`。理由：`doclint.py` 是命令行校验环节，须与代码同仓调用；放进笔记库会让 Obsidian 与 AI 检索扫到脚本文件。
-- `[DOCS-004]` 技能正文里的 `docs/DOC_SPEC.md ...` 指规范章节编号（如 B.14、E.4），按上条位置解析，与 `DOCS_ROOT` 无关。
+- `[DOCS-003]` **规范与工具不入该分区**：`DOC_SPEC.md` / `GLOSSARY.md` / `EXAMPLES.md` / `templates/` / `tools/doclint.py` 属项目侧可选资产（项目 `docs/DOC_SPEC/`），不随插件分发。理由：`doclint.py` 是命令行校验环节，须与代码同仓调用；放进笔记库会让 Obsidian 与 AI 检索扫到脚本文件。
+- `[DOCS-004]` 插件不分发 DOC_SPEC；项目侧规范若存在仅作可选补充，与 `DOCS_ROOT` 无关。
 - `[DOCS-005]` **存量工作线**（已在项目 `docs\<slug>\` 建档的线）保持原位，不自动搬迁；经人工确认后再迁，迁移只做复制、保留原件，且**排除** `dist-bak/`、`node_modules/`、`__pycache__/`、`*.log` 等非文档内容。
 
 ## 三区制
@@ -77,7 +77,7 @@ scope: workflow
 ### 行文规范
 
 - `[DOCS-023]` 行文分际：制度性内容（模板、排序、维护规则、铁律）只存在于本约定；README 与各段文档正文只写记录本身，禁止出现维护说明、排序说明、导航指引等整理痕迹。档案阶段记录表列名固定为「日期 / 阶段 / 事项 / 依据」。
-- `[DOCS-024]` 行文唯一规范源：文档行文与各文种骨架以项目内 `docs/DOC_SPEC/DOC_SPEC.md` 为准（第 A 层全量生效；文种骨架按 B.14 本地化映射）；本约定只管落盘、流转、档案结构与行文分际。
+- `[DOCS-024]` 行文规范源：项目内 `docs/DOC_SPEC/DOC_SPEC.md` 若存在可作补充；本插件不分发该规范，本约定只管落盘、流转、档案结构与行文分际。
 - `[DOCS-025]` 实时记录：阶段记录于事件发生当时追加；事后补录必须在依据列注明凭证（如"据文档修改时间"）；无凭证的缺口不填日期、不虚构。
 
 ## 产物根分区（PRODUCT_ROOT）
