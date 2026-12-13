@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """product-owner 专家结构回归校验（随插件分发，自包含）。
 
-merge 模式：校验 sinan-owner 中新增的职能化专家层，同时确认原有能力资产未被破坏。
+merge 模式：校验 product-pm 中新增的职能化专家层，同时确认原有能力资产未被破坏。
 """
 import os, re, json, sys
 

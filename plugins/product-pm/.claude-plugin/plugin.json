@@ -1,7 +1,7 @@
 {
-  "name": "sinan-owner",
-  "version": "1.22.0",
-  "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 包更名 sinan-owner，原 product-pm 技能与能力资产并入 skills/product-owner。",
+  "name": "product-pm",
+  "version": "1.23.0",
+  "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 迁并能力资产至 skills/product-owner 自包含；v1.23.0 包定名 product-pm。",
   "author": {
     "name": "司南专家包（由 WorkBuddy 导出移植）"
   },
@@ -34,7 +34,7 @@
   "skillRefs": [
     {
       "name": "product-owner",
-      "source": "sinan-owner"
+      "source": "product-pm"
     }
   ],
   "contracts": [

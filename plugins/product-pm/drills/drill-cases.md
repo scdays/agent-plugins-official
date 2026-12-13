@@ -1,6 +1,6 @@
 # 产品经理 · 演练用例
 
-> 本包（sinan-owner，原 sinan-pm）为司南的职能化升级，保留其全部能力资产；下列用例聚焦新增的"四问 + 交接契约"骨架。机械项由 `tools/_verify_product-owner.py` 校验，D 组人工执行。
+> 本包（product-pm，原 sinan-pm）为司南的职能化升级，保留其全部能力资产；下列用例聚焦新增的"四问 + 交接契约"骨架。机械项由 `tools/_verify_product-owner.py` 校验，D 组人工执行。
 
 ## 演练 1：判断域边界
 

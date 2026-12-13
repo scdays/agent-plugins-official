@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-13 — 包定名：sinan-owner → product-pm v1.23.0（修正命名）
+
+- 用户澄清目标命名：插件定名 `product-pm`（非此前误改的 sinan-owner）。目录/ID/命令入口/双 manifest name 同步为 `product-pm`；`skillRefs` 改为 `product-pm:product-owner`。
+- 结构保持 v1.22.0 的整理成果不变：能力资产自包含于 `skills/product-owner/assets/`（11 份），product-pm-expert 等遗留文件保持移除。
+- 变更范围：事实源 `experts/product-owner/`（persona/_verify/drill-cases）+ `build_experts.py`；marketplace 插件目录 git mv；两个 marketplace.json 剔除 sinan-owner 条目（9 插件不变）。
+- 校验：product-pm 分发态 29 PASS / 0 FAIL；七岗回归（28/33/36/33/33/82）全 0 FAIL；validate FAIL 0。
+
 ## 2026-12-13 — 插件改名：sinan-pm → sinan-owner v1.22.0（移除 product-pm 遗留层）
 
 - 统一命名：插件目录/ID/命令入口改为 `sinan-owner`；双 manifest 的 name 字段随构建同步（merge_manifest 新增 name 同步逻辑，description 强制更新）。
