@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontend-engineer",
   "version": "1.0.2",
-  "description": "资深前端开发工程师（界匠，界面实现者）：Web 前端应用（Vue/React 等）页面与组件实现、状态管理、接口联调前端侧、交互与异常态完整性、前端构建与浏览器兼容。以四问人格守 F1–F6 门禁，按交接契约与多智能体流水线协作（可与 Java 后端同 stage 并行）；技能引用共享库 dev-workflow，不复制实体。",
+  "description": "资深前端开发工程师（界面实现者）：Web 前端应用（Vue/React 等）页面与组件实现、状态管理、接口联调前端侧、交互与异常态完整性、前端构建与浏览器兼容。以四问人格守 F1–F6 门禁，按交接契约与多智能体流水线协作（可与 Java 后端同 stage 并行）；技能引用共享库 dev-workflow，不复制实体。",
   "keywords": [
     "frontend",
     "vue",
@@ -16,14 +16,14 @@
     "en": "Senior Frontend Developer"
   },
   "displayName": {
-    "zh": "界匠",
-    "en": "Weaver"
+    "zh": "资深前端开发工程师",
+    "en": "Senior Frontend Engineer"
   },
   "categoryId": "02-Engineering",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "界匠 · 资深前端开发工程师",
+        "displayName": "资深前端开发工程师 · 资深前端开发工程师",
         "category": "Developer Tools"
       }
     }

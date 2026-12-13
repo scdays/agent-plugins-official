@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — 花名退役：人格内容全面职称化 + outputStyle 定名正式职称
+
+- 七专家 displayName / persona 正文 / 标题 / 开场句去除花名（司南/守门人/匠人/界匠/舵手/快栈/调度官），统一为正式职称（资深产品经理 / 资深技术专家 / 资深 Java 开发工程师 / 资深前端开发工程师 / 资深交付工程师 / 资深全栈开发工程师 / 多智能体编排器）。
+- outputStyle 文件名改正式英文职称：product-manager / technical-expert / fullstack-developer / delivery-engineer（java-backend-engineer、frontend-engineer、orchestrator 保持与插件同名，本就是正式名）；agentFile 与路由角色名不变。
+- verify 脚本 STYLE 常量同步；构建脚本 rmtree 失败降级原地覆盖（目录被占用时）。
+- docs 六篇 + README 66 处花名替换；CHANGELOG 历史条目保留原文。
+- 九插件 verify + validate 全 0 FAIL。
+
 ## 2026-12-13 — 本地目录与远端定名 agent-plugins-official
 
 - 本地仓库目录：`D:\storage\ai\marketplace` → `D:\storage\ai\agent-plugins-official`（构建脚本按 `__file__` 推导路径，目录改名零代码改动）。

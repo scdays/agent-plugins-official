@@ -16,14 +16,14 @@
     "en": "Senior Delivery Orchestrator"
   },
   "displayName": {
-    "zh": "舵手",
-    "en": "Helm"
+    "zh": "资深交付工程师",
+    "en": "Senior Delivery Engineer"
   },
   "categoryId": "02-Engineering",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "舵手 · 资深全栈交付工程师",
+        "displayName": "资深交付工程师 · 资深全栈交付工程师",
         "category": "Developer Tools"
       }
     }

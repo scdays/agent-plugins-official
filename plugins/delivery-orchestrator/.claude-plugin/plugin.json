@@ -9,12 +9,12 @@
     "en": "Senior Delivery Orchestrator"
   },
   "displayName": {
-    "zh": "舵手",
-    "en": "Helm"
+    "zh": "资深交付工程师",
+    "en": "Senior Delivery Engineer"
   },
   "categoryId": "02-Engineering",
   "outputStyles": [
-    "./output-styles/delivery-orchestrator.md"
+    "./output-styles/delivery-engineer.md"
   ],
   "agents": [
     "./agents/delivery-orchestrator.md"

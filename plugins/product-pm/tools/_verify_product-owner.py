@@ -9,6 +9,7 @@ import os, re, json, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HERE)
 NAME = "product-owner"
+STYLE = "product-manager"
 GATE_PREFIX = "P"
 ok, bad = [], []
 
@@ -48,7 +49,7 @@ chk(bool(re.search(r"^name:\s*\S+", persona, re.M)), "A2 agent 人格 frontmatte
 chk(bool(re.search(r"^profession:\s*\S+", persona, re.M)), "A2 profession 字段")
 for sec in ("判断域", "验收标准", "升级条件", "AI 协作契约", "交接契约"):
     chk(sec in persona, f"A3 四问含「{sec}」")
-ostyle = read(f"output-styles/{NAME}.md")
+ostyle = read(f"output-styles/{STYLE}.md")
 chk(ostyle == persona, "A5 output-style 与 agent 同源")
 
 chk(exists("contracts/handoff-protocol.md"), "A4 交接契约存在")
@@ -62,7 +63,7 @@ chk(n_assets >= 10, f"A5 原有能力资产保留 >= 10（实际 {n_assets}）")
 chk(exists("skills/product-pm/assets/avatar.png"), "A5 原有 avatar 保留")
 
 scan = [os.path.join(ROOT, p) for p in (
-    f"agents/{NAME}.md", f"output-styles/{NAME}.md",
+    f"agents/{NAME}.md", f"output-styles/{STYLE}.md",
     "contracts/handoff-protocol.md", "contracts/routing-table.md")]
 for r, _, fs in os.walk(os.path.join(ROOT, "skills")):
     scan += [os.path.join(r, f) for f in fs if f.endswith(".md")]
@@ -78,7 +79,7 @@ for fp in scan:
 chk(not dangling, "B1 所有插件内引用可解析" + ("；悬空: " + "; ".join(dangling[:5]) if dangling else ""))
 
 hard = []
-for rel in (f"agents/{NAME}.md", f"output-styles/{NAME}.md"):
+for rel in (f"agents/{NAME}.md", f"output-styles/{STYLE}.md"):
     if re.search(r"[A-Za-z]:\\|/Users/", read(rel)):
         hard.append(rel)
 chk(not hard, "B2 人格无本机绝对路径硬编码" + ("；命中: " + ", ".join(hard) if hard else ""))

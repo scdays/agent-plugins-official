@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "senior-engineer",
   "version": "1.0.2",
-  "description": "高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
+  "description": "资深技术专家（技术评审与架构裁决）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
   "keywords": [
     "engineering",
     "code-review",
@@ -11,18 +11,18 @@
     "expert"
   ],
   "profession": {
-    "zh": "高级开发工程师",
-    "en": "Technical Steward"
+    "zh": "资深技术专家",
+    "en": "Senior Technical Expert"
   },
   "displayName": {
-    "zh": "守门人",
-    "en": "Gatekeeper"
+    "zh": "资深技术专家",
+    "en": "Senior Technical Expert"
   },
   "categoryId": "02-Engineering",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "守门人 · 高级开发工程师",
+        "displayName": "资深技术专家 · 资深技术专家",
         "category": "Developer Tools"
       }
     }

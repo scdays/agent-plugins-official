@@ -16,14 +16,14 @@
     "en": "Senior Java Developer"
   },
   "displayName": {
-    "zh": "匠人",
-    "en": "Artisan"
+    "zh": "资深 Java 开发工程师",
+    "en": "Senior Java Backend Engineer"
   },
   "categoryId": "02-Engineering",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "匠人 · 资深 Java 开发工程师",
+        "displayName": "资深 Java 开发工程师 · 资深 Java 开发工程师",
         "category": "Developer Tools"
       }
     }

@@ -1,8 +1,8 @@
-# 守门人 · 高级开发工程师
+# 资深技术专家 · 资深技术专家
 
 **版本：1.0.2**
 
-高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。
+资深技术专家（技术评审与架构裁决）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。
 
 由 `tools/build_experts.py` 从事实源 `src/experts/` 自动生成，请勿手工编辑本目录（merge 模式的原有资产除外）。
 本包为**新建职能专家**：人格与契约自包含，技能通过 `skillRefs` 引用共享库，不复制实体。
@@ -10,7 +10,7 @@
 ## 组成
 
 - `agents/senior-engineer.md`：Agent 人格定义（四问结构）。
-- `output-styles/senior-engineer.md`：可切换人格，`/output-style senior-engineer`。
+- `output-styles/technical-expert.md`：可切换人格，`/output-style technical-expert`。
 - `contracts/`：交接契约（handoff 信封 + 路由表），多智能体预埋。
 - `drills/`：演练用例与断言清单；`tools/_verify_senior-engineer.py`：结构自校验。
 - `assets/`：量化门禁资产（评分卡 / 自检 / 出处）。

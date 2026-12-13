@@ -34,9 +34,9 @@ EXPERTS = {
         "mode": "new",
         "target": "senior-engineer",
         "version": "1.0.2",
-        "description": "高级开发工程师（技术守门人）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
-        "profession": {"zh": "高级开发工程师", "en": "Technical Steward"},
-        "displayName": {"zh": "守门人", "en": "Gatekeeper"},
+        "description": "资深技术专家（技术评审与架构裁决）：技术取舍、架构裁决、质量红线与疑难攻坚。以四问人格守住质量门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
+        "profession": {"zh": "资深技术专家", "en": "Senior Technical Expert"},
+        "displayName": {"zh": "资深技术专家", "en": "Senior Technical Expert"},
         "categoryId": "02-Engineering",
         "tags": ["engineering", "code-review", "architecture", "quality", "expert"],
         "skillRefs": [
@@ -47,7 +47,7 @@ EXPERTS = {
             {"name": "checking-dev-rules", "source": "dev-workflow"},
         ],
         "entrySkills": ["analyzing-requirements", "implementing-plans"],
-        "outputStyle": "senior-engineer",
+        "outputStyle": "technical-expert",
         "agentFile": "senior-engineer.md",
         "assets": ["solution-scorecard.md", "deliverable-check.md", "methodology-sources.md"],
     },
@@ -55,17 +55,17 @@ EXPERTS = {
         "mode": "merge",
         "target": "product-pm",
         "version": "1.24.0",
-        "description": "司南（Compass）资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 迁并能力资产自包含；v1.23.0 包定名 product-pm；v1.24.0 技能定名 product-pm。",
+        "description": "资深产品经理专家：需求梳理与澄清、用户故事与场景、原型思路、方案设计与对比、需求风险评估、15 段结构 PRD 撰写、多角色评审、资金幂等对账资损检查、数据合规与出稿自检。v1.20.0 升级为职能化专家（四问人格 + 交接契约，可接入多智能体流水线）；v1.22.0 迁并能力资产自包含；v1.23.0 包定名 product-pm；v1.24.0 技能定名 product-pm。",
         "profession": {"zh": "资深产品经理", "en": "Product Owner"},
-        "displayName": {"zh": "司南", "en": "Compass"},
+        "displayName": {"zh": "资深产品经理", "en": "Senior Product Manager"},
         "categoryId": "01-ProductDesign",
-        "tags": ["product-manager", "prd", "requirements", "司南", "产品经理", "expert"],
+        "tags": ["product-manager", "prd", "requirements", "产品经理", "expert"],
         "skillName": "product-pm",
         "skillRefs": [
             {"name": "product-pm", "source": "product-pm"},
         ],
         "entrySkills": [],
-        "outputStyle": "product-owner",
+        "outputStyle": "product-manager",
         "agentFile": "product-owner.md",
         "assets": [],
     },
@@ -75,7 +75,7 @@ EXPERTS = {
         "version": "1.0.2",
         "description": "Java 后端工程师（业务实现者）：Java/Spring 企业级后端服务、接口/领域/数据访问实现，事务、并发与兼容性正确性。以四问人格守 J1–J6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
         "profession": {"zh": "资深 Java 开发工程师", "en": "Senior Java Developer"},
-        "displayName": {"zh": "匠人", "en": "Artisan"},
+        "displayName": {"zh": "资深 Java 开发工程师", "en": "Senior Java Backend Engineer"},
         "categoryId": "02-Engineering",
         "tags": ["java", "spring", "backend", "enterprise", "transaction", "expert"],
         "skillRefs": [
@@ -93,9 +93,9 @@ EXPERTS = {
         "mode": "new",
         "target": "frontend-engineer",
         "version": "1.0.2",
-        "description": "资深前端开发工程师（界匠，界面实现者）：Web 前端应用（Vue/React 等）页面与组件实现、状态管理、接口联调前端侧、交互与异常态完整性、前端构建与浏览器兼容。以四问人格守 F1–F6 门禁，按交接契约与多智能体流水线协作（可与 Java 后端同 stage 并行）；技能引用共享库 dev-workflow，不复制实体。",
+        "description": "资深前端开发工程师（界面实现者）：Web 前端应用（Vue/React 等）页面与组件实现、状态管理、接口联调前端侧、交互与异常态完整性、前端构建与浏览器兼容。以四问人格守 F1–F6 门禁，按交接契约与多智能体流水线协作（可与 Java 后端同 stage 并行）；技能引用共享库 dev-workflow，不复制实体。",
         "profession": {"zh": "资深前端开发工程师", "en": "Senior Frontend Developer"},
-        "displayName": {"zh": "界匠", "en": "Weaver"},
+        "displayName": {"zh": "资深前端开发工程师", "en": "Senior Frontend Engineer"},
         "categoryId": "02-Engineering",
         "tags": ["frontend", "vue", "react", "component", "ux", "expert"],
         "skillRefs": [
@@ -113,9 +113,9 @@ EXPERTS = {
         "mode": "new",
         "target": "fullstack-dev-engineer",
         "version": "1.1.0",
-        "description": "资深全栈开发工程师（快栈）：小需求（1-3 天、单人闭环、非生产/资金）单岗端到端快速实现，四要素开场、先检查后实现、实际运行证据；不进编排器路由，是多智能体体系之外的快速入口，产出进正式仓库前须过 senior-engineer 的 S5 审查。技能引用共享库 dev-workflow，不复制实体。",
+        "description": "资深全栈开发工程师：小需求（1-3 天、单人闭环、非生产/资金）单岗端到端快速实现，四要素开场、先检查后实现、实际运行证据；不进编排器路由，是多智能体体系之外的快速入口，产出进正式仓库前须过 senior-engineer 的 S5 审查。技能引用共享库 dev-workflow，不复制实体。",
         "profession": {"zh": "资深全栈开发工程师", "en": "Senior Fullstack Developer"},
-        "displayName": {"zh": "快栈", "en": "Swift"},
+        "displayName": {"zh": "资深全栈开发工程师", "en": "Senior Fullstack Developer"},
         "categoryId": "02-Engineering",
         "tags": ["fullstack", "rapid", "prototype", "small-task", "expert"],
         "skillRefs": [
@@ -126,7 +126,7 @@ EXPERTS = {
             {"name": "checking-dev-rules", "source": "dev-workflow"},
         ],
         "entrySkills": [],
-        "outputStyle": "fullstack-dev-engineer",
+        "outputStyle": "fullstack-developer",
         "agentFile": "fullstack-dev-engineer.md",
         "assets": ["deliverable-check.md", "methodology-sources.md"],
     },
@@ -136,7 +136,7 @@ EXPERTS = {
         "version": "1.0.2",
         "description": "全栈交付工程师（交付编排者）：从需求到上线的端到端交付闭环、前后端集成、发布部署与运维排障，多任务分派与集成验收。以四问人格守 DV1–DV6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。",
         "profession": {"zh": "资深全栈交付工程师", "en": "Senior Delivery Orchestrator"},
-        "displayName": {"zh": "舵手", "en": "Helm"},
+        "displayName": {"zh": "资深交付工程师", "en": "Senior Delivery Engineer"},
         "categoryId": "02-Engineering",
         "tags": ["fullstack", "delivery", "devops", "integration", "orchestration", "expert"],
         "skillRefs": [
@@ -147,7 +147,7 @@ EXPERTS = {
             {"name": "analyzing-requirements", "source": "dev-workflow"},
         ],
         "entrySkills": [],
-        "outputStyle": "delivery-orchestrator",
+        "outputStyle": "delivery-engineer",
         "agentFile": "delivery-orchestrator.md",
         "assets": ["deliverable-check.md", "methodology-sources.md"],
     },
@@ -155,9 +155,9 @@ EXPERTS = {
         "mode": "new",
         "target": "orchestrator",
         "version": "1.1.0",
-        "description": "多智能体编排器（调度官）：L2 按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重；L3 计划驱动并行自治（stage-linear fan-out/fan-in、原子派发、聚合冲突升级）。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。",
+        "description": "多智能体编排器：L2 按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重；L3 计划驱动并行自治（stage-linear fan-out/fan-in、原子派发、聚合冲突升级）。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。",
         "profession": {"zh": "多智能体编排器", "en": "Orchestrator"},
-        "displayName": {"zh": "调度官", "en": "Dispatcher"},
+        "displayName": {"zh": "多智能体编排器", "en": "Multi-Agent Orchestrator"},
         "categoryId": "00-Orchestration",
         "tags": ["orchestration", "multi-agent", "routing", "state-machine", "handoff", "meta"],
         "skillRefs": [
@@ -374,7 +374,7 @@ def register_market(cfg):
 
 def write_expert_readme(out, name, cfg, verify_fn):
     mode_note = (
-        "本包由司南专家包（原 `sinan-pm`）演进而来：能力资产自包含（`skills/product-pm/assets/`），叠加职能化专家层，包与技能均定名 `product-pm`。"
+        "本包由原专家包（`sinan-pm`）演进而来：能力资产自包含（`skills/product-pm/assets/`），叠加职能化专家层，包与技能均定名 `product-pm`。"
         if cfg["mode"] == "merge" else
         "本包为**新建职能专家**：人格与契约自包含，技能通过 `skillRefs` 引用共享库，不复制实体。"
     )
@@ -426,8 +426,13 @@ def build_expert(name):
 
     if cfg["mode"] == "new":
         if os.path.exists(out):
-            shutil.rmtree(out)
-        os.makedirs(out)
+            try:
+                shutil.rmtree(out)
+            except OSError as e:
+                # 目录被占用（如本机 Claude 正加载该插件）时降级为原地覆盖重建；
+                # 产物文件集不变，覆盖写结果与删后重建等价。
+                print(f"  ~ WARN rmtree failed, rebuilding in place: {e}")
+        os.makedirs(out, exist_ok=True)
         # skill entry (reference, not copy)
         ensure_entry_skill(out, name, cfg)
     else:

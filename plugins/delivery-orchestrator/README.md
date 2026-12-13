@@ -1,4 +1,4 @@
-# 舵手 · 资深全栈交付工程师
+# 资深交付工程师 · 资深全栈交付工程师
 
 **版本：1.0.2**
 
@@ -10,7 +10,7 @@
 ## 组成
 
 - `agents/delivery-orchestrator.md`：Agent 人格定义（四问结构）。
-- `output-styles/delivery-orchestrator.md`：可切换人格，`/output-style delivery-orchestrator`。
+- `output-styles/delivery-engineer.md`：可切换人格，`/output-style delivery-engineer`。
 - `contracts/`：交接契约（handoff 信封 + 路由表），多智能体预埋。
 - `drills/`：演练用例与断言清单；`tools/_verify_delivery-orchestrator.py`：结构自校验。
 - `assets/`：量化门禁资产（评分卡 / 自检 / 出处）。
