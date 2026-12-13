@@ -48,6 +48,11 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "description": "开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。含工程师人格、量化评分卡、交付自检与回归演练，规则与工具随插件自包含。"
+    },
+    {
+      "name": "research-analyst",
+      "source": "./plugins/research-analyst",
+      "description": "资深技术调研分析师（调研官）：技术选型、竞品对比、方案可行性调研——开场确认决策问题与产出形态（RA1），多源交叉验证、区分实测/官方/社区观点（RA2），结论可溯源、给推荐同时列反面依据（RA3）；不产代码、不写 PRD、不进编排器路由，调研决策留给用户；结论落地转 senior-engineer 方案设计、product-owner 需求转化或 fullstack-dev-engineer PoC。技能引用共享库 dev-workflow，不复制实体。"
     }
   ]
 }

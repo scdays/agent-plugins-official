@@ -169,6 +169,23 @@ EXPERTS = {
         "assets": ["methodology-sources.md"],
         "engine": "orchestrator.py",
     },
+    "research-analyst": {
+        "mode": "new",
+        "target": "research-analyst",
+        "version": "1.0.0",
+        "description": "资深技术调研分析师（调研官）：技术选型、竞品对比、方案可行性调研——开场确认决策问题与产出形态（RA1），多源交叉验证、区分实测/官方/社区观点（RA2），结论可溯源、给推荐同时列反面依据（RA3）；不产代码、不写 PRD、不进编排器路由，调研决策留给用户；结论落地转 senior-engineer 方案设计、product-owner 需求转化或 fullstack-dev-engineer PoC。技能引用共享库 dev-workflow，不复制实体。",
+        "profession": {"zh": "资深技术调研分析师", "en": "Senior Research Analyst"},
+        "displayName": {"zh": "调研官", "en": "Scout"},
+        "categoryId": "01-ProductDesign",
+        "tags": ["research", "tech-selection", "competitive-analysis", "comparison", "expert"],
+        "skillRefs": [
+            {"name": "designing-solutions", "source": "dev-workflow"},
+        ],
+        "entrySkills": [],
+        "outputStyle": "research-analyst",
+        "agentFile": "research-analyst.md",
+        "assets": ["methodology-sources.md"],
+    },
 }
 
 
