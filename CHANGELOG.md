@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — 第五业务岗落地：frontend-engineer v1.0.0（四岗 → 五岗）
+
+- **新增 `frontend-engineer`（前端工程师 / 织面）**：Web 前端实现岗，补齐"前端 + 后端 + 数据库全套流程"的体系闭环。门禁 F1–F6：F1-contract（接口契约逐字段对齐，歧义回 SE 裁决不私造接口）、F2-structure（组件/状态可追溯）、F3-ux-state（加载/空态/错误/边界异常态齐全）、F4-red-green（先失败检查再实现）、F5-compat（浏览器/接口版本/本地数据兼容 + 构建可回滚）、F6-evidence（构建与测试实际运行证据）。
+- **契约同步（五处）**：`routing-spec.json` 注册角色（upstream: senior-engineer / java-backend-engineer，downstream: delivery-orchestrator）与 sig-frontend 信号（前端/页面/组件/Vue/React/状态管理/交互/样式/表单/联调）；`routing-table.md` 角色清单/信号路由/升级规则三节更新；`handoff-protocol.md` from 枚举、roles 数组、角色清单更新；`senior-engineer`/`java-backend-engineer`/`delivery-orchestrator`/`orchestrator` persona 的判断域与升级条件补 FE 交接行。
+- **并行协作预埋**：L3 计划中 FE 可与 JBE 同 stage 并行（同消费 SE 定稿契约），任一方发现契约问题回写 blocked 转 SE，不私改契约推进 stage。
+- **校验**：frontend-engineer 分发态自校验 36 PASS / 0 FAIL；五岗回归（29/28/33/33）+ orchestrator 82 PASS / 0 FAIL；marketplace validate FAIL 0。引擎实测：前端任务信号（"实现订单列表页面组件与表单联调"）正确路由至 frontend-engineer 并通过 claim/verify。
+- 五岗全链路：`product-owner`（需求）→ `senior-engineer`（契约+方案）→ `java-backend-engineer`（后端+DB）∥ `frontend-engineer`（前端）→ `delivery-orchestrator`（集成交付）。
+
 ## 2026-12-13 — L3 并行自治落地：计划驱动的 fan-out / fan-in（orchestrator v1.1.0）
 
 - **`orchestrator` v1.0.0 → v1.1.0**：引擎新增 L3 并行自治层，四条子命令 `plan / fanout / aggregate / run`，与 L2 五命令向后兼容：

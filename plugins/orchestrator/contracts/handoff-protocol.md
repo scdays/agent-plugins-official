@@ -16,7 +16,7 @@
 ```json
 {
   "id": "<UUID 或 <岗>-<序号>>",
-  "from": "<product-owner | senior-engineer | java-backend-engineer | delivery-orchestrator | user>",
+  "from": "<product-owner | senior-engineer | java-backend-engineer | frontend-engineer | delivery-orchestrator | user>",
   "to": "<目标角色 | user>",
   "task": "<一句话任务描述>",
   "inputs": ["<输入产物路径或引用>"],
@@ -43,7 +43,7 @@
 {
   "version": 1,
   "pipeline": "<流水线标识，如 feature-001>",
-  "roles": ["product-owner", "senior-engineer", "java-backend-engineer", "delivery-orchestrator"],
+  "roles": ["product-owner", "senior-engineer", "java-backend-engineer", "frontend-engineer", "delivery-orchestrator"],
   "queue": [ <handoff 信封>, ... ],
   "decisions": [ "<ADR / 关键决策记录>" ],
   "updated": "<ISO-8601>"
@@ -72,9 +72,10 @@
 | 角色 | 判断域 | 上游 | 下游 |
 |---|---|---|---|
 | `product-owner` | 需求真伪、优先级、验收口径 | user | senior-engineer |
-| `senior-engineer` | 技术取舍、质量红线、风险兜底 | product-owner | java-backend-engineer / delivery-orchestrator |
-| `java-backend-engineer` | 企业级后端业务正确性 | senior-engineer | delivery-orchestrator |
-| `delivery-orchestrator` | 端到端交付闭环、集成验收 | senior-engineer / java-backend-engineer | user |
+| `senior-engineer` | 技术取舍、质量红线、风险兜底 | product-owner | java-backend-engineer / frontend-engineer / delivery-orchestrator |
+| `java-backend-engineer` | 企业级后端业务正确性 | senior-engineer | frontend-engineer / delivery-orchestrator |
+| `frontend-engineer` | Web 前端实现正确性、组件/状态/交互异常态 | senior-engineer / java-backend-engineer | delivery-orchestrator |
+| `delivery-orchestrator` | 端到端交付闭环、集成验收 | senior-engineer / java-backend-engineer / frontend-engineer | user |
 
 **meta 角色**：`orchestrator`（调度官）是 L2 编排器，只做确定性路由与状态机，不在业务路由目标内；它派发的信封 `from=orchestrator`、`gate` 用 O1–O6 门禁（O1 路由命中、O2 信封合法、O3 硬停转人工、O4 幂等、O5 裁决序、O6 可追溯）。可运行实现见各专家包 `tools/orchestrator.py`，机器路由规格见 `routing-spec.json`。
 

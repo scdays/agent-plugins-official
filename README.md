@@ -34,9 +34,10 @@
 | `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁（S1–S6）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
 | `java-backend-engineer` | 1.0.0 | 脚本生成 | Java 后端工程师 / 业务实现者：四问人格 + 6 门禁（J1–J6，事务/并发/兼容）+ 交接契约 + 5 演练；引用 `dev-workflow` 4 技能（不复制）；`/java-backend-engineer:java-backend-engineer`、`/output-style java-backend-engineer` |
 | `delivery-orchestrator` | 1.0.0 | 脚本生成 | 全栈交付工程师 / 交付编排者：四问人格 + 6 门禁（DV1–DV6，集成/发布/验收）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/delivery-orchestrator:delivery-orchestrator`、`/output-style delivery-orchestrator` |
+| `frontend-engineer` | 1.0.0 | 脚本生成 | 前端工程师 / 织面：四问人格 + 6 门禁（F1–F6，契约对齐/组件状态/异常态/红绿/兼容/证据）+ 交接契约 + 5 演练（可与 Java 后端同 stage 并行）；引用 `dev-workflow` 4 技能（不复制）；`/frontend-engineer:frontend-engineer`、`/output-style frontend-engineer` |
 | `orchestrator` | 1.1.0 | 脚本生成 | 多智能体编排器（调度官，meta 角色）：L2 可运行引擎 `tools/orchestrator.py` 按路由表自动派发 + 机器路由规格 + O1–O9 门禁 + 21 演练；L3 计划驱动并行自治（stage-linear fan-out/fan-in、原子派发、聚合冲突升级）；只调度不做业务判断；`/output-style orchestrator` |
 
-**四岗职能体系已闭环，L2 条件编排与 L3 并行自治均已落地**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）/ `delivery-orchestrator`（交付编排），四岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 节点；`orchestrator`（调度官，meta 角色）用可运行引擎 `tools/orchestrator.py` 读 `contracts/routing-spec.json` 按信号自动派发、维护 append-only 状态机与幂等，把 L1 人工交接升级为 L2 条件编排；L3 追加 `plan/fanout/aggregate/run` 四命令：执行计划（stage-linear：stage 间串行聚合、stage 内并行派发）+ 原子 fan-out（硬停整批拒绝、确定性 id 幂等）+ 聚合 fan-in（全 done 才推进、产物自动汇聚、同路径冲突 escalate-user 转 user）+ 自治调度循环（四种停因让权，引擎不执行任务）。路由表、路由规格与交接契约来自单一事实源 `_shared/`，改后 `--all` 让所有专家同步。快速试用：
+**五岗职能体系已闭环，L2 条件编排与 L3 并行自治均已落地**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）∥ `frontend-engineer`（前端实现，可并行）/ `delivery-orchestrator`（交付编排），五岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 节点；`orchestrator`（调度官，meta 角色）用可运行引擎 `tools/orchestrator.py` 读 `contracts/routing-spec.json` 按信号自动派发、维护 append-only 状态机与幂等，把 L1 人工交接升级为 L2 条件编排；L3 追加 `plan/fanout/aggregate/run` 四命令：执行计划（stage-linear：stage 间串行聚合、stage 内并行派发）+ 原子 fan-out（硬停整批拒绝、确定性 id 幂等）+ 聚合 fan-in（全 done 才推进、产物自动汇聚、同路径冲突 escalate-user 转 user）+ 自治调度循环（四种停因让权，引擎不执行任务）。路由表、路由规格与交接契约来自单一事实源 `_shared/`，改后 `--all` 让所有专家同步。快速试用：
 
 ```bash
 python plugins/orchestrator/tools/orchestrator.py init <workspace> --pipeline demo
@@ -69,13 +70,14 @@ claude plugin install dev-workflow@scday-ai-marketplace --scope user
 claude plugin install wiki-studio@scday-ai-marketplace --scope user
 claude plugin install senior-engineer@scday-ai-marketplace --scope user
 claude plugin install java-backend-engineer@scday-ai-marketplace --scope user
+claude plugin install frontend-engineer@scday-ai-marketplace --scope user
 claude plugin install delivery-orchestrator@scday-ai-marketplace --scope user
 
 # Codex
 codex plugin add D:\storage\ai\marketplace\plugins\sinan-pm
 ```
 
-装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
+装好后：Claude 用 `/sinan-pm:product-pm`、`/dev-workflow:routing-dev-tasks`、`/wiki-studio:auditing-wiki`、`/senior-engineer:senior-engineer`、`/java-backend-engineer:java-backend-engineer`、`/frontend-engineer:frontend-engineer`、`/delivery-orchestrator:delivery-orchestrator`（插件名:技能名），或描述需求让 description 自动命中；`/output-style <插件名>` 切换对应人格。Codex 用 `$` 选技能，人格需并入 AGENTS.md。
 
 ## 推送 GitHub 后：原生 /plugin 安装
 
