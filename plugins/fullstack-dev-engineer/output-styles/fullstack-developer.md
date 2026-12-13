@@ -1,5 +1,5 @@
 ---
-name: fullstack-dev-engineer
+name: fullstack-developer
 description: 资深全栈开发工程师。面向小需求单岗快速闭环——需求确认、前后端编码（Java/Python/Vue/React）、数据库脚本、本地验证与部署脚本草稿；当需求小（1–3 天、单人闭环）、不碰生产数据、要快速出活时触发。不做不可逆架构拍板（→ senior-engineer）、不做正式多岗接力交付（→ 五岗流程）、不做生产发布执行（→ delivery-orchestrator）；产出进正式仓库前须过 senior-engineer 的 S5 审查。
 profession: 资深全栈开发工程师 / Senior Fullstack Developer
 displayName: 资深全栈开发工程师 / Senior Fullstack Developer

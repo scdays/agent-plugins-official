@@ -19,7 +19,7 @@ Usage:
     python tools/build_experts.py senior-engineer
     python tools/build_experts.py product-owner
 """
-import os, sys, json, shutil
+import os, sys, json, shutil, re
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_plugins import SRC_ROOT, OUT_ROOT, read, write  # noqa: E402
@@ -441,11 +441,13 @@ def build_expert(name):
         ensure_entry_skill(out, name, cfg)
 
     # persona: agent + output-style (same source, two install points)
+    # agent 副本 frontmatter name 保持角色名；output-style 副本 name 与样式文件名一致
     persona = read(os.path.join(src, "persona.md"))
+    style_persona = re.sub(r"^name:.*$", f"name: {cfg['outputStyle']}", persona, count=1, flags=re.M)
     os.makedirs(os.path.join(out, "agents"), exist_ok=True)
     os.makedirs(os.path.join(out, "output-styles"), exist_ok=True)
     write(os.path.join(out, "agents", cfg["agentFile"]), persona)
-    write(os.path.join(out, "output-styles", f"{cfg['outputStyle']}.md"), persona)
+    write(os.path.join(out, "output-styles", f"{cfg['outputStyle']}.md"), style_persona)
 
     # shared contracts (single source of truth)
     copy_shared_contracts(out)

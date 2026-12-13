@@ -5,6 +5,7 @@
 - 七专家 displayName / persona 正文 / 标题 / 开场句去除花名（司南/守门人/匠人/界匠/舵手/快栈/调度官），统一为正式职称（资深产品经理 / 资深技术专家 / 资深 Java 开发工程师 / 资深前端开发工程师 / 资深交付工程师 / 资深全栈开发工程师 / 多智能体编排器）。
 - outputStyle 文件名改正式英文职称：product-manager / technical-expert / fullstack-developer / delivery-engineer（java-backend-engineer、frontend-engineer、orchestrator 保持与插件同名，本就是正式名）；agentFile 与路由角色名不变。
 - verify 脚本 STYLE 常量同步；构建脚本 rmtree 失败降级原地覆盖（目录被占用时）。
+- output-style 文件 frontmatter `name:` 与样式文件名对齐：构建时 output-styles 副本 name 改写为样式名（agent 副本仍保持角色名）；verify A5 改为按 name 归一化比对。
 - docs 六篇 + README 66 处花名替换；CHANGELOG 历史条目保留原文。
 - 九插件 verify + validate 全 0 FAIL。
 

@@ -50,7 +50,8 @@ chk(bool(re.search(r"^name:\s*\S+", persona, re.M)), "A2 agent 人格 frontmatte
 chk(bool(re.search(r"^profession:\s*\S+", persona, re.M)), "A2 profession 字段")
 for sec in ("判断域", "验收标准", "升级条件", "AI 协作契约", "交接契约"):
     chk(sec in persona, f"A3 四问含「{sec}」")
-chk(read(f"output-styles/{NAME}.md") == persona, "A5 output-style 与 agent 同源")
+_p = read(f"agents/{NAME}.md"); _exp = re.sub(r"^name:.*$", f"name: {NAME}", _p, count=1, flags=re.M)
+chk(read(f"output-styles/{NAME}.md") == _exp, "A5 output-style 与 agent 同源（frontmatter name=样式名）")
 
 chk(exists("contracts/handoff-protocol.md"), "A4 交接契约存在")
 chk(exists("contracts/routing-table.md"), "A4 路由表存在")

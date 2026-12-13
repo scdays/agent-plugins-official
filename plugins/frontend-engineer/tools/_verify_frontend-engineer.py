@@ -50,7 +50,8 @@ chk(bool(re.search(r"^profession:\s*\S+", persona, re.M)), "A2 profession 字段
 for sec in ("判断域", "验收标准", "升级条件", "AI 协作契约", "交接契约"):
     chk(sec in persona, f"A3 四问含「{sec}」")
 ostyle = read(f"output-styles/{NAME}.md")
-chk(ostyle == persona, "A5 output-style 与 agent 同源")
+expected_style = re.sub(r"^name:.*$", f"name: {NAME}", persona, count=1, flags=re.M)
+chk(ostyle == expected_style, "A5 output-style 与 agent 同源（frontmatter name=样式名）")
 
 chk(exists("contracts/handoff-protocol.md"), "A4 交接契约存在")
 chk(exists("contracts/routing-table.md"), "A4 路由表存在")
