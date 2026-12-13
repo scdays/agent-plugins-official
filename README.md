@@ -20,7 +20,7 @@
 | `product-pm` | 1.24.0 | product-pm | 资深产品经理：需求澄清、PRD、评审、资损检查 | `/product-pm:product-pm` · `/output-style product-pm:product-manager` |
 | `dev-workflow` | 1.1.0 | — | 研发共享技能库：15 技能 + 12 规则，各专家引用不复制 | `/dev-workflow:<skill>` · `/output-style dev-workflow` |
 | `wiki-studio` | 1.1.0 | — | 知识库治理：审计 / PARA / 编译 / 蒸馏 | `/wiki-studio:<skill>` · `/output-style wiki-studio` |
-| `senior-engineer` | 1.0.2 | senior-engineer | 技术守门：方案评分卡、代码审查、质量红线（S1–S6） | `/senior-engineer:senior-engineer` |
+| `senior-engineer` | 1.0.2 | senior-engineer | 技术评审与质量把关：方案评分卡、代码审查、质量红线（S1–S6） | `/senior-engineer:senior-engineer` |
 | `java-backend-engineer` | 1.0.2 | java-backend-engineer | Java 后端实现：事务 / 并发 / 兼容正确性（J1–J6） | `/java-backend-engineer:java-backend-engineer` |
 | `frontend-engineer` | 1.0.2 | frontend-engineer | 前端实现：组件 / 状态 / 交互异常态（F1–F6） | `/frontend-engineer:frontend-engineer` |
 | `fullstack-dev-engineer` | 1.1.0 | fullstack-dev-engineer | 小需求单人快速闭环（R1–R3），**不进编排路由**，产出过 S5 审查 | `/fullstack-dev-engineer:fullstack-dev-engineer` |
