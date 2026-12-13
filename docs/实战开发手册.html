@@ -90,15 +90,15 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
 <div class="card">
   <table>
     <tr><th style="width:190px">方式</th><th>命令 / 做法</th><th>适用</th></tr>
-    <tr><td><b>① 描述自动命中</b></td><td>直接用自然语言描述任务，插件按 description 自动触发</td><td>最省事；需求描述清楚时首选</td></tr>
+    <tr><td><b>① 描述自动命中</b></td><td>直接用自然语言描述任务，插件按 description 自动触发</td><td>需求描述清晰时的首选方式</td></tr>
     <tr><td><b>② 技能命令</b></td><td><code>/插件名:技能名</code>，如 <code>/fullstack-dev-engineer:fullstack-dev-engineer</code></td><td>明确要某岗干活；命令即岗位</td></tr>
     <tr><td><b>③ 人格切换</b></td><td><code>/output-style 插件名:样式名</code>，如 <code>/output-style fullstack-dev-engineer:fullstack-developer</code></td><td>让整个会话全程按某岗位口径工作</td></tr>
   </table>
   <div class="callout">
-    <b>拿不准走哪条流程？</b>统一入口：<code>/dev-workflow:routing-dev-tasks</code>（或直接说「开始开发 / 有个 bug / 重构一下」）——它是任务分诊器，只判定路由并给出启动语，经你确认后才进入对应流程。
+    <b>统一分诊入口</b>：不确定流程入口时，使用 <code>/dev-workflow:routing-dev-tasks</code>（或直接描述「开始开发 / 有个 bug / 重构一下」）。该技能仅判定路由并给出启动语，经确认后才进入对应流程。
   </div>
   <div class="callout warn">
-    <b>两条铁律</b>（所有岗通用）：① 不伪造运行结果——没跑过的不说「通过」，验证必须有实际输出；② 花名已退役——所有人格以正式职称自称，命令里也不再有花名。
+    <b>通用纪律</b>：所有岗位一致遵守——不虚构运行结果，未实际执行的验证不得标注「通过」，结论必须以真实运行输出为依据。
   </div>
 </div>
 
@@ -189,7 +189,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
 <h2><span class="no">A</span>场景 A：小需求快速闭环（全栈单岗）</h2>
 <div class="card">
   <p><span class="tag t-pri">岗位</span><code>fullstack-dev-engineer</code>（资深全栈开发工程师）　<span class="tag t-ok">适用</span>1–3 天、单人闭环、不碰生产数据的新功能 / 小改动（前后端 + 数据库脚本都可以）</p>
-  <h3>开场提示词（四要素是硬要求，缺一会被追问）</h3>
+  <h3>开场提示词（四要素为必填项，缺失时岗位将主动澄清）</h3>
 <pre>/fullstack-dev-engineer:fullstack-dev-engineer 开发&lt;功能一句话&gt;。
 四要素——目标：&lt;要达成什么&gt;；使用人群：&lt;谁用&gt;；访问规模：&lt;并发/数据量级&gt;；部署环境：&lt;内网/公网/容器&gt;。
 先出可验证最小 spec（输入/输出/失败语义），我确认后再动手。</pre>
@@ -259,7 +259,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
 <div class="legend"><span class="l-step">步骤</span><span class="l-dec">判断</span><span class="l-ok">完成</span><span class="l-up">升级出口</span></div>
 </div>
 <div class="card">
-  <h3 style="margin-top:0">你会拿到什么</h3>
+  <h3 style="margin-top:0">交付物清单</h3>
   <p>① 可验证最小 spec；② 检查/复现记录；③ 代码 + 数据库脚本；④ 实际运行日志 + 自检；⑤ <code>PROJECT.md</code> 工程档案（四要素、决策、未完事项——下次会话续作无缝衔接）。</p>
   <h3>升级出口</h3>
   <table>
@@ -353,7 +353,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
 <div class="legend"><span class="l-step">步骤</span><span class="l-dec">判断</span><span class="l-ok">完成</span><span class="l-up">升级出口</span><span class="l-note">旁路</span></div>
 </div>
 <div class="card">
-  <div class="callout warn" style="margin-top:0"><b>防盲修</b>：<code>/dev-workflow:fixing-bugs</code> 强制「先最小 spec（复现步骤 + 预期/实际 + 根因假设）再动手」，配回归测试；<b>生产事件不要用 fixing-bugs</b>，用 <code>/reviewing-incidents</code> 出复盘报告（行动项逐条带去向，新增约束回填规则库）。</div>
+  <div class="callout warn" style="margin-top:0"><b>流程约束</b>：<code>/dev-workflow:fixing-bugs</code> 强制「先编写最小 spec（复现步骤 + 预期/实际 + 根因假设）再动手」，并配套回归测试；生产事件不属于该技能范围，应使用 <code>/reviewing-incidents</code> 产出复盘报告（行动项逐条指定去向，新增约束回填规则库）。</div>
 </div>
 
 <!-- ============ 场景 C ============ -->
@@ -469,7 +469,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
 { "id":"po-01", "from":"product-owner", "to":"senior-engineer",
   "gate":"P5-prd", "status":"pending",
   "inputs":["docs/prd.md"], "artifacts":[] }</pre>
-  <div class="callout"><b>懒人版</b>：不想手动传信封，直接对当前岗说「把交接内容写进 <code>handoffs/</code> 目录并告诉下一棒该读哪个文件」，然后新会话粘贴文件路径开场即可——信封字段约束（status 四枚举、gate 必须是发出方门禁表里的 ID）不变。</div>
+  <div class="callout"><b>简化交接（免信封模式）</b>：要求当前岗将交接内容写入 <code>handoffs/</code> 目录并注明下一棒应读取的文件路径，新会话以该路径开场即可；信封字段约束（status 四枚举、gate 须为发出方门禁表内的 ID）保持不变。</div>
 </div>
 
 <!-- ============ 场景 D ============ -->
@@ -588,7 +588,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
     <li><b>L3 计划模式</b>：计划驱动的并行自治——stage 线性分段、段内 fan-out 并行、fan-in 聚合，冲突自动升级。</li>
     <li><b>可运行引擎</b>：插件自带 <code>tools/orchestrator.py</code> 与机器路由规格 <code>routing-spec.json</code>。</li>
   </ul>
-  <div class="callout warn"><b>何时不用</b>：单任务别上编排器——直接走场景 A/B；资金扣减、资损、合规底线类任务会被 O3 硬停转人工（<code>to=user / gate=O3 / status=needs_input</code>），不可自动降级。正确姿势是开场就带边界信息（幂等键设计、对账方案、需人工确认步骤清单）。</div>
+  <div class="callout warn"><b>适用边界</b>：单任务无需编排，直接使用场景 A/B。资金扣减、资损、合规底线类任务将触发 O3 硬停转人工（<code>to=user / gate=O3 / status=needs_input</code>），不可自动降级；此类任务应在开场即提供边界信息（幂等键设计、对账方案、需人工确认的步骤清单）。</div>
 </div>
 
 <!-- ============ 附录 ============ -->
@@ -644,7 +644,7 @@ footer{margin-top:48px;font-size:12.5px;color:var(--ink2);text-align:center}
   <p style="font-size:13px;color:var(--ink2)">硬约束：<code>status</code> 只能取 pending / done / blocked / needs_input 四枚举；<code>gate</code> 必须能在发出方 persona 的验收标准表里找到；路径一律相对工作区根。</p>
 </div>
 
-<footer>agent-plugins-official · 实战开发手册 v1.0 · 2026-12-13 · 与插件事实源（src/experts/*/persona.md、handoff-protocol.md）同步维护</footer>
+<footer>agent-plugins-official · 实战开发手册 · 2026-12-13 · 事实源：src/experts/*/persona.md、src/experts/_shared/handoff-protocol.md</footer>
 </div>
 </body>
 </html>
