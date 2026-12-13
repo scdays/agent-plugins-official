@@ -33,7 +33,7 @@
 
 ```bash
 # ① 安装（GitHub 路径；本地路径见安装手册第 4 节）
-claude plugin marketplace add git@github.com:scdays/marketplace.git
+claude plugin marketplace add git@github.com:scdays/agent-plugins-official.git
 claude plugin install product-pm@agent-plugins-official --scope user
 # …按需装其余插件，@ 后是市场名 agent-plugins-official（不是仓库名）
 
@@ -93,4 +93,4 @@ python tools/validate.py                      # 提交前必跑
 
 ## 私有性
 
-本仓库已配置私有远端 `git@github.com:scdays/marketplace.git`（分支 `main`）。清单与资产不含机器凭据；SSH/gh 认证归本机。团队共享时把 `marketplace.json` 的 `owner` 改为团队名，并单独授权成员访问远端。
+本仓库已配置私有远端 `git@github.com:scdays/agent-plugins-official.git`（分支 `main`）。清单与资产不含机器凭据；SSH/gh 认证归本机。团队共享时把 `marketplace.json` 的 `owner` 改为团队名，并单独授权成员访问远端。

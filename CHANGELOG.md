@@ -1,5 +1,13 @@
 # 变更记录
 
+## 2026-12-13 — 本地目录与远端定名 agent-plugins-official
+
+- 本地仓库目录：`D:\storage\ai\marketplace` → `D:\storage\ai\agent-plugins-official`（构建脚本按 `__file__` 推导路径，目录改名零代码改动）。
+- 远端：`git@github.com:scdays/marketplace.git` → `git@github.com:scdays/agent-plugins-official.git`（remote 已更新并 fetch 验证）。
+- 引用同步：README / 安装手册 / 接入速查 的仓库地址与本地路径全部换新；`~/.claude/CLAUDE.md` 能力来源与校验工具路径换新。
+- junction 重指：`~/.claude/tools` → `...\agent-plugins-official\src\tools`；`D:\ai_project_workspace\3.0\.claude\rules\project` → `...\agent-plugins-official\src\projects\3.0\rules\project`（各 8 文件可达）。
+- validate FAIL 0。CHANGELOG 历史条目保留旧路径原文不回写。
+
 ## 2026-12-13 — 市场更名：scday-ai-marketplace → agent-plugins-official
 
 - `.claude-plugin/marketplace.json` 与 `.agents/plugins/marketplace.json`：`name` → `agent-plugins-official`，`owner.name` → `agent`（两个清单手工维护，构建脚本只更新 plugins 数组，无需重建）。
