@@ -1,12 +1,5 @@
 # 变更记录
 
-## 2026-12-13 — 新增第 10 插件：research-analyst 调研官 v1.0.0
-
-- 新职能专家（轻量变体，同快栈模式）：资深技术调研分析师（调研官 / Scout），技术选型、竞品对比、方案可行性调研。
-- 门禁 RA1-scope-first（四要素开场）/ RA2-multi-source（≥2 独立来源交叉、区分实测/官方/社区观点）/ RA3-traceable（结论可溯源、推荐附反面依据）；定位断言：不进编排器路由、不产代码、不写 PRD、决策留给用户。
-- skillRefs 引用 dev-workflow:designing-solutions（引用不复制）；事实源 src/experts/research-analyst/（persona + 3 演练 + 断言 + _verify）。
-- 构建 verify PASS 33 / FAIL 0，validate FAIL 0，市场清单 9→10 插件；README/安装手册/接入速查/使用指南/维护指南/场景提示词同步。
-
 ## 2026-12-13 — 本地目录与远端定名 agent-plugins-official
 
 - 本地仓库目录：`D:\storage\ai\marketplace` → `D:\storage\ai\agent-plugins-official`（构建脚本按 `__file__` 推导路径，目录改名零代码改动）。

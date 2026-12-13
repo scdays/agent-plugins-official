@@ -7,13 +7,13 @@
 | 文档 | 内容 | 什么时候读 |
 |---|---|---|
 | [`docs/接入速查.md`](docs/接入速查.md) | 团队版一页纸接入：选路径 → 装上 → 验证 → 调用速查 → 高频坑 | 发给新同事、快速上手时 |
-| [`docs/安装手册.md`](docs/安装手册.md) | 10 插件安装（本地 / GitHub 两路径）、多端接入（Claude Code / Codex / 其他 Agent 工具散装接入）、认证、验证清单、排障表 | 首次安装、换机、接入新工具、更新出问题时 |
+| [`docs/安装手册.md`](docs/安装手册.md) | 9 插件安装（本地 / GitHub 两路径）、多端接入（Claude Code / Codex / 其他 Agent 工具散装接入）、认证、验证清单、排障表 | 首次安装、换机、接入新工具、更新出问题时 |
 | [`docs/使用指南.md`](docs/使用指南.md) | 三种使用姿势、九个插件的角色定位、多智能体 L0→L3 协作、交接信封速查 | 装好之后、不知道找谁时 |
 | [`docs/场景提示词示例.md`](docs/场景提示词示例.md) | 14 类场景可直接复制的提示词模板 | 日常提需求时照抄 |
 | [`docs/维护指南.md`](docs/维护指南.md) | 新增插件与技能、构建脚本、版本纪律、三层校验 | 维护者改内容时 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 资产变更记录（每版本一行） | 升级前看影响面 |
 
-## 资产总览（10 插件）
+## 资产总览（9 插件）
 
 | 插件 | 版本 | 花名 | 一句话定位 | 调用 |
 |---|---|---|---|---|
@@ -24,7 +24,6 @@
 | `java-backend-engineer` | 1.0.2 | 匠人 | Java 后端实现：事务 / 并发 / 兼容正确性（J1–J6） | `/java-backend-engineer:java-backend-engineer` |
 | `frontend-engineer` | 1.0.2 | 界匠 | 前端实现：组件 / 状态 / 交互异常态（F1–F6） | `/frontend-engineer:frontend-engineer` |
 | `fullstack-dev-engineer` | 1.1.0 | 快栈 | 小需求单人快速闭环（R1–R3），**不进编排路由**，产出过 S5 审查 | `/fullstack-dev-engineer:fullstack-dev-engineer` |
-| `research-analyst` | 1.0.0 | 调研官 | 技术选型/竞品对比/可行性调研（RA1–RA3），多源交叉、结论可溯源、决策留用户，**不进编排路由** | 人格 `/output-style research-analyst` |
 | `delivery-orchestrator` | 1.0.2 | 舵手 | 端到端交付：集成、灰度发布、验收（DV1–DV6） | `/delivery-orchestrator:delivery-orchestrator` |
 | `orchestrator` | 1.1.0 | 调度官 | 多智能体编排器（meta 岗）：确定性调度引擎 + L2/L3（O1–O9） | 引擎 CLI · `/output-style orchestrator` |
 
@@ -61,7 +60,7 @@ python plugins/orchestrator/tools/orchestrator.py dispatch . "任务"  # 编排�
 | 路径 | 内容 |
 |---|---|
 | `src/` | **事实源层（唯一维护入口）**：skills / rules / assets / experts（含 `_shared` 契约与编排器引擎）/ drills / projects / 维护工具 / CLAUDE.md 存档 |
-| `.claude-plugin/marketplace.json` | Claude Code 市场清单，列出全部 10 插件 |
+| `.claude-plugin/marketplace.json` | Claude Code 市场清单，列出全部 9 插件 |
 | `.agents/plugins/marketplace.json` | Codex 市场清单（与上表等价） |
 | `plugins/<名称>/` | **产物层（构建生成，不手改）**：标准插件，双端 manifest + skills / agents / output-styles / contracts / drills |
 | `plugins/_template/` | 新建插件模板（校验器跳过） |
