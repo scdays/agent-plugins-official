@@ -24,7 +24,7 @@ VAR = "${CLAUDE_PLUGIN_ROOT}"
 
 GROUPS = {
     "dev-workflow": {
-        "version": "1.1.0",
+        "version": "1.1.1",
         "output_style": "dev-workflow",
         "description": "开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。含工程师人格、量化评分卡、交付自检与回归演练，规则与工具随插件自包含。",
         "rules": [
@@ -38,7 +38,9 @@ GROUPS = {
             "workflow/release-deployment.md",
             "workflow/personal-wiki.md",
             "domain/java-backend.md",
+            "domain/python-backend.md",
             "domain/vue-frontend.md",
+            "framework/company-coding-standards.md",
             "framework/spore-ddd-layers.md",
         ],
         "prereq": "项目侧 `docs/DOC_SPEC.md` 与 `doclint.py` 不再是前置条件；B.10 / B.14 / E.4 最小骨架已随插件放在 `assets/doc-spec-quickref.md`。`project-context.md` 与项目 `CLAUDE.md` / `AGENTS.md` 仅作可选运行时输入。",

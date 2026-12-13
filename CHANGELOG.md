@@ -1,5 +1,14 @@
 # 变更记录
 
+## 2026-12-13 — 规则接线补课 + 散装链路退役（全插件化收口）
+
+- **接线 company-coding-standards（公司红线首次生效）**：`developing-backend-services` 加载清单新增框架层 `framework/company-coding-standards.md`（`COR-0xx`，Java 后端恒加载）；`checking-dev-rules` 的 check 子命令按 scope 纳入 COR 条款。
+- **接线 python-backend**：`developing-backend-services` 与 `checking-dev-rules` 增加 Python/Django 工程 → `domain/python-backend.md`（`PY-0xx`）分支。
+- **白名单 +2**：`build_plugins.py` dev-workflow 规则清单加入上述两条，版本 1.1.0 → 1.1.1；`_verify_dev-workflow.py` A4 断言 12 → 14。
+- **删除无栈规则**：`git rm src/rules/domain/go-backend.md`、`react-frontend.md`（无项目栈、无引用，历史可找回），事实源规则 17 → 15。
+- **重建验证**：dev-workflow 重建 15 技能 / 14 规则；插件 verify PASS 52 / FAIL 0；validate FAIL 0。
+- **散装链路退役**：`~/.claude/CLAUDE.md` 重写为插件化最小版（身份、插件调用、四层裁决、ID 引用约定、校验工具指向 `src/tools`，移除全部 `~/.claude/rules` / `~/.claude/skills` 引用）；`~/.claude/rules` junction 已删除（实体在 `src/rules` 完好）。项目仓库无残留 claude-config junction，无需重指。
+
 ## 2026-12-13 — 新增团队版接入速查文档
 
 - `docs/接入速查.md`：一页纸团队分发版——30 秒选路径（Claude/Codex 插件市场、其他工具散装接入）、三条命令快装、60 秒验证、9 插件调用速查、高频坑 Top 5、完整文档指引。

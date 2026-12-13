@@ -70,7 +70,7 @@ rules = []
 if os.path.isdir(rules_dir):
     for r, _, fs in os.walk(rules_dir):
         rules += [os.path.relpath(os.path.join(r, f), rules_dir).replace("\\", "/") for f in fs if f.endswith(".md")]
-chk(len(rules) == 12, f"A4 规则数 12（实际 {len(rules)}）")
+chk(len(rules) == 14, f"A4 规则数 14（实际 {len(rules)}）")
 
 ostyle = read("output-styles/dev-workflow.md")
 chk(bool(ostyle) and bool(re.search(r"^name:\s*dev-workflow", ostyle, re.M)), "A5 output-style 存在且 name 正确")

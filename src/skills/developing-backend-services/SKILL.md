@@ -13,11 +13,12 @@ description: 后端微服务功能开发打法。当用户要求在微服务工�
 ## 开发前必须加载
 
 1. `universal/general-coding.md`（`CODE-0xx`）—— 语言无关编码红线
-2. `domain/java-backend.md`（`JAVA-0xx`）—— Java 语言约束
-3. 框架层规则（若目标工程使用特定框架）
-4. `workflow/unit-testing.md`（`TEST-0xx`）—— 测试口径
-5. `universal/security-compliance.md`（`SEC-0xx`）—— 安全合规
-6. 项目层规则（若项目有专属约定，如包路径、starter 坐标）
+2. `framework/company-coding-standards.md`（`COR-0xx`）—— 公司研发规范红线，Java 后端恒加载，不得放宽
+3. `domain/java-backend.md`（`JAVA-0xx`）—— Java 语言约束；Python（Django）工程改读 `domain/python-backend.md`（`PY-0xx`）
+4. 框架层规则（若目标工程使用特定框架，如 spore → `framework/spore-ddd-layers.md`）
+5. `workflow/unit-testing.md`（`TEST-0xx`）—— 测试口径
+6. `universal/security-compliance.md`（`SEC-0xx`）—— 安全合规
+7. 项目层规则（若项目有专属约定，如包路径、starter 坐标）
 
 ## 开发前五步（必做）
 

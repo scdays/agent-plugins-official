@@ -15,7 +15,7 @@ description: 开发规则库的检索、校验、精简工具。当用户说 /ch
 
 ## check
 1. 确定目标代码（当前改动文件或用户指定范围）
-2. 按 scope 选规则文件：Java → domain/java-backend.md；Vue/JS → domain/vue-frontend.md；一律叠加 universal/general-conduct.md；评审类任务叠加 workflow/code-review.md
+2. 按 scope 选规则文件：Java → `framework/company-coding-standards.md`（`COR-0xx` 公司红线，恒加载）+ `domain/java-backend.md`；Python/Django → `domain/python-backend.md`；Vue/JS → `domain/vue-frontend.md`；一律叠加 `universal/general-conduct.md`；评审类任务叠加 `workflow/code-review.md`
 3. 逐条对照，输出清单：违规位置（文件:行号）｜违规片段｜对应规则条目
 4. 无违规如实说无违规；规则覆盖不到或拿不准的，标【待人工确认】，不许硬判
 
