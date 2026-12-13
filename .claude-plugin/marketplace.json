@@ -33,6 +33,11 @@
       "name": "delivery-orchestrator",
       "source": "./plugins/delivery-orchestrator",
       "description": "全栈交付工程师（交付编排者）：从需求到上线的端到端交付闭环、前后端集成、发布部署与运维排障，多任务分派与集成验收。以四问人格守 DV1–DV6 门禁，按交接契约与多智能体流水线协作；技能引用共享库 dev-workflow，不复制实体。"
+    },
+    {
+      "name": "orchestrator",
+      "source": "./plugins/orchestrator",
+      "description": "多智能体编排器（调度官）：按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。"
     }
   ]
 }

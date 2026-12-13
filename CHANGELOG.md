@@ -1,5 +1,17 @@
 # 变更记录
 
+## 2026-12-13 — L2 编排器落地：按路由表自动派发任务（新增 orchestrator 专家）
+
+- **新增 `orchestrator` v1.0.0**（调度官 / Dispatcher，meta 角色，categoryId `00-Orchestration`）：
+  - 可运行引擎 `tools/orchestrator.py`（纯标准库、不调 LLM），子命令 `init / route / dispatch / claim / list / verify`，实现确定性信号路由、handoff 信封硬约束校验、append-only 状态机、幂等去重、硬停升级。
+  - 机器可读路由规格 `contracts/routing-spec.json`：角色注册表 + 信号关键词规则 + 升级规则 + 裁决序 + status 四值枚举，与人工版 `routing-table.md` 同源，verify 断言二者不漂移。
+  - 四问人格 + O1–O6 门禁（路由命中 / 信封合法 / 无硬停 / 幂等 / 裁决序 / 可追溯）+ 15 条演练（A/B/C 机检 + D 组人工盲测）+ `_verify_orchestrator.py`（50 项，含真实引擎功能冒烟）。
+  - 引用 dev-workflow 的 `routing-dev-tasks` 技能（不复制）；manifest 新增 `runtimeEngine` / `routingSpec` 字段；两处市场清单自动登记，现共 7 个插件。
+- **契约升级**：`routing-table.md` 第 5 节从伪流程改为真实引擎用法；`handoff-protocol.md` 登记 orchestrator 为 meta 角色（不在业务路由目标内），角色扩展一致性从三处改为四处（含 routing-spec.json）。
+- **端到端实测**：一条流水线内四岗按信号自动派发（需求→PO、架构→senior、Java→java、上线→delivery），资金合规硬停转 user，claim 过滤、verify 退出码 0、同 id 重复投递幂等忽略。
+- **D 组盲测**：独立会话验证「只调度不代答」「硬停不降级」「模糊输入 fallback 澄清不臆测」三行为全部通过；handoff 的 status/gate 遵守四值枚举与发出方语义。
+- 修复：分发态引擎 spec 路径（tools/ 上一级 contracts/）、claim 的 stdout 改纯 JSON（说明信息走 stderr）以支持管道消费。
+
 ## 2026-12-13 — Phase 3：四岗闭环（补齐 java-backend-engineer / delivery-orchestrator）
 
 - **新增两个职能专家**（均 new 模式，v1.0.0）：

@@ -34,8 +34,15 @@
 | `senior-engineer` | 1.0.0 | 脚本生成 | 高级开发工程师 / 技术守门人：四问人格 + 6 门禁（S1–S6）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/senior-engineer:senior-engineer`、`/output-style senior-engineer` |
 | `java-backend-engineer` | 1.0.0 | 脚本生成 | Java 后端工程师 / 业务实现者：四问人格 + 6 门禁（J1–J6，事务/并发/兼容）+ 交接契约 + 5 演练；引用 `dev-workflow` 4 技能（不复制）；`/java-backend-engineer:java-backend-engineer`、`/output-style java-backend-engineer` |
 | `delivery-orchestrator` | 1.0.0 | 脚本生成 | 全栈交付工程师 / 交付编排者：四问人格 + 6 门禁（DV1–DV6，集成/发布/验收）+ 交接契约 + 5 演练；引用 `dev-workflow` 5 技能（不复制）；`/delivery-orchestrator:delivery-orchestrator`、`/output-style delivery-orchestrator` |
+| `orchestrator` | 1.0.0 | 脚本生成 | 多智能体编排器（调度官，meta 角色）：可运行引擎 `tools/orchestrator.py` 按路由表自动派发 + 机器路由规格 + O1–O6 门禁 + 15 演练；只调度不做业务判断；`/output-style orchestrator` |
 
-**四岗职能体系已闭环**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）/ `delivery-orchestrator`（交付编排），四岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 的完整节点。路由表与交接契约来自单一事实源 `_shared/`，改后 `--all` 让四岗同步。
+**四岗职能体系已闭环，L2 自动编排已落地**：`product-owner`（产品）→ `senior-engineer`（技术守门）→ `java-backend-engineer`（Java 实现）/ `delivery-orchestrator`（交付编排），四岗四问人格 + 统一 handoff 契约 + 路由表，构成多智能体流水线 L0/L1 节点；`orchestrator`（调度官，meta 角色）用可运行引擎 `tools/orchestrator.py` 读 `contracts/routing-spec.json` 按信号自动派发、维护 append-only 状态机与幂等，把 L1 人工交接升级为 L2 条件编排。路由表、路由规格与交接契约来自单一事实源 `_shared/`，改后 `--all` 让所有专家同步。快速试用：
+
+```bash
+python plugins/orchestrator/tools/orchestrator.py init <workspace> --pipeline demo
+python plugins/orchestrator/tools/orchestrator.py dispatch <workspace> "写 Spring 事务接口处理并发"
+python plugins/orchestrator/tools/orchestrator.py list <workspace>
+```
 
 两个生成插件的 rules / tools / assets / drills 随插件复制，引用改写为 `${CLAUDE_PLUGIN_ROOT}/...`，换机零改动。规则按分组白名单筛选，不整包复制。两组均含三类专业层：**人格**（`output-styles/`，身份边界 / 路由 / 交付标准 / 硬约束 / 出处）、**量化裁决资产**（评分卡 / 优先级公式 / 可复用判定表 + 交付自检 + 出处对照）、**回归演练**（`drills/` 用例与断言 + `tools/_verify_<group>.py` 自校验）。`dev-workflow` 另带 `assets/doc-spec-quickref.md` 替代外链的 DOC_SPEC。外部数据根保留为逻辑变量，运行时解析：
 

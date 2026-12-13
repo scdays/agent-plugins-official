@@ -1,0 +1,47 @@
+{
+  "name": "orchestrator",
+  "version": "1.0.0",
+  "description": "多智能体编排器（调度官）：按路由表自动派发任务、维护 handoff 队列与状态机、硬停升级与幂等去重。确定性调度 meta 角色，不做业务判断、不产出业务内容、不作为业务路由目标；含可运行引擎 orchestrator.py 与机器路由规格。",
+  "expertType": "agent",
+  "agentName": "orchestrator",
+  "profession": {
+    "zh": "多智能体编排器",
+    "en": "Orchestrator"
+  },
+  "displayName": {
+    "zh": "调度官",
+    "en": "Dispatcher"
+  },
+  "categoryId": "00-Orchestration",
+  "outputStyles": [
+    "./output-styles/orchestrator.md"
+  ],
+  "agents": [
+    "./agents/orchestrator.md"
+  ],
+  "skills": [
+    "./skills/orchestrator"
+  ],
+  "skillRefs": [
+    {
+      "name": "routing-dev-tasks",
+      "source": "dev-workflow"
+    }
+  ],
+  "contracts": [
+    "./contracts/handoff-protocol.md",
+    "./contracts/routing-table.md"
+  ],
+  "drills": "./drills/drill-cases.md",
+  "keywords": [
+    "orchestration",
+    "multi-agent",
+    "routing",
+    "state-machine",
+    "handoff",
+    "meta"
+  ],
+  "selfVerify": "./tools/_verify_orchestrator.py",
+  "runtimeEngine": "./tools/orchestrator.py",
+  "routingSpec": "./contracts/routing-spec.json"
+}

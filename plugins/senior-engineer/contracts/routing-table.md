@@ -39,17 +39,18 @@
 4. 主链路功能
 5. 附属清单（全部带上）
 
-## 5. 编排器接入点
+## 5. 编排器接入点（L2 已落地）
 
-L2 条件编排按以下伪流程消费本表：
+L2 条件编排由 `orchestrator` 专家的确定性引擎实现：机器可读规格见同目录 `routing-spec.json`（与本表同源，改任一处须同步并跑 `_verify_orchestrator.py`），可运行引擎为各专家包 `tools/orchestrator.py`（纯标准库，不调 LLM）。
 
 ```
-读取 handoff.json → 过滤 pending → 解析 task 信号
-  → 查「信号→角色路由」命中目标角色
-  → 校验判断域不重叠（查「角色清单」）
-  → 生成 handoff 信封（from=编排器, to=目标角色, gate=目标门禁）
-  → 目标角色执行并按「升级规则」回写
+init <workspace>                 建 .agent-state/handoff.json
+dispatch <workspace> "<任务>"     解析信号 → 查「信号→角色路由」→ 校验信封 → append 入队
+claim  <workspace> <role>        目标角色取 to==自己 && status==pending 的队首
+list / verify                    审计队列 / 全量状态机校验
 ```
 
-- 未命中任何信号 → 转 `product-owner` 做需求澄清，不臆测。
+- 未命中任何信号 → 转 `product-owner` 做需求澄清（signal=fallback），不臆测。
 - 多角色命中 → 按「裁决序」取最高优先级，其余进入 `decisions` 备查。
+- 合规/资金硬约束 → 硬停转 `user`（status=needs_input，gate=O3），不进业务队列、不可降级。
+- 引擎只做确定性调度，不产出业务内容；业务判断仍归四个业务岗。`orchestrator` 是 meta 角色，不在本表第 1 节业务角色清单内，也不作为业务路由目标。
