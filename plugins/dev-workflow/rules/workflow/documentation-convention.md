@@ -8,6 +8,9 @@ scope: workflow
 
 - `[DOCS-001]` **工作线文档集落盘根 `DOCS_ROOT`**：`D:\storage\ai\libraries\AI Notes\10-开发文档`
   该分区在 Obsidian 库内，产出后可直接在库中查看、检索、建双链。
+
+
+> **插件运行时根目录解析**（优先级从高到低）：① 环境变量 `WIKI_ROOT` / `PRODUCT_ROOT` / `WORK_ARCHIVE`；② 上文定义值（本机默认）。换机只需设置环境变量，插件本体零改动。三条变量均为外部数据根，禁止写死进技能或随插件分发的数据。
   - **别名 `PRODUCT_ROOT`**：与 `DOCS_ROOT` 同值，指"全部过程产物"的落盘根（工作线文档 01–06 + prompts + notes）。两个名字指同一个目录，不得各自赋值；技能正文按产物类型二选一，语义见 `DOCS-030`。
 - `[DOCS-002]` 本约定其余章节、以及所有技能，一律写「`DOCS_ROOT`」「`PRODUCT_ROOT`」或「落盘根」，**禁止再写死绝对路径**。换落盘位置只改本节这一行。
 - `[DOCS-003]` **规范与工具不入该分区**：`DOC_SPEC.md` / `GLOSSARY.md` / `EXAMPLES.md` / `templates/` / `tools/doclint.py` 仍留在项目 `D:\ai_project_workspace\3.0\docs\DOC_SPEC\`。理由：`doclint.py` 是命令行校验环节，须与代码同仓调用；放进笔记库会让 Obsidian 与 AI 检索扫到脚本文件。

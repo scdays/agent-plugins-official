@@ -8,6 +8,9 @@ scope: workflow
 
 > **根目录变量**：`WIKI_ROOT` = `D:\storage\ai\libraries\Personal Wiki`（个人知识库，可读写）。`PRODUCT_ROOT` = `DOCS_ROOT` = `D:\storage\ai\libraries\AI Notes\10-开发文档`（过程产物，见 workflow/documentation-convention.md）。`WORK_ARCHIVE` = `D:\note\vtc-docs`（历史资料档案，只读回退，不迁不写）。以下正文一律用变量名，禁止写死绝对路径。
 
+
+> **插件运行时根目录解析**（优先级从高到低）：① 环境变量 `WIKI_ROOT` / `PRODUCT_ROOT` / `WORK_ARCHIVE`；② 上文定义值（本机默认）。换机只需设置环境变量，插件本体零改动。三条变量均为外部数据根，禁止写死进技能或随插件分发的数据。
+
 | 库             | 位置                                      | AI 权限                                 | 用途                                                               |
 | ------------- | --------------------------------------- | ------------------------------------- | ---------------------------------------------------------------- |
 | AI Notes      | `D:\storage\ai\libraries\AI Notes`      | **只读**；库根含 `07-人事行政` 等敏感区，禁止写入 / 遍历授权 | 资料仓，过程产物落盘根（`PRODUCT_ROOT` / `DOCS_ROOT`，见 workflow/documentation-convention.md） |
