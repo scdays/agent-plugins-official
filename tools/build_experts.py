@@ -3,7 +3,7 @@
 
 Two build modes:
   - new   : generate a standalone expert plugin from scratch (senior-engineer)
-  - merge : upgrade an existing hand-maintained plugin in place (product-owner -> sinan-pm),
+  - merge : upgrade an existing hand-maintained plugin in place (persona overlay onto product-pm),
             preserving all original assets; only add/update expert-layer files and
             merge professional fields into both manifests.
 
@@ -11,7 +11,7 @@ Source : <repo>/src/experts/<name>/  (+ src/experts/_shared/)
 Output : <repo>/plugins/<target>
 
 Experts use "reference, don't copy": skillRefs point at shared skills in
-dev-workflow / sinan-pm; the expert layer carries persona (four questions),
+dev-workflow / product-pm; the expert layer carries persona (four questions),
 contracts (handoff + routing), drills, and a self-verify script.
 
 Usage:
