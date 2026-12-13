@@ -1,5 +1,12 @@
 # 变更记录
 
+## 2026-12-13 — 插件改名：rapid-dev-engineer → fullstack-dev-engineer v1.1.0（资深全栈开发工程师）
+
+- 应用户要求对齐官方命名规格：插件目录/ID/命令入口统一改为 `fullstack-dev-engineer`，职业名由「快速全栈工程师」升格为「**资深全栈开发工程师** / Senior Fullstack Developer」；花名「快栈 / Swift」保留。
+- 定位与门禁不变：轻量变体 + R1–R3（四要素开场 / 先检查后实现 / 实际证据 + 工程档案 PROJECT.md），**不进编排器路由表**；唯一强制出口仍是产出进正式仓库前过 senior-engineer 的 S5 审查。
+- 变更范围：事实源目录 `experts/fullstack-dev-engineer/`（git mv 保历史）、persona/drills/_verify、build_experts.py 配置；marketplace 两个 marketplace.json 剔除旧条目（10 → 9）。
+- 校验：分发态 33 PASS / 0 FAIL；七岗回归（29/28/33/36/33/33/82）全 0 FAIL；validate FAIL 0。
+
 ## 2026-12-13 — 对齐官方专家规范：命名升格 + 融入四条官方写法
 
 - **命名升格（对齐官方"资深 X"规格）**：JBE → 资深 Java 开发工程师、FE → 资深前端开发工程师（花名 织面 → 界匠）、DV → 资深全栈交付工程师；PO/sinan-pm 升 1.21.0，SE/JBE/FE/DV 升 1.0.2，rapid-dev-engineer 升 1.0.1。花名守门人/匠人/舵手/调度官保留（与官方司南/锻码师同风格）。

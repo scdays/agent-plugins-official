@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""rapid-dev-engineer 专家结构回归校验（随插件分发，自包含）。
+"""fullstack-dev-engineer 专家结构回归校验（随插件分发，自包含）。
 
 从脚本自身位置推断插件根（tools/ 的上一级），不含本机绝对路径。
 校验 assertions.md 的 A/B/C 机械项；D 组为盲测人工项，不在脚本内。
@@ -10,7 +10,7 @@ import os, re, json, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.dirname(HERE)
-NAME = "rapid-dev-engineer"
+NAME = "fullstack-dev-engineer"
 GATE_PREFIX = "R"
 ok, bad = [], []
 

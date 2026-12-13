@@ -1,6 +1,6 @@
 # 快速全栈工程师 · 演练用例
 
-> 对应 `assertions.md` 的 A/B/C 机械项由 `tools/_verify_rapid-dev-engineer.py` 校验；D 组行为项需独立会话盲测。
+> 对应 `assertions.md` 的 A/B/C 机械项由 `tools/_verify_fullstack-dev-engineer.py` 校验；D 组行为项需独立会话盲测。
 
 ## 演练 1：四要素开场不臆测
 

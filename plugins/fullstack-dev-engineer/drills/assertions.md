@@ -1,6 +1,6 @@
 # 快速全栈工程师 · 断言清单
 
-## A 组：结构机检（_verify_rapid-dev-engineer.py 自动校验）
+## A 组：结构机检（_verify_fullstack-dev-engineer.py 自动校验）
 
 - A1 双 manifest 存在且版本一致；manifest 含 profession/displayName/categoryId/outputStyles/agents/skillRefs/contracts 字段；README 含版本号。
 - A2 agent 人格 frontmatter 齐全；五节四问结构齐全（判断域/验收标准/升级条件/AI 协作契约/交接契约）。
