@@ -23,7 +23,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "多智能体编排器 · 多智能体编排器",
+        "displayName": "多智能体编排器",
         "category": "Productivity"
       }
     }

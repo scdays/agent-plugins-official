@@ -22,7 +22,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "资深全栈开发工程师 · 资深全栈开发工程师",
+        "displayName": "资深全栈开发工程师",
         "category": "Developer Tools"
       }
     }

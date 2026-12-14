@@ -15,17 +15,17 @@
 
 ## 资产总览（9 插件）
 
-| 插件 | 版本 | 花名 | 一句话定位 | 调用 |
-|---|---|---|---|---|
-| `product-pm` | 1.24.0 | product-pm | 资深产品经理：需求澄清、PRD、评审、资损检查 | `/product-pm:product-pm` · `/output-style product-pm:product-manager` |
-| `dev-workflow` | 1.1.0 | — | 研发共享技能库：15 技能 + 12 规则，各专家引用不复制 | `/dev-workflow:<skill>` · `/output-style dev-workflow` |
-| `wiki-studio` | 1.1.0 | — | 知识库治理：审计 / PARA / 编译 / 蒸馏 | `/wiki-studio:<skill>` · `/output-style wiki-studio` |
-| `senior-engineer` | 1.0.2 | senior-engineer | 技术评审与质量把关：方案评分卡、代码审查、质量红线（S1–S6） | `/senior-engineer:senior-engineer` |
-| `java-backend-engineer` | 1.0.2 | java-backend-engineer | Java 后端实现：事务 / 并发 / 兼容正确性（J1–J6） | `/java-backend-engineer:java-backend-engineer` |
-| `frontend-engineer` | 1.0.2 | frontend-engineer | 前端实现：组件 / 状态 / 交互异常态（F1–F6） | `/frontend-engineer:frontend-engineer` |
-| `fullstack-dev-engineer` | 1.1.0 | fullstack-dev-engineer | 小需求单人快速闭环（R1–R3），**不进编排路由**，产出过 S5 审查 | `/fullstack-dev-engineer:fullstack-dev-engineer` |
-| `delivery-orchestrator` | 1.0.2 | delivery-orchestrator | 端到端交付：集成、灰度发布、验收（DV1–DV6） | `/delivery-orchestrator:delivery-orchestrator` |
-| `orchestrator` | 1.1.0 | orchestrator | 多智能体编排器（meta 岗）：确定性调度引擎 + L2/L3（O1–O9） | 引擎 CLI · `/output-style orchestrator` |
+| 插件                     | 版本   | 花名                 | 一句话定位                                                    | 调用                                                                  |
+| ------------------------ | ------ | -------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `product-pm`             | 1.24.0 | 资深产品经理         | 资深产品经理：需求澄清、PRD、评审、资损检查                   | `/product-pm:product-pm` · `/output-style product-pm:product-manager` |
+| `dev-workflow`           | 1.1.1  | 开发工作流技能集     | 研发共享技能库：15 技能 + 12 规则，各专家引用不复制           | `/dev-workflow:<skill>` · `/output-style dev-workflow`                |
+| `wiki-studio`            | 1.1.0  | 个人知识库沉淀技能集 | 知识库治理：审计 / PARA / 编译 / 蒸馏                         | `/wiki-studio:<skill>` · `/output-style wiki-studio`                  |
+| `senior-engineer`        | 1.0.2  | 资深技术专家         | 技术评审与质量把关：方案评分卡、代码审查、质量红线（S1–S6）   | `/senior-engineer:senior-engineer`                                    |
+| `java-backend-engineer`  | 1.0.2  | 资深 Java 开发工程师 | Java 后端实现：事务 / 并发 / 兼容正确性（J1–J6）              | `/java-backend-engineer:java-backend-engineer`                        |
+| `frontend-engineer`      | 1.0.2  | 资深前端开发工程师   | 前端实现：组件 / 状态 / 交互异常态（F1–F6）                   | `/frontend-engineer:frontend-engineer`                                |
+| `fullstack-dev-engineer` | 1.1.0  | 资深全栈开发工程师   | 小需求单人快速闭环（R1–R3），**不进编排路由**，产出过 S5 审查 | `/fullstack-dev-engineer:fullstack-dev-engineer`                      |
+| `delivery-orchestrator`  | 1.0.2  | 资深交付工程师       | 端到端交付：集成、灰度发布、验收（DV1–DV6）                   | `/delivery-orchestrator:delivery-orchestrator`                        |
+| `orchestrator`           | 1.1.0  | 多智能体编排器       | 多智能体编排器（meta 岗）：确定性调度引擎 + L2/L3（O1–O9）    | 引擎 CLI · `/output-style orchestrator`                               |
 
 **五岗流水线**：`product-owner` → `senior-engineer` → `java-backend-engineer` ∥ `frontend-engineer` → `delivery-orchestrator`，四问人格 + 统一 handoff 契约 + 路由表；`orchestrator` 把 L1 人工接力升级为 L2 自动编排与 L3 计划驱动并行自治（stage 间串行聚合、stage 内并行派发）。路由表、路由规格与交接契约来自单一事实源 `_shared/`。
 

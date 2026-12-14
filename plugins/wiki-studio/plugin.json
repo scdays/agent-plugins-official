@@ -12,7 +12,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "wiki-studio",
+        "displayName": "个人知识库沉淀技能集",
         "category": "Developer Tools"
       }
     }

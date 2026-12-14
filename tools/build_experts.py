@@ -22,7 +22,7 @@ Usage:
 import os, sys, json, shutil, re
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_plugins import SRC_ROOT, OUT_ROOT, read, write  # noqa: E402
+from build_plugins import SRC_ROOT, OUT_ROOT, read, write, build_root_readme  # noqa: E402
 
 EXPERTS_ROOT = os.path.join(SRC_ROOT, "experts")
 SHARED_ROOT = os.path.join(EXPERTS_ROOT, "_shared")
@@ -347,7 +347,7 @@ def new_codex_manifest(cfg, name):
         "extensions": {
             "com.openai": {
                 "interface": {
-                    "displayName": f"{cfg['displayName']['zh']} · {cfg['profession']['zh']}",
+                    "displayName": cfg["displayName"]["zh"],
                     "category": "Developer Tools" if cfg["categoryId"].startswith("02") else "Productivity",
                 }
             }
@@ -379,7 +379,7 @@ def write_expert_readme(out, name, cfg, verify_fn):
         "本包为**新建职能专家**：人格与契约自包含，技能通过 `skillRefs` 引用共享库，不复制实体。"
     )
     refs = "\n".join(f"- `/{r['source']}:{r['name']}`" for r in cfg["skillRefs"])
-    readme = f"""# {cfg['displayName']['zh']} · {cfg['profession']['zh']}
+    readme = f"""# {cfg['displayName']['zh']}
 
 **版本：{cfg['version']}**
 
@@ -497,3 +497,5 @@ if __name__ == "__main__":
             raise SystemExit(f"unknown expert. choose from: {list(EXPERTS)}")
     for e in targets:
         build_expert(e)
+    if not args or args[0] == "--all":
+        build_root_readme()

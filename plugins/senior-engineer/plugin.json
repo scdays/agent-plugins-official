@@ -22,7 +22,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "资深技术专家 · 资深技术专家",
+        "displayName": "资深技术专家",
         "category": "Developer Tools"
       }
     }

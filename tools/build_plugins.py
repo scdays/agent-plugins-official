@@ -15,7 +15,7 @@ Usage (run from repo root):
     python tools/build_plugins.py wiki-studio
     python tools/build_plugins.py --all
 """
-import os, re, sys, json, shutil
+import os, re, sys, json, shutil, unicodedata
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_ROOT = os.path.join(REPO_ROOT, "src")
@@ -26,6 +26,7 @@ GROUPS = {
     "dev-workflow": {
         "version": "1.1.1",
         "output_style": "dev-workflow",
+        "displayName": "开发工作流技能集",
         "description": "开发工作流技能集：需求分析、方案设计、前后端开发、代码评审、重构、修复、发布、复盘与任务路由。含工程师人格、量化评分卡、交付自检与回归演练，规则与工具随插件自包含。",
         "rules": [
             "universal/general-conduct.md",
@@ -66,6 +67,7 @@ GROUPS = {
     "wiki-studio": {
         "version": "1.1.0",
         "output_style": "wiki-studio",
+        "displayName": "个人知识库沉淀技能集",
         "description": "个人知识库沉淀技能集：wiki 审计、PARA 分类、页面编译、知识蒸馏。含知识治理人格、优先级公式、可复用判定表与回归演练，运行时需配置 WIKI_ROOT 及规则前置文件。",
         "rules": [
             "workflow/personal-wiki.md",
@@ -81,6 +83,30 @@ GROUPS = {
         "tags": ["wiki", "knowledge", "para", "notes"],
     },
 }
+
+# Root README 资产总览表的展示文案（非 manifest 字段，集中维护）。
+# 花名与版本由 GROUPS / EXPERTS 事实源在生成时读取，不在此重复。
+# 顺序即表格行序。
+ROOT_CATALOG = [
+    ("product-pm", "资深产品经理：需求澄清、PRD、评审、资损检查",
+     "`/product-pm:product-pm` · `/output-style product-pm:product-manager`"),
+    ("dev-workflow", "研发共享技能库：15 技能 + 12 规则，各专家引用不复制",
+     "`/dev-workflow:<skill>` · `/output-style dev-workflow`"),
+    ("wiki-studio", "知识库治理：审计 / PARA / 编译 / 蒸馏",
+     "`/wiki-studio:<skill>` · `/output-style wiki-studio`"),
+    ("senior-engineer", "技术评审与质量把关：方案评分卡、代码审查、质量红线（S1–S6）",
+     "`/senior-engineer:senior-engineer`"),
+    ("java-backend-engineer", "Java 后端实现：事务 / 并发 / 兼容正确性（J1–J6）",
+     "`/java-backend-engineer:java-backend-engineer`"),
+    ("frontend-engineer", "前端实现：组件 / 状态 / 交互异常态（F1–F6）",
+     "`/frontend-engineer:frontend-engineer`"),
+    ("fullstack-dev-engineer", "小需求单人快速闭环（R1–R3），**不进编排路由**，产出过 S5 审查",
+     "`/fullstack-dev-engineer:fullstack-dev-engineer`"),
+    ("delivery-orchestrator", "端到端交付：集成、灰度发布、验收（DV1–DV6）",
+     "`/delivery-orchestrator:delivery-orchestrator`"),
+    ("orchestrator", "多智能体编排器（meta 岗）：确定性调度引擎 + L2/L3（O1–O9）",
+     "引擎 CLI · `/output-style orchestrator`"),
+]
 
 
 def read(path):
@@ -323,7 +349,7 @@ def build(group):
         "extensions": {
             "com.openai": {
                 "interface": {
-                    "displayName": group,
+                    "displayName": cfg["displayName"],
                     "category": "Developer Tools",
                 }
             }
@@ -352,7 +378,7 @@ def build(group):
             f.write("\n")
 
     # --- README for the plugin ---
-    readme = f"""# {group}
+    readme = f"""# {cfg['displayName']}
 
 **版本：{cfg['version']}**
 
@@ -412,6 +438,61 @@ python tools/build_plugins.py {group}
     return out
 
 
+def _display_width(s):
+    """终端显示宽度：中文/全角按 2 列算，用于表格列宽对齐。"""
+    # 去掉 markdown 反引号不计宽（它们确实占 1 列，保留即可）
+    return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
+
+
+def build_root_readme():
+    """重建根目录 README 的「资产总览」表：花名/版本取自事实源，展示文案取自 ROOT_CATALOG。"""
+    # 延迟导入，避免 build_experts 在模块顶层反向 import 本文件造成循环
+    from build_experts import EXPERTS
+
+    def lookup(name):
+        if name in GROUPS:
+            return GROUPS[name]["displayName"], GROUPS[name]["version"]
+        for cfg in EXPERTS.values():
+            if cfg["target"] == name:
+                return cfg["displayName"]["zh"], cfg["version"]
+        raise SystemExit(f"root catalog: unknown plugin {name}")
+
+    header = ["插件", "版本", "花名", "一句话定位", "调用"]
+    rows = []
+    for name, tagline, invoke in ROOT_CATALOG:
+        flower, version = lookup(name)
+        rows.append([f"`{name}`", version, flower, tagline, invoke])
+
+    widths = [_display_width(c) for c in header]
+    for r in rows:
+        for i, c in enumerate(r):
+            widths[i] = max(widths[i], _display_width(c))
+
+    def line(cells):
+        return "| " + " | ".join(
+            c + " " * (widths[i] - _display_width(c)) for i, c in enumerate(cells)
+        ) + " |"
+
+    table = [line(header), "| " + " | ".join("-" * w for w in widths) + " |"]
+    table += [line(r) for r in rows]
+
+    path = os.path.join(REPO_ROOT, "README.md")
+    text = read(path)
+    marker = "## 资产总览（9 插件）"
+    i = text.find(marker)
+    if i < 0:
+        raise SystemExit("root README: 找不到资产总览标记，中止")
+    # 表格从标记后第一个 '|' 开始，到下一个空行+加粗段落前结束
+    start = text.find("\n|", i)
+    end = text.find("\n\n**", start)
+    if start < 0 or end < 0:
+        raise SystemExit("root README: 找不到表格边界，中止")
+    new_text = text[:start] + "\n" + "\n".join(table) + text[end:]
+    write(path, new_text)
+    print(f"[root] README 资产总览 rebuilt: {len(rows)} plugins, 花名统一为中文")
+    return path
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if not args or args[0] == "--all":
@@ -422,3 +503,5 @@ if __name__ == "__main__":
             raise SystemExit(f"unknown group. choose from: {list(GROUPS)}")
     for g in targets:
         build(g)
+    if not args or args[0] == "--all":
+        build_root_readme()
