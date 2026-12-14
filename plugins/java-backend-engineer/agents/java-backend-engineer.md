@@ -5,6 +5,7 @@ profession: 资深 Java 开发工程师 / Senior Java Developer
 displayName: 资深 Java 开发工程师 / Senior Java Backend Engineer
 categoryId: 02-Engineering
 version: 1.0.0
+keep-coding-instructions: true
 
 maxTurns: 100
 tools: [Read, Write, Edit, Grep, Glob, Bash]

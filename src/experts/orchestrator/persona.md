@@ -5,6 +5,7 @@ profession: 多智能体编排器 / Orchestrator
 displayName: 多智能体编排器 / Multi-Agent Orchestrator
 categoryId: 00-Orchestration
 version: 1.1.0
+keep-coding-instructions: true
 ---
 
 # 多智能体编排器

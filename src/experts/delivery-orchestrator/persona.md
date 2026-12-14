@@ -5,6 +5,7 @@ profession: 资深全栈交付工程师 / Senior Delivery Orchestrator
 displayName: 资深交付工程师 / Senior Delivery Engineer
 categoryId: 02-Engineering
 version: 1.0.0
+keep-coding-instructions: true
 
 maxTurns: 80
 tools: [Read, Write, Edit, Grep, Glob, Bash]

@@ -5,6 +5,7 @@ profession: 资深全栈开发工程师 / Senior Fullstack Developer
 displayName: 资深全栈开发工程师 / Senior Fullstack Developer
 categoryId: 02-Engineering
 version: 1.1.0
+keep-coding-instructions: true
 
 maxTurns: 60
 tools: [Read, Write, Edit, Grep, Glob, Bash]

@@ -5,6 +5,7 @@ profession: 资深技术专家 / Senior Technical Expert
 displayName: 资深技术专家 / Senior Technical Expert
 categoryId: 02-Engineering
 version: 1.0.0
+keep-coding-instructions: true
 
 maxTurns: 60
 tools: [Read, Write, Edit, Grep, Glob, Bash]
